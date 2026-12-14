@@ -1,3 +1,5 @@
+import type { SKILLS } from "@/constants/app";
+
 export type IsoDate = string; // "YYYY-MM-DD", local calendar date
 
 export interface ClassSession {
@@ -50,7 +52,7 @@ export interface VocabItem {
 }
 
 /** Which part of the textbook an exercise set practises. */
-export type Skill = "grammar" | "kanji" | "vocab" | "reading" | "listening";
+export type Skill = (typeof SKILLS)[number];
 
 /** One grammar point of a lesson, written in our own words (teacher-facing). */
 export interface GrammarPoint {
@@ -82,3 +84,13 @@ export interface LessonContent {
   vocab: VocabItem[];
   exerciseSets: ExerciseSet[];
 }
+
+/** A question as sent to a student before submitting: answers removed. */
+export type PublicQuestion =
+  | { id: string; kind: "choice"; prompt: string; hint?: string; choices: string[] }
+  | { id: string; kind: "fill"; prompt: string; hint?: string };
+
+/** Who receives a homework assignment. */
+export type AssignmentTarget =
+  | { kind: "class"; classId: string }
+  | { kind: "student"; studentId: string };

@@ -1,0 +1,81 @@
+// Zod schemas for data that crosses a trust boundary: draft questions from a
+// PDF (text parser or Claude AI), the teacher's assignment form, and a
+// student's homework submission. Server Actions parse input with these.
+import { z } from "zod";
+import {
+  ASSIGNMENT_TITLE_MAX_LENGTH,
+  MAX_CHOICES,
+  MIN_CHOICES,
+  N4_LAST_LESSON,
+  N5_FIRST_LESSON,
+  SESSION_NUMBERS,
+  SKILLS,
+} from "@/constants/app";
+
+const LessonSchema = z.number().int().min(N5_FIRST_LESSON).max(N4_LAST_LESSON);
+const SessionSchema = z.union(SESSION_NUMBERS.map((n) => z.literal(n)));
+const SkillSchema = z.enum(SKILLS);
+const NonEmpty = z.string().trim().min(1);
+
+const DraftBase = {
+  lesson: LessonSchema,
+  session: SessionSchema,
+  skill: SkillSchema,
+  prompt: NonEmpty,
+  passage: NonEmpty.optional(),
+};
+
+const DraftChoiceSchema = z
+  .object({
+    ...DraftBase,
+    kind: z.literal("choice"),
+    choices: z.array(NonEmpty).min(MIN_CHOICES).max(MAX_CHOICES),
+    correctIndex: z.number().int().nonnegative(),
+  })
+  .refine((q) => q.correctIndex < q.choices.length, {
+    message: "correctIndex out of range",
+    path: ["correctIndex"],
+  })
+  .refine((q) => new Set(q.choices).size === q.choices.length, {
+    message: "duplicate choices",
+    path: ["choices"],
+  });
+
+const DraftFillSchema = z.object({
+  ...DraftBase,
+  kind: z.literal("fill"),
+  acceptedAnswers: z.array(NonEmpty).min(1),
+});
+
+/** One question extracted from a PDF, before the teacher publishes it. */
+export const DraftQuestionSchema = z.discriminatedUnion("kind", [
+  DraftChoiceSchema,
+  DraftFillSchema,
+]);
+export type DraftQuestion = z.infer<typeof DraftQuestionSchema>;
+
+export const AssignmentTargetSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("class"), classId: z.uuid() }),
+  z.object({ kind: z.literal("student"), studentId: z.uuid() }),
+]);
+
+/** Teacher's "create homework" form. `now` lets tests pin the clock. */
+export function createAssignmentSchema(now: () => Date = () => new Date()) {
+  return z.object({
+    title: NonEmpty.max(ASSIGNMENT_TITLE_MAX_LENGTH),
+    lesson: LessonSchema,
+    dueAt: z.coerce.date().refine((d) => d.getTime() > now().getTime(), {
+      message: "due date must be in the future",
+    }),
+    questionIds: z.array(z.uuid()).min(1),
+    targets: z.array(AssignmentTargetSchema).min(1),
+  });
+}
+export type CreateAssignmentInput = z.infer<ReturnType<typeof createAssignmentSchema>>;
+
+/** A student's homework submission; keys are question ids. */
+export const SubmitAttemptSchema = z.object({
+  assignmentId: z.uuid(),
+  answers: z.record(z.string(), z.union([z.number().int(), z.string(), z.null()])),
+});
+export type SubmitAttemptInput = z.infer<typeof SubmitAttemptSchema>;

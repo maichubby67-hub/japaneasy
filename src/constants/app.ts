@@ -12,3 +12,10 @@ export const THEMES = ["sakura", "matcha", "lemon", "sora"] as const;
 export type ThemeName = (typeof THEMES)[number];
 export const DEFAULT_THEME: ThemeName = "sakura";
 export const THEME_STORAGE_KEY = "vibecode-theme";
+
+// Homework assignments and PDF import
+export const MIN_CHOICES = 2;
+export const MAX_CHOICES = 6;
+export const ASSIGNMENT_TITLE_MAX_LENGTH = 120;
+export const SESSION_NUMBERS = [1, 2] as const;
+export const SKILLS = ["grammar", "kanji", "vocab", "reading", "listening"] as const;
