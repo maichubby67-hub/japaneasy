@@ -32,3 +32,6 @@ export const MIN_TEXT_CHARS_PER_PAGE = 40;
 export const PDF_IMPORT_MAX_DURATION_SECONDS = 300;
 export const AI_EXTRACTION_MODEL = "claude-opus-5-5";
 export const AI_EXTRACTION_MAX_TOKENS = 32000;
+/** Supabase email OTP codes are 6 digits by default (configurable up to 10). */
+export const OTP_MIN_DIGITS = 6;
+export const OTP_MAX_DIGITS = 10;

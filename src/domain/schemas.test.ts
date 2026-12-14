@@ -4,6 +4,7 @@ import { toPublicQuestion } from "./questions";
 import {
   DraftQuestionSchema,
   SubmitAttemptSchema,
+  VerifyCodeSchema,
   createAssignmentSchema,
 } from "./schemas";
 
@@ -99,5 +100,13 @@ describe("toPublicQuestion", () => {
     const fill = toPublicQuestion({ id: "q2", kind: "fill", prompt: "p", acceptedAnswers: ["x"] });
     expect(choice).toEqual({ id: "q1", kind: "choice", prompt: "p", choices: ["a", "b"] });
     expect(JSON.stringify(fill)).not.toContain("x");
+  });
+});
+
+describe("VerifyCodeSchema", () => {
+  it("accepts a 6-digit code with spaces trimmed and rejects letters", () => {
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: " 123456 " }).success).toBe(true);
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "12ab56" }).success).toBe(false);
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "12345" }).success).toBe(false);
   });
 });

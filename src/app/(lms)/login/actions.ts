@@ -3,7 +3,8 @@
 import { headers } from "next/headers";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { LoginSchema, type LoginInput } from "@/domain/schemas";
+import { LoginSchema, VerifyCodeSchema, type LoginInput, type VerifyCodeInput } from "@/domain/schemas";
+import { homeFor, loadViewer } from "@/lib/auth";
 import { describeAuthError } from "@/lib/auth-errors";
 import { createClient } from "@/lib/supabase/server";
 
@@ -24,4 +25,26 @@ export async function sendMagicLink(input: LoginInput): Promise<{ ok: true } | {
     return { ok: false, error: describeAuthError(error) };
   }
   return { ok: true };
+}
+
+/** Sign in with the code from the email instead of clicking the link. */
+export async function verifyLoginCode(
+  input: VerifyCodeInput,
+): Promise<{ ok: true; next: string } | { ok: false; error: string }> {
+  const parsed = VerifyCodeSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: LMS.authErrors.codeInvalid };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({
+    email: parsed.data.email,
+    token: parsed.data.code,
+    type: "email",
+  });
+  if (error) {
+    console.error("verifyOtp (code) failed", { code: error.code, message: error.message });
+    return { ok: false, error: describeAuthError(error) };
+  }
+  const viewer = await loadViewer();
+  return viewer.state === "ok"
+    ? { ok: true, next: homeFor(viewer.profile) }
+    : { ok: true, next: ROUTES.login };
 }

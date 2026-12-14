@@ -14,6 +14,7 @@ const BY_CODE: Record<string, string> = {
   signup_disabled: LMS.authErrors.signupDisabled,
   email_address_invalid: LMS.invalidEmail,
   validation_failed: LMS.invalidEmail,
+  otp_expired: LMS.authErrors.codeInvalid,
 };
 
 export interface AuthErrorLike {

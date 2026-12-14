@@ -110,7 +110,10 @@ export const LMS = {
   fullNameLabel: "Họ tên (chỉ cần lần đầu)",
   sendLink: "Gửi link đăng nhập",
   sending: "Đang gửi…",
-  linkSent: "Đã gửi! Mở email (xem cả mục Spam) và bấm vào link để vào lớp.",
+  linkSent: "Đã gửi! Mở email (xem cả mục Spam): bấm vào link, hoặc nhập mã trong email vào ô dưới đây.",
+  codeLabel: "Mã đăng nhập trong email",
+  verifyCode: "Đăng nhập bằng mã",
+  verifying: "Đang kiểm tra…",
   loginFailed: "Không gửi được link. Thử lại sau nhé.",
   invalidEmail: "Email chưa đúng",
   authErrors: {
@@ -125,6 +128,7 @@ export const LMS = {
     smtp: "Supabase không gửi được email. Kiểm tra cài đặt SMTP trong Supabase.",
     linkInvalid:
       "Link đăng nhập đã hết hạn hoặc đã được dùng rồi (mỗi link chỉ dùng được 1 lần). Hãy gửi link mới và bấm vào link trong email mới nhất.",
+    codeInvalid: "Mã không đúng hoặc đã hết hạn. Dùng mã trong email mới nhất, hoặc gửi lại.",
     noProfile:
       "Bạn đã đăng nhập được, nhưng trang web chưa đọc được hồ sơ của bạn trong Supabase. Cần chạy file SQL cấp quyền (supabase/migrations/20261214010000_grant_api_access.sql).",
     linkOtherBrowser:
@@ -262,6 +266,12 @@ export const LMS = {
   fillPlaceholder: "Gõ kana hoặc romaji…",
   backToList: "Về danh sách",
   tryAgain: "Làm lại",
+  loadProblemTitle: "Chưa mở được bài tập",
+  loadProblemBody:
+    "Máy chủ không đọc được câu hỏi. Thường là do thiếu SUPABASE_SERVICE_ROLE_KEY trên Vercel (hoặc khoá sai). Chi tiết:",
+  errorTitle: "Ối, có lỗi rồi",
+  errorBody: "Trang này gặp lỗi trên máy chủ. Bấm thử lại; nếu vẫn lỗi, gửi mã dưới đây cho người làm web.",
+  errorRetry: "Thử lại",
   previewAsStudent: "Xem như học viên",
   previewBanner: "Bạn đang xem bài này như học viên. Bài làm thử sẽ được chấm nhưng không lưu.",
   backToAssignment: "Về bài tập",

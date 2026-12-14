@@ -8,6 +8,8 @@ import {
   MAX_CHOICES,
   MIN_CHOICES,
   N4_LAST_LESSON,
+  OTP_MAX_DIGITS,
+  OTP_MIN_DIGITS,
   N5_FIRST_LESSON,
   SESSION_NUMBERS,
   SKILLS,
@@ -133,3 +135,13 @@ export const OverrideScoreSchema = z.object({
   attemptId: z.uuid(),
   score: z.number().int().nonnegative().nullable(),
 });
+
+/** Second login step: the numeric code from the sign-in email. */
+export const VerifyCodeSchema = z.object({
+  email: z.email(),
+  code: z
+    .string()
+    .trim()
+    .regex(new RegExp(`^\\d{${OTP_MIN_DIGITS},${OTP_MAX_DIGITS}}$`)),
+});
+export type VerifyCodeInput = z.infer<typeof VerifyCodeSchema>;
