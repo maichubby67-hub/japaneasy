@@ -14,11 +14,17 @@ import { LESSON_37 } from "./lesson-37";
 import { LESSON_38 } from "./lesson-38";
 import { LESSON_39 } from "./lesson-39";
 import { LESSON_40 } from "./lesson-40";
+import { LESSON_41 } from "./lesson-41";
+import { LESSON_42 } from "./lesson-42";
+import { LESSON_43 } from "./lesson-43";
+import { LESSON_44 } from "./lesson-44";
+import { LESSON_45 } from "./lesson-45";
 
 const ALL: LessonContent[] = [
   LESSON_26, LESSON_27, LESSON_28, LESSON_29, LESSON_30,
   LESSON_31, LESSON_32, LESSON_33, LESSON_34, LESSON_35,
   LESSON_36, LESSON_37, LESSON_38, LESSON_39, LESSON_40,
+  LESSON_41, LESSON_42, LESSON_43, LESSON_44, LESSON_45,
 ];
 
 /** Every authored lesson, keyed by lesson number. Add new lessons to ALL. */

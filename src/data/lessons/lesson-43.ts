@@ -1,0 +1,110 @@
+// Lesson 43 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_43: LessonContent = {
+  lesson: 43,
+  grammarPoints: [
+    { id: "l43-gp1", pattern: "V-ます そうです", noteVi: "Có vẻ sắp ... (dự đoán dựa trên những gì nhìn thấy)." },
+    { id: "l43-gp2", pattern: "いA／なA そうです", noteVi: "Trông có vẻ .... いい → よさそう, ない → なさそう." },
+    { id: "l43-gp3", pattern: "V-て きます", noteVi: "Đi làm gì rồi quay lại." },
+  ],
+  vocab: [
+    vocab("ふえます", "増えます", "TĂNG", "tăng lên", "がいこくじんが ふえて います。", "Người nước ngoài đang tăng."),
+    vocab("へります", "減ります", "GIẢM", "giảm xuống", "こどもが へって います。", "Trẻ em đang giảm."),
+    vocab("あがります", "上がります", "THƯỢNG", "tăng (giá)", "ねだんが あがりそうです。", "Giá có vẻ sắp tăng."),
+    vocab("さがります", "下がります", "HẠ", "giảm (nhiệt độ)", "ねつが さがりました。", "Hạ sốt rồi."),
+    vocab("きれます", "切れます", "THIẾT", "đứt", "ひもが きれそうです。", "Sợi dây có vẻ sắp đứt."),
+    vocab("とれます", "", "", "tuột ra", "ボタンが とれそうです。", "Cúc áo có vẻ sắp tuột."),
+    vocab("おちます", "落ちます", "LẠC", "rơi", "にもつが おちそうです。", "Hành lý có vẻ sắp rơi."),
+    vocab("なくなります", "", "", "hết", "ガソリンが なくなりそうです。", "Xăng có vẻ sắp hết."),
+    vocab("へんな", "変な", "BIẾN", "lạ, kỳ quặc", "へんな おとが します。", "Có tiếng động lạ."),
+    vocab("しあわせな", "幸せな", "HẠNH", "hạnh phúc", "しあわせそうな かおですね。", "Khuôn mặt trông hạnh phúc nhỉ."),
+    vocab("らくな", "楽な", "LẠC", "nhàn, dễ chịu", "らくな しごとは ありません。", "Không có việc gì nhàn."),
+    vocab("うまい", "", "", "ngon, giỏi", "この ラーメンは うまいです。", "Mì ramen này ngon."),
+    vocab("まずい", "", "", "dở (vị)", "まずそうな りょうりですね。", "Món ăn trông dở nhỉ."),
+    vocab("つまらない", "", "", "nhàm chán", "つまらなそうな えいがです。", "Bộ phim trông nhàm chán."),
+    vocab("ガソリン", "", "", "xăng", "ガソリンを いれます。", "Đổ xăng."),
+    vocab("ひ", "火", "HỎA", "lửa", "ひを けして ください。", "Hãy tắt lửa."),
+    vocab("パンフレット", "", "", "tờ rơi giới thiệu", "パンフレットを もらって きます。", "Tôi đi lấy tờ rơi rồi về."),
+    vocab("いまにも", "今にも", "KIM", "sắp sửa (ngay bây giờ)", "いまにも あめが ふりそうです。", "Trời sắp mưa đến nơi."),
+    vocab("ゆうしょく", "夕食", "TỊCH THỰC", "bữa tối", "ゆうしょくを 買って きます。", "Đi mua bữa tối rồi về."),
+    vocab("じゅうぶん", "十分", "THẬP PHÂN", "đủ", "じかんは じゅうぶん ありそうです。", "Có vẻ đủ thời gian."),
+  ],
+  exerciseSets: [
+    {
+      id: "l43-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 43 (1): ～そうです (dáng vẻ)",
+      grammarPointIds: ["l43-gp1", "l43-gp2"],
+      questions: [
+        choice("l43-g1", "そらが くらいですね。いまにも 雨が ＿＿そうです。", ["ふって", "ふった", "ふり", "ふる"], 2),
+        choice("l43-g2", "この ケーキは ＿＿そうですね。", ["おいし", "おいしい", "おいしく", "おいしいな"], 0),
+        fill("l43-g3", "あの 人は げんき＿＿＿ですね。", "そう"),
+        choice("l43-g4", "この 本は ＿＿そうです。", ["よい", "よさ", "いい", "いさ"], 1),
+        choice("l43-g5", "ミラーさんは きょうは いそがしく ＿＿そうですね。", ["ない", "なく", "なし", "なさ"], 3),
+        choice("l43-g6", "ボタンが ＿＿そうですよ。", ["とれた", "とれ", "とれる", "とれて"], 1),
+        choice("l43-g7", "子どもたちは ＿＿そうに あそんで います。", ["たのしい", "たのしく", "たのしかった", "たのし"], 3),
+      ],
+    },
+    {
+      id: "l43-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 43 (2): ～てきます",
+      grammarPointIds: ["l43-gp3"],
+      questions: [
+        choice("l43-g8", "ちょっと たばこを ＿＿ きます。", ["買う", "買いに", "買って", "買い"], 2),
+        choice("l43-g9", "A：どこへ 行くんですか。\nB：ゆうびんきょくへ ＿＿。", ["行って きます", "行って いきます", "行きそうです", "行って います"], 0),
+        fill("l43-g10", "ちょっと トイレに 行っ＿ きます。", "て"),
+        choice("l43-g11", "ガソリンが なくなりそうですから、ガソリンを ＿＿ きます。", ["入れて", "入れ", "入る", "入れた"], 0),
+        choice("l43-g12", "パンフレットを もらって ＿＿から、ここで まって いて ください。", ["あります", "しまいます", "きます", "います"], 2),
+      ],
+    },
+    {
+      id: "l43-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 43",
+      grammarPointIds: [],
+      questions: [
+        fill("l43-k1", "増えます", "ふえます"),
+        fill("l43-k2", "減ります", "へります"),
+        fill("l43-k3", "幸せ", "しあわせ"),
+        fill("l43-k4", "夕食", "ゆうしょく"),
+        choice("l43-k5", "おちます", ["落ります", "降ちます", "洛ちます", "落ちます"], 3),
+        choice("l43-k6", "へんな", ["交な", "変な", "恋な", "返な"], 1),
+      ],
+    },
+    {
+      id: "l43-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 43",
+      grammarPointIds: [],
+      questions: [
+        choice("l43-v1", "この まちは がいこくじんが ＿＿ います。", ["きれて", "とれて", "ふえて", "おちて"], 2),
+        choice("l43-v2", "くすりを のんだら、ねつが ＿＿。", ["さがりました", "あがりました", "ふえました", "おちました"], 0),
+        choice("l43-v3", "くるまから ＿＿ おとが します。", ["しあわせな", "うまい", "へんな", "らくな"], 2),
+        choice("l43-v4", "この いすは ＿＿そうですね。すわっても いいですか。", ["へん", "らく", "まず", "つまら"], 1),
+        choice("l43-v5", "ひもが ＿＿そうです。あたらしいのに かえましょう。", ["ふえ", "さがり", "へり", "きれ"], 3),
+      ],
+    },
+    {
+      id: "l43-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 43",
+      passage:
+        "週末 友だちと 山へ ハイキングに 行きました。山の 上に つく 前に、そらが くらく なって、いまにも 雨が ふりそうでした。\n友だちは つかれて、とても ねむそうでした。それで、ちかくの 店で のみものを 買って きて、すこし 休みました。\n店の 人が「この 雨は すぐ やみそうですよ」と 言いました。30分ぐらい まったら、ほんとうに 雨が やんで、また あるけました。",
+      grammarPointIds: ["l43-gp1", "l43-gp2", "l43-gp3"],
+      questions: [
+        choice("l43-r1", "山の 上に つく 前、天気は どうでしたか。", ["ゆきが ふって いました", "かぜが つよかったです", "雨が ふりそうでした", "はれて いました"], 2),
+        choice("l43-r2", "友だちは どんな ようすでしたか。", ["ねむそうでした", "げんきそうでした", "うれしそうでした", "いそがしそうでした"], 0),
+        choice("l43-r3", "休む 前に 何を しましたか。", ["かさを 買いました", "山を おりました", "のみものを 買って きました", "店で ねました"], 2),
+      ],
+    },
+  ],
+};

@@ -1,0 +1,113 @@
+// Lesson 42 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_42: LessonContent = {
+  lesson: 42,
+  grammarPoints: [
+    { id: "l42-gp1", pattern: "V-る／N の ために、～", noteVi: "Để, vì (mục đích có chủ ý, hoặc vì lợi ích của ai)." },
+    { id: "l42-gp2", pattern: "V-る の に／N に 使います・いいです・便利です", noteVi: "Dùng để, tốt cho, tiện cho việc ...." },
+    { id: "l42-gp3", pattern: "V-る の に／N に かかります・必要です", noteVi: "Mất (thời gian, tiền) / cần để làm ...." },
+    { id: "l42-gp4", pattern: "数量詞 は／も", noteVi: "は: ít nhất là; も: những (nhiều hơn dự tính)." },
+  ],
+  vocab: [
+    vocab("つつみます", "包みます", "BAO", "gói", "プレゼントを つつんで ください。", "Hãy gói quà."),
+    vocab("わかします", "沸かします", "PHÍ", "đun sôi", "おゆを わかします。", "Đun nước sôi."),
+    vocab("まぜます", "混ぜます", "HỖN", "trộn", "さとうと たまごを まぜます。", "Trộn đường và trứng."),
+    vocab("けいさんします", "計算します", "KẾ TOÁN", "tính toán", "でんたくで けいさんします。", "Tính bằng máy tính."),
+    vocab("ならびます", "並びます", "TỊNH", "xếp hàng", "みせの まえに ならびました。", "Xếp hàng trước cửa hàng."),
+    vocab("じょうぶな", "丈夫な", "TRƯỢNG PHU", "bền, khỏe", "この かばんは じょうぶです。", "Cái túi này bền."),
+    vocab("べんごし", "弁護士", "BIỆN HỘ SĨ", "luật sư", "べんごしに なる ために べんきょうして います。", "Tôi đang học để thành luật sư."),
+    vocab("きょういく", "教育", "GIÁO DỤC", "giáo dục", "こどもの きょういくに お金が かかります。", "Giáo dục con cái tốn tiền."),
+    vocab("ぶんか", "文化", "VĂN HÓA", "văn hóa", "日本の ぶんかを しりたいです。", "Tôi muốn biết văn hóa Nhật."),
+    vocab("しゃかい", "社会", "XÃ HỘI", "xã hội", "しゃかいの ために はたらきます。", "Làm việc vì xã hội."),
+    vocab("ほうりつ", "法律", "PHÁP LUẬT", "pháp luật", "ほうりつを べんきょうして います。", "Tôi đang học luật."),
+    vocab("せんそう", "戦争", "CHIẾN TRANH", "chiến tranh", "せんそうは いけません。", "Chiến tranh là không được."),
+    vocab("へいわ", "平和", "BÌNH HÒA", "hòa bình", "せかいの へいわの ために。", "Vì hòa bình thế giới."),
+    vocab("もくてき", "目的", "MỤC ĐÍCH", "mục đích", "りょこうの もくてきは なんですか。", "Mục đích chuyến đi là gì?"),
+    vocab("ろんぶん", "論文", "LUẬN VĂN", "luận văn", "ろんぶんを 書くのに 1年 かかりました。", "Viết luận văn mất 1 năm."),
+    vocab("やかん", "", "", "ấm đun nước", "やかんで おゆを わかします。", "Đun nước bằng ấm."),
+    vocab("ふた", "", "", "nắp", "ふたを しめて ください。", "Hãy đóng nắp."),
+    vocab("かんづめ", "缶詰", "PHẪU CẬT", "đồ hộp", "かんづめを あけます。", "Mở đồ hộp."),
+    vocab("ふろしき", "風呂敷", "PHONG LỮ PHU", "khăn gói đồ", "ふろしきは ものを つつむのに つかいます。", "Furoshiki dùng để gói đồ."),
+    vocab("たいおんけい", "体温計", "THỂ ÔN KẾ", "nhiệt kế", "たいおんけいで ねつを はかります。", "Đo nhiệt bằng nhiệt kế."),
+    vocab("ざいりょう", "材料", "TÀI LIỆU", "nguyên vật liệu", "りょうりの ざいりょうを 買います。", "Mua nguyên liệu nấu ăn."),
+    vocab("いっしょうけんめい", "一生懸命", "NHẤT SINH HUYỀN MỆNH", "chăm chỉ hết sức", "いっしょうけんめい はたらきます。", "Làm việc hết sức."),
+  ],
+  exerciseSets: [
+    {
+      id: "l42-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 42 (1): ～ために",
+      grammarPointIds: ["l42-gp1"],
+      questions: [
+        choice("l42-g1", "じぶんの 店を ＿＿ ために、ちょきんして います。", ["もてる", "もった", "もって", "もつ"], 3),
+        choice("l42-g2", "けんこう＿＿ ために、毎朝 はしって います。", ["を", "の", "な", "に"], 1),
+        fill("l42-g3", "べんごしに なる＿＿＿、ほうりつを べんきょうして います。", "ために"),
+        choice("l42-g4", "かぞくの ＿＿、いっしょうけんめい はたらきます。", ["ために", "から", "のに", "ので"], 0),
+        choice("l42-g5", "日本の ぶんかを ＿＿ ために、日本へ 来ました。", ["しって", "しった", "しる", "しれる"], 2),
+        choice("l42-g6", "かぜを ひかない＿＿、まいにち てを あらいます。", ["ように", "ために", "のに", "ので"], 0),
+      ],
+    },
+    {
+      id: "l42-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 42 (2): ～のに使います・～のにかかります",
+      grammarPointIds: ["l42-gp2", "l42-gp3", "l42-gp4"],
+      questions: [
+        choice("l42-g7", "この はさみは はなを きる＿＿ つかいます。", ["ように", "ので", "のに", "ために"], 2),
+        choice("l42-g8", "この かばんは りょこう＿＿ べんりです。", ["の", "で", "を", "に"], 3),
+        fill("l42-g9", "うちを たてる＿＿ 3000万円 かかりました。", "のに"),
+        choice("l42-g10", "パスポートを とる＿＿ しゃしんが ひつようです。", ["ように", "ので", "のに", "のを"], 2),
+        choice("l42-g11", "この みせは いつも こんで いて、1時間＿＿ ならびました。", ["も", "は", "しか", "だけ"], 0),
+        choice("l42-g12", "ろんぶんを 書くのに すくなくとも 3か月＿＿ かかります。", ["だけ", "まで", "は", "しか"], 2),
+      ],
+    },
+    {
+      id: "l42-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 42",
+      grammarPointIds: [],
+      questions: [
+        fill("l42-k1", "教育", "きょういく"),
+        fill("l42-k2", "文化", "ぶんか"),
+        fill("l42-k3", "平和", "へいわ"),
+        fill("l42-k4", "目的", "もくてき"),
+        choice("l42-k5", "けいさん", ["討算", "計賛", "計算", "計箕"], 2),
+        choice("l42-k6", "ざいりょう", ["材料", "財料", "材科", "村料"], 0),
+      ],
+    },
+    {
+      id: "l42-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 42",
+      grammarPointIds: [],
+      questions: [
+        choice("l42-v1", "おちゃを いれる ために、やかんで おゆを ＿＿。", ["まぜます", "つつみます", "ならびます", "わかします"], 3),
+        choice("l42-v2", "プレゼントですから、きれいに ＿＿ いただけませんか。", ["けいさんして", "つつんで", "まぜて", "わかして"], 1),
+        choice("l42-v3", "この くつは ＿＿ですから、ながく はけます。", ["ふくざつ", "へいわ", "ひつよう", "じょうぶ"], 3),
+        choice("l42-v4", "ねつを はかるのに ＿＿を つかいます。", ["たいおんけい", "やかん", "ふろしき", "かんづめ"], 0),
+        choice("l42-v5", "こんどの りょこうの ＿＿は おんせんです。", ["せんそう", "ろんぶん", "もくてき", "ほうりつ"], 2),
+      ],
+    },
+    {
+      id: "l42-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 42",
+      passage:
+        "「ふろしき」を しって いますか。ふろしきは 四角い ぬのです。むかしから 日本で ものを つつんだり、はこんだり するのに つかわれて います。\nふろしきは とても べんりです。おべんとうを つつむのにも、ワインの びんを はこぶのにも つかえます。つかわない ときは 小さく たためます。\nさいきん、ごみを へらす ために、ふくろの かわりに ふろしきを つかう 人が ふえて います。",
+      grammarPointIds: ["l42-gp1", "l42-gp2"],
+      questions: [
+        choice("l42-r1", "ふろしきは 何に つかいますか。", ["りょうりを 作るのに", "おゆを わかすのに", "ねつを はかるのに", "ものを つつんだり はこんだり するのに"], 3),
+        choice("l42-r2", "つかわない とき、ふろしきは どう なりますか。", ["かざります", "小さく たためます", "すてます", "あらいます"], 1),
+        choice("l42-r3", "さいきん どうして ふろしきを つかう 人が ふえて いますか。", ["やすい ため", "きれいな ため", "むかしの ものが すきな ため", "ごみを へらす ため"], 3),
+      ],
+    },
+  ],
+};

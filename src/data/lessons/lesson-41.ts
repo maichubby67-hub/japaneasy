@@ -1,0 +1,113 @@
+// Lesson 41 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_41: LessonContent = {
+  lesson: 41,
+  grammarPoints: [
+    { id: "l41-gp1", pattern: "N を いただきます／くださいます／やります", noteVi: "Cho nhận kính ngữ: nhận từ người trên (いただく), người trên cho mình (くださる), cho người dưới, con vật, cây (やる)." },
+    { id: "l41-gp2", pattern: "V-て いただきます／くださいます／やります", noteVi: "Được người trên làm cho / người trên làm cho mình / mình làm cho người dưới." },
+    { id: "l41-gp3", pattern: "V-て くださいませんか", noteVi: "Nhờ vả lịch sự hơn ～て ください." },
+    { id: "l41-gp4", pattern: "N に V（お祝いに・お土産に）", noteVi: "に chỉ mục đích, dịp: làm quà mừng, làm quà lưu niệm." },
+  ],
+  vocab: [
+    vocab("いただきます", "", "", "nhận (khiêm nhường)", "先生に ほんを いただきました。", "Tôi được thầy tặng sách."),
+    vocab("くださいます", "", "", "cho (tôn kính)", "社長が とけいを くださいました。", "Giám đốc đã tặng tôi đồng hồ."),
+    vocab("やります", "", "", "cho (người dưới, động vật)", "いぬに えさを やります。", "Cho chó ăn."),
+    vocab("めずらしい", "珍しい", "TRÂN", "hiếm, lạ", "めずらしい きってを もらいました。", "Tôi nhận được con tem hiếm."),
+    vocab("おいわい", "お祝い", "CHÚC", "quà mừng, chúc mừng", "けっこんの おいわいに なにを あげますか。", "Tặng gì làm quà cưới?"),
+    vocab("おとしだま", "お年玉", "NIÊN NGỌC", "tiền mừng tuổi", "こどもに おとしだまを やります。", "Lì xì cho trẻ con."),
+    vocab("おみまい", "お見舞い", "KIẾN VŨ", "thăm người ốm", "びょういんへ おみまいに 行きます。", "Đi thăm người ốm ở bệnh viện."),
+    vocab("きょうみ", "興味", "HỨNG VỊ", "sự quan tâm, hứng thú", "日本の れきしに きょうみが あります。", "Tôi quan tâm lịch sử Nhật."),
+    vocab("じょうほう", "情報", "TÌNH BÁO", "thông tin", "じょうほうを あつめます。", "Thu thập thông tin."),
+    vocab("ぶんぽう", "文法", "VĂN PHÁP", "ngữ pháp", "ぶんぽうを おしえて いただきました。", "Tôi được dạy ngữ pháp."),
+    vocab("えさ", "", "", "thức ăn cho động vật", "さかなに えさを やります。", "Cho cá ăn."),
+    vocab("おもちゃ", "", "", "đồ chơi", "むすこに おもちゃを 買って やりました。", "Tôi mua đồ chơi cho con trai."),
+    vocab("えほん", "絵本", "HỘI BẢN", "sách tranh", "むすめに えほんを 読んで やります。", "Đọc sách tranh cho con gái."),
+    vocab("くつした", "靴下", "NGOA HẠ", "tất", "くつしたを プレゼントしました。", "Tặng đôi tất."),
+    vocab("てぶくろ", "手袋", "THỦ ĐẠI", "găng tay", "てぶくろを いただきました。", "Tôi được tặng găng tay."),
+    vocab("ようちえん", "幼稚園", "ẤU TRĨ VIÊN", "mẫu giáo", "むすこは ようちえんに かよって います。", "Con trai tôi đi mẫu giáo."),
+    vocab("れいぼう", "冷房", "LÃNH PHÒNG", "điều hòa (làm mát)", "れいぼうを つけて くださいませんか。", "Bật điều hòa giúp tôi được không?"),
+    vocab("おんど", "温度", "ÔN ĐỘ", "nhiệt độ", "おんどを さげて ください。", "Hãy giảm nhiệt độ."),
+    vocab("そふ", "祖父", "TỔ PHỤ", "ông (mình)", "そふに じてんしゃを 買って もらいました。", "Tôi được ông mua xe đạp."),
+    vocab("そぼ", "祖母", "TỔ MẪU", "bà (mình)", "そぼは 80さいです。", "Bà tôi 80 tuổi."),
+    vocab("まご", "孫", "TÔN", "cháu", "まごに おもちゃを 買って やりました。", "Tôi mua đồ chơi cho cháu."),
+    vocab("このあいだ", "この間", "GIAN", "hôm nọ", "このあいだは ありがとう ございました。", "Cảm ơn về hôm nọ."),
+  ],
+  exerciseSets: [
+    {
+      id: "l41-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 41 (1): いただきます・くださいます・やります",
+      grammarPointIds: ["l41-gp1", "l41-gp4"],
+      questions: [
+        choice("l41-g1", "わたしは 先生に じしょを ＿＿。", ["さしあげました", "いただきました", "くださいました", "やりました"], 1),
+        choice("l41-g2", "社長が わたしに おみやげを ＿＿。", ["いただきました", "やりました", "もらいました", "くださいました"], 3),
+        choice("l41-g3", "毎朝 犬に えさを ＿＿。", ["もらいます", "やります", "くださいます", "いただきます"], 1),
+        fill("l41-g4", "おとうとに おとしだまを や＿＿＿＿。", "りました"),
+        choice("l41-g5", "友だちの けっこんの おいわい＿＿ さらを 買いました。", ["に", "で", "を", "と"], 0),
+        choice("l41-g6", "先生の おくさんが わたしに ケーキを 作って ＿＿。", ["やりました", "あげました", "くださいました", "いただきました"], 2),
+      ],
+    },
+    {
+      id: "l41-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 41 (2): ～ていただきます・～てくださいます・～てやります",
+      grammarPointIds: ["l41-gp2", "l41-gp3"],
+      questions: [
+        choice("l41-g7", "わたしは 先生に さくぶんを なおして ＿＿。", ["いただきました", "くださいました", "やりました", "あげました"], 0),
+        choice("l41-g8", "ぶちょうが えきまで くるまで おくって ＿＿。", ["もらいました", "くださいました", "いただきました", "やりました"], 1),
+        fill("l41-g9", "むすこに じてんしゃの のりかたを 教えて や＿＿＿＿。", "りました"),
+        choice("l41-g10", "すみませんが、しゃしんを とって ＿＿。", ["やりませんか", "くださいましたか", "くださいませんか", "いただきませんか"], 2),
+        choice("l41-g11", "そぼが 子どもの ころ よく 絵本を 読んで ＿＿。", ["くれました", "やりました", "いただきました", "あげました"], 0),
+        choice("l41-g12", "わたしは 田中先生に 日本の 会社を しょうかいして ＿＿。", ["やりました", "さしあげました", "いただきました", "くださいました"], 2),
+      ],
+    },
+    {
+      id: "l41-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 41",
+      grammarPointIds: [],
+      questions: [
+        fill("l41-k1", "情報", "じょうほう"),
+        fill("l41-k2", "文法", "ぶんぽう"),
+        fill("l41-k3", "温度", "おんど"),
+        fill("l41-k4", "祖父", "そふ"),
+        choice("l41-k5", "めずらしい", ["珍しい", "診しい", "珠しい", "参しい"], 0),
+        choice("l41-k6", "きょうみ", ["與味", "共味", "興味", "興未"], 2),
+      ],
+    },
+    {
+      id: "l41-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 41",
+      grammarPointIds: [],
+      questions: [
+        choice("l41-v1", "ともだちが にゅういんしたので、＿＿に 行きます。", ["えさ", "おみまい", "おいわい", "おとしだま"], 1),
+        choice("l41-v2", "わたしは 日本の アニメに ＿＿が あります。", ["じょうほう", "おんど", "ぶんぽう", "きょうみ"], 3),
+        choice("l41-v3", "さむいので、＿＿を して 出かけます。", ["れいぼう", "てぶくろ", "えほん", "おもちゃ"], 1),
+        choice("l41-v4", "あついですね。＿＿を つけましょうか。", ["ようちえん", "まご", "れいぼう", "おんど"], 2),
+        choice("l41-v5", "この 花は 日本では ＿＿ 花です。あまり 見ません。", ["めずらしい", "かわいい", "うれしい", "やさしい"], 0),
+      ],
+    },
+    {
+      id: "l41-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 41",
+      passage:
+        "先週 わたしの たんじょうびでした。日本語の 先生が きれいな ハンカチを くださいました。クラスの 友だちは ケーキを 作って くれました。\nこの 間は 先生に さくぶんを なおして いただきました。先生は いつも しんせつに 教えて くださいます。\nわたしも 国の おとうとに 日本の 絵本を 送って やりました。おとうとは とても よろこんで いました。",
+      grammarPointIds: ["l41-gp1", "l41-gp2"],
+      questions: [
+        choice("l41-r1", "先生は 何を くださいましたか。", ["さくぶん", "ハンカチ", "ケーキ", "絵本"], 1),
+        choice("l41-r2", "ケーキを 作ったのは だれですか。", ["先生", "おとうと", "「わたし」", "クラスの 友だち"], 3),
+        choice("l41-r3", "「わたし」は おとうとに 何を しましたか。", ["ハンカチを あげました", "絵本を 送りました", "ケーキを 作りました", "さくぶんを なおしました"], 1),
+      ],
+    },
+  ],
+};

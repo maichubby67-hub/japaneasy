@@ -1,0 +1,110 @@
+// Lesson 45 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_45: LessonContent = {
+  lesson: 45,
+  grammarPoints: [
+    { id: "l45-gp1", pattern: "V-る／V-ない／V-た・いA・なA-な・N の 場合は、～", noteVi: "Trường hợp ... thì ... (giả định, hướng dẫn xử lý)." },
+    { id: "l45-gp2", pattern: "普通形 のに、～", noteVi: "Mặc dù ... vậy mà ... (kết quả trái ý, bất mãn, tiếc nuối). なA・N: ～なのに." },
+  ],
+  vocab: [
+    vocab("しんじます", "信じます", "TÍN", "tin", "あなたを しんじて います。", "Tôi tin bạn."),
+    vocab("キャンセルします", "", "", "hủy", "よやくを キャンセルしました。", "Tôi đã hủy đặt chỗ."),
+    vocab("しらせます", "知らせます", "TRI", "thông báo", "けっかを メールで しらせます。", "Thông báo kết quả qua email."),
+    vocab("ほしょうしょ", "保証書", "BẢO CHỨNG THƯ", "giấy bảo hành", "ほしょうしょを なくさないで ください。", "Đừng làm mất giấy bảo hành."),
+    vocab("りょうしゅうしょ", "領収書", "LĨNH THU THƯ", "hóa đơn", "りょうしゅうしょを ください。", "Cho tôi hóa đơn."),
+    vocab("キャンプ", "", "", "cắm trại", "なつに キャンプに 行きます。", "Mùa hè đi cắm trại."),
+    vocab("ちゅうし", "中止", "TRUNG CHỈ", "hủy bỏ, đình chỉ", "雨の ばあいは ちゅうしです。", "Trường hợp mưa thì hủy."),
+    vocab("てん", "点", "ĐIỂM", "điểm", "テストで いい てんを とりました。", "Tôi được điểm tốt."),
+    vocab("うめ", "梅", "MAI", "hoa mơ", "うめの はなが さきました。", "Hoa mơ đã nở."),
+    vocab("きゅうに", "急に", "CẤP", "đột nhiên", "きゅうに 雨が ふって きました。", "Đột nhiên trời mưa."),
+    vocab("むりに", "無理に", "VÔ LÝ", "cố ép", "むりに たべなくても いいです。", "Không cần cố ăn."),
+    vocab("たのしみに して います", "楽しみに して います", "LẠC", "mong chờ", "りょこうを たのしみに して います。", "Tôi đang mong chờ chuyến đi."),
+    vocab("かかりいん", "係員", "HỆ VIÊN", "nhân viên phụ trách", "かかりいんに 聞いて ください。", "Hãy hỏi nhân viên phụ trách."),
+    vocab("コース", "", "", "lộ trình, khóa", "マラソンの コースを あるきます。", "Đi bộ trên đường chạy marathon."),
+    vocab("ゆうしょうします", "優勝します", "ƯU THẮNG", "vô địch", "わたしの チームが ゆうしょうしました。", "Đội tôi đã vô địch."),
+    vocab("なやみ", "悩み", "NÃO", "nỗi phiền muộn", "なやみが あったら、そうだんして ください。", "Nếu có phiền muộn hãy trao đổi."),
+    vocab("めざましどけい", "目覚まし時計", "MỤC GIÁC THỜI KẾ", "đồng hồ báo thức", "めざましどけいが なりませんでした。", "Đồng hồ báo thức không reo."),
+    vocab("めが さめます", "目が 覚めます", "MỤC GIÁC", "tỉnh giấc", "6じに めが さめました。", "Tôi tỉnh dậy lúc 6 giờ."),
+    vocab("なります", "鳴ります", "MINH", "reo, kêu", "でんわが なって います。", "Điện thoại đang reo."),
+    vocab("セットします", "", "", "cài đặt", "めざましを 6じに セットしました。", "Tôi cài báo thức lúc 6 giờ."),
+    vocab("それでも", "", "", "dù vậy", "それでも あきらめません。", "Dù vậy tôi không bỏ cuộc."),
+  ],
+  exerciseSets: [
+    {
+      id: "l45-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 45 (1): ～場合は",
+      grammarPointIds: ["l45-gp1"],
+      questions: [
+        choice("l45-g1", "かじの ＿＿は、エレベーターを つかわないで ください。", ["あいだ", "まえ", "ばあい", "ほう"], 2),
+        choice("l45-g2", "かいぎに まにあわない ばあい＿＿、れんらくして ください。", ["は", "が", "を", "で"], 0),
+        fill("l45-g3", "雨＿ ばあいは、キャンプは ちゅうしです。", "の"),
+        choice("l45-g4", "からだの ちょうしが ＿＿ばあいは、むりを しないで ください。", ["わるいの", "わるい", "わるく", "わるいな"], 1),
+        choice("l45-g5", "パスポートを ＿＿ばあいは、すぐ たいしかんに 知らせて ください。", ["なくして", "なくさ", "なくしよう", "なくした"], 3),
+        choice("l45-g6", "サイズが ふべん＿＿ ばあいは、こうかんできます。", ["で", "な", "の", "だ"], 1),
+      ],
+    },
+    {
+      id: "l45-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 45 (2): ～のに",
+      grammarPointIds: ["l45-gp2"],
+      questions: [
+        choice("l45-g7", "やくそくを した＿＿、かのじょは 来ませんでした。", ["ので", "ために", "ばあい", "のに"], 3),
+        choice("l45-g8", "きょうは 日曜日 ＿＿、しごとを しなければ なりません。", ["だのに", "ので", "なのに", "のに"], 2),
+        fill("l45-g9", "いっしょうけんめい べんきょうした＿＿、しけんに おちました。", "のに"),
+        choice("l45-g10", "めざましどけいを セットした＿＿、なりませんでした。", ["から", "ば", "のに", "ので"], 2),
+        choice("l45-g11", "この みせは ＿＿のに、おいしくないです。", ["たかい", "たかいな", "たかく", "たかくて"], 0),
+        choice("l45-g12", "しずか＿＿のに、ねむれませんでした。", ["の", "で", "な", "だ"], 2),
+      ],
+    },
+    {
+      id: "l45-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 45",
+      grammarPointIds: [],
+      questions: [
+        fill("l45-k1", "中止", "ちゅうし"),
+        fill("l45-k2", "保証書", "ほしょうしょ"),
+        fill("l45-k3", "係員", "かかりいん"),
+        fill("l45-k4", "優勝", "ゆうしょう"),
+        choice("l45-k5", "しんじます", ["伸じます", "言じます", "新じます", "信じます"], 3),
+        choice("l45-k6", "きゅうに", ["息に", "急に", "忌に", "級に"], 1),
+      ],
+    },
+    {
+      id: "l45-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 45",
+      grammarPointIds: [],
+      questions: [
+        choice("l45-v1", "かいものを したら、＿＿を もらって ください。", ["コース", "うめ", "りょうしゅうしょ", "なやみ"], 2),
+        choice("l45-v2", "ホテルの よやくを ＿＿しました。", ["キャンセル", "セット", "ゆうしょう", "キャンプ"], 0),
+        choice("l45-v3", "あしたの りょこう、＿＿ して いますね。", ["きゅうに", "それでも", "たのしみに", "むりに"], 2),
+        choice("l45-v4", "あさ 5時に ＿＿が さめて しまいました。", ["あたま", "め", "みみ", "て"], 1),
+        choice("l45-v5", "わからない ことは ＿＿に 聞いて ください。", ["ほしょうしょ", "めざましどけい", "てん", "かかりいん"], 3),
+      ],
+    },
+    {
+      id: "l45-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 45",
+      passage:
+        "（マラソン大会の お知らせ）\n日時：3月10日（日）朝 9時 スタート\nばしょ：さくら こうえん\n・雨の ばあいも 大会は おこないます。でも、たいふうや 大雨の ばあいは ちゅうしです。ちゅうしの ばあいは、前の 日の 夜 8時までに メールで 知らせます。\n・とちゅうで ぐあいが わるく なった ばあいは、ちかくの かかりいんに 言って ください。\n・りょうしゅうしょが ひつような ばあいは、うけつけで 言って ください。",
+      grammarPointIds: ["l45-gp1"],
+      questions: [
+        choice("l45-r1", "雨が ふった ばあい、大会は どう なりますか。", ["つぎの 日に なります", "時間が かわります", "おこないます", "ちゅうしです"], 2),
+        choice("l45-r2", "ちゅうしの ばあいは、いつまでに 知らせますか。", ["前の 日の 夜 8時", "当日の 朝 9時", "3月10日の 夜", "前の 日の 朝"], 0),
+        choice("l45-r3", "とちゅうで ぐあいが わるく なったら、どう しますか。", ["メールします", "家に 帰ります", "かかりいんに 言います", "うけつけに 行きます"], 2),
+      ],
+    },
+  ],
+};
