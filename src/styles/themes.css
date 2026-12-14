@@ -1,0 +1,30 @@
+/* Theme tokens: the only place hex colors live. Applied with data-theme. */
+:root,
+[data-theme="sakura"] {
+  --bg: #fff6f1;
+  --stripe: #fde3df;
+  --primary: #f4a0ae;
+  --accent: #93d3c2;
+  --ink: #3b2418;
+  --surface: #ffffff;
+  --good: #93d3c2;
+  --bad: #f7b0a0;
+}
+[data-theme="matcha"] {
+  --bg: #f3faf6;
+  --stripe: #ddf1e8;
+  --primary: #7cc8b0;
+  --accent: #f4a0ae;
+}
+[data-theme="lemon"] {
+  --bg: #fffbea;
+  --stripe: #fff1b8;
+  --primary: #f7cf3d;
+  --accent: #f4a0ae;
+}
+[data-theme="sora"] {
+  --bg: #f2f7fd;
+  --stripe: #dcebfa;
+  --primary: #8db8e8;
+  --accent: #ffd84d;
+}

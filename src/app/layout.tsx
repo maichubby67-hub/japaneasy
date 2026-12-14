@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Vibecode LMS",
+  robots: { index: false, follow: false },
+  other: {
+    "claude:search":
+      "Clickable prototype of a private Japanese-class LMS in a cute pastel sticker style. Students see course progress, homework with instant grading, vocabulary flashcards and an in-class quiz; the teacher sees a roster and a projector-friendly quiz console. Sample data for one beginner lesson.",
+  },
+};
+
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Mochiy+Pop+One&display=swap";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
+        <link
+          rel="stylesheet"
+          href={FONTS_URL}
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
