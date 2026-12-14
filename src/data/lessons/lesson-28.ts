@@ -1,0 +1,113 @@
+// Lesson 28 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_28: LessonContent = {
+  lesson: 28,
+  grammarPoints: [
+    { id: "l28-gp1", pattern: "V1ます ながら V2", noteVi: "Vừa làm V1 vừa làm V2 (V2 là hành động chính)." },
+    { id: "l28-gp2", pattern: "V-て います（習慣）", noteVi: "Thói quen, việc làm thường xuyên trong một thời gian dài." },
+    { id: "l28-gp3", pattern: "普通形 し、普通形 し、～", noteVi: "Liệt kê nhiều lý do / đặc điểm: vừa ... lại ...." },
+    { id: "l28-gp4", pattern: "それで・それに", noteVi: "それで: vì vậy (kết quả). それに: hơn nữa (thêm ý)." },
+  ],
+  vocab: [
+    vocab("うれます", "売れます", "MẠI", "bán chạy", "この パンは よく うれます。", "Bánh mì này bán rất chạy."),
+    vocab("おどります", "踊ります", "DŨNG", "nhảy, múa", "みんなで おどりました。", "Mọi người cùng nhảy."),
+    vocab("えらびます", "選びます", "TUYỂN", "chọn", "すきな いろを えらんで ください。", "Hãy chọn màu bạn thích."),
+    vocab("かよいます", "通います", "THÔNG", "đi đi về về (trường, chỗ làm)", "バスで だいがくに かよって います。", "Tôi đi học đại học bằng xe buýt."),
+    vocab("メモします", "", "", "ghi chép", "だいじな ことを メモします。", "Ghi lại điều quan trọng."),
+    vocab("まじめな", "", "", "nghiêm túc, chăm chỉ", "かれは まじめな がくせいです。", "Anh ấy là sinh viên nghiêm túc."),
+    vocab("ねっしんな", "熱心な", "NHIỆT TÂM", "nhiệt tình, hăng say", "ねっしんに べんきょうして います。", "Đang học hành say mê."),
+    vocab("やさしい", "優しい", "ƯU", "hiền, tốt bụng", "やさしい せんせいです。", "Là cô giáo hiền."),
+    vocab("けいけん", "経験", "KINH NGHIỆM", "kinh nghiệm", "しごとの けいけんが あります。", "Tôi có kinh nghiệm làm việc."),
+    vocab("にんき", "人気", "NHÂN KHÍ", "được ưa chuộng", "この みせは にんきが あります。", "Cửa hàng này được yêu thích."),
+    vocab("かたち", "形", "HÌNH", "hình dạng", "おもしろい かたちの いすです。", "Cái ghế có hình dạng thú vị."),
+    vocab("あじ", "味", "VỊ", "vị", "あまい あじが します。", "Có vị ngọt."),
+    vocab("ねだん", "値段", "TRỊ ĐOẠN", "giá cả", "ねだんが たかいです。", "Giá đắt."),
+    vocab("きゅうりょう", "給料", "CẤP LIỆU", "lương", "きゅうりょうが あがりました。", "Lương đã tăng."),
+    vocab("ばんぐみ", "番組", "PHIÊN TỔ", "chương trình (TV, radio)", "すきな ばんぐみは なんですか。", "Chương trình bạn thích là gì?"),
+    vocab("しょうせつ", "小説", "TIỂU THUYẾT", "tiểu thuyết", "ねる まえに しょうせつを よみます。", "Tôi đọc tiểu thuyết trước khi ngủ."),
+    vocab("かしゅ", "歌手", "CA THỦ", "ca sĩ", "あの かしゅは にんきが あります。", "Ca sĩ đó được yêu thích."),
+    vocab("むすこ", "息子", "TỨC TỬ", "con trai (mình)", "むすこは 10さいです。", "Con trai tôi 10 tuổi."),
+    vocab("むすめ", "娘", "NƯƠNG", "con gái (mình)", "むすめは ピアノを ならって います。", "Con gái tôi đang học piano."),
+    vocab("しゅうかん", "習慣", "TẬP QUÁN", "thói quen, tập quán", "日本の しゅうかんを ならいました。", "Tôi đã học phong tục Nhật."),
+    vocab("じぶん", "自分", "TỰ PHÂN", "bản thân, tự mình", "じぶんで りょうりします。", "Tự mình nấu ăn."),
+    vocab("しょうらい", "将来", "TƯƠNG LAI", "tương lai", "しょうらい 先生に なりたいです。", "Tương lai tôi muốn làm giáo viên."),
+  ],
+  exerciseSets: [
+    {
+      id: "l28-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 28 (1): ～ながら・～ています（thói quen）",
+      grammarPointIds: ["l28-gp1", "l28-gp2"],
+      questions: [
+        choice("l28-g1", "音楽を ＿＿ べんきょうします。", ["聞いて ながら", "聞きながら", "聞くながら", "聞いたながら"], 1),
+        choice("l28-g2", "コーヒーを ＿＿ しんぶんを 読みます。", ["のみながら", "のんで", "のむと", "のみたい"], 0),
+        fill("l28-g3", "テレビを 見＿＿＿ ごはんを 食べないで ください。", "ながら"),
+        choice("l28-g4", "毎朝 こうえんを ＿＿。", ["はしります いました", "はしって います", "はしり ながら", "はしって あります"], 1),
+        choice("l28-g5", "むすめは 月よう日と 木よう日に ピアノ きょうしつに ＿＿ います。", ["かよって", "かよい", "かよう", "かよった"], 0),
+        choice("l28-g6", "はたらき＿＿ 大学で べんきょうして います。", ["ので", "し", "ながら", "から"], 2),
+      ],
+    },
+    {
+      id: "l28-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 28 (2): ～し、～し・それで・それに",
+      grammarPointIds: ["l28-gp3", "l28-gp4"],
+      questions: [
+        choice("l28-g7", "この 店は 安い＿＿、おいしいし、いつも 人が 多いです。", ["し", "から", "ながら", "で"], 0),
+        choice("l28-g8", "あの 先生は しんせつ＿＿、話も おもしろいです。", ["し", "だし", "なし", "でし"], 1),
+        fill("l28-g9", "きょうは 雨＿＿＿、さむいし、どこも 行きたくないです。", "だし"),
+        choice("l28-g10", "A：どうして この アパートに したんですか。\nB：えきから 近い＿＿、へやも ひろいし……。", ["から", "し", "ので", "ながら"], 1),
+        choice("l28-g11", "この へやは ひろいです。＿＿、まどから 海も 見えます。", ["それで", "それに", "でも", "じゃ"], 1),
+        choice("l28-g12", "けさ ねぼうしました。＿＿、会社に おくれました。", ["それに", "それで", "でも", "それから"], 1),
+      ],
+    },
+    {
+      id: "l28-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 28",
+      grammarPointIds: [],
+      questions: [
+        fill("l28-k1", "経験", "けいけん"),
+        fill("l28-k2", "値段", "ねだん"),
+        fill("l28-k3", "将来", "しょうらい"),
+        fill("l28-k4", "歌手", "かしゅ"),
+        choice("l28-k5", "えらびます", ["運びます", "選びます", "遊びます", "呼びます"], 1),
+        choice("l28-k6", "にんき", ["人気", "人木", "入気", "人期"], 0),
+      ],
+    },
+    {
+      id: "l28-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 28",
+      grammarPointIds: [],
+      questions: [
+        choice("l28-v1", "この ケーキは よく ＿＿ます。きょうも もう ありません。", ["うれ", "えらび", "かよい", "おどり"], 0),
+        choice("l28-v2", "先生の 話を ＿＿しながら 聞きます。", ["メモ", "ガム", "ドラマ", "ボーナス"], 0),
+        choice("l28-v3", "これは どんな ＿＿が しますか。……すこし あまいです。", ["かたち", "あじ", "いろ", "こえ"], 1),
+        choice("l28-v4", "かれは しごとに とても ＿＿です。毎日 おそくまで はたらいて います。", ["ねっしん", "しんぱい", "じゆう", "ひま"], 0),
+        choice("l28-v5", "テレビで 好きな ＿＿を 見ます。", ["しょうせつ", "ばんぐみ", "きゅうりょう", "しゅうかん"], 1),
+      ],
+    },
+    {
+      id: "l28-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 28",
+      passage:
+        "わたしは 会社員です。でも、しょうらい 料理の 先生に なりたいです。それで、毎週 土よう日に 料理きょうしつに かよって います。\nきょうしつの 先生は やさしいし、教え方も じょうずです。それに、ほかの 学生とも 友だちに なれました。\n家でも ラジオを 聞きながら よく 料理を します。むすこは わたしの 料理が 大好きです。",
+      grammarPointIds: ["l28-gp1", "l28-gp2", "l28-gp3", "l28-gp4"],
+      questions: [
+        choice("l28-r1", "「わたし」は しょうらい 何に なりたいですか。", ["会社員", "料理の 先生", "歌手", "医者"], 1),
+        choice("l28-r2", "料理きょうしつは いつですか。", ["毎日", "毎週 日よう日", "毎週 土よう日", "月に 1かい"], 2),
+        choice("l28-r3", "家で 料理を する とき、何を しますか。", ["テレビを 見ます", "ラジオを 聞きます", "メモします", "むすこと 話します"], 1),
+      ],
+    },
+  ],
+};
