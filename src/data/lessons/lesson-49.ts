@@ -1,0 +1,110 @@
+// Lesson 49 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_49: LessonContent = {
+  lesson: 49,
+  grammarPoints: [
+    { id: "l49-gp1", pattern: "尊敬語：V-れる／V-られる", noteVi: "Tôn kính ngữ dạng bị động (cùng hình thức với thể bị động)." },
+    { id: "l49-gp2", pattern: "お V-ます に なります", noteVi: "Tôn kính ngữ: お＋Vます＋になります (không dùng cho động từ 1 âm tiết như 見ます, います)." },
+    { id: "l49-gp3", pattern: "特別な尊敬語（いらっしゃる・めしあがる・おっしゃる・なさる・ごらんになる・ごぞんじだ）", noteVi: "Các động từ tôn kính đặc biệt." },
+    { id: "l49-gp4", pattern: "お V-ます ください", noteVi: "Mời / xin hãy ... (lịch sự hơn ～て ください)." },
+  ],
+  vocab: [
+    vocab("りようします", "利用します", "LỢI DỤNG", "sử dụng", "どなたでも りようできます。", "Ai cũng có thể sử dụng."),
+    vocab("つとめます", "勤めます", "CẦN", "làm việc (cho công ty)", "ぎんこうに つとめて います。", "Tôi làm ở ngân hàng."),
+    vocab("かけます", "", "", "ngồi (ghế)", "どうぞ おかけ ください。", "Xin mời ngồi."),
+    vocab("すごします", "過ごします", "QUÁ", "trải qua", "なつやすみは どう すごされましたか。", "Kỳ nghỉ hè anh/chị đã trải qua thế nào?"),
+    vocab("いらっしゃいます", "", "", "đi, đến, ở (tôn kính)", "社長は いま 会議室に いらっしゃいます。", "Giám đốc đang ở phòng họp."),
+    vocab("めしあがります", "召し上がります", "TRIỆU THƯỢNG", "ăn, uống (tôn kính)", "どうぞ めしあがって ください。", "Xin mời dùng."),
+    vocab("おっしゃいます", "", "", "nói (tôn kính)", "先生が そう おっしゃいました。", "Thầy đã nói vậy."),
+    vocab("なさいます", "", "", "làm (tôn kính)", "なにを なさって いますか。", "Ngài đang làm gì ạ?"),
+    vocab("ごらんに なります", "ご覧に なります", "LÃM", "xem (tôn kính)", "この しゃしんを ごらんに なりましたか。", "Ngài đã xem bức ảnh này chưa?"),
+    vocab("ごぞんじです", "ご存じです", "TỒN", "biết (tôn kính)", "この ニュースを ごぞんじですか。", "Ngài có biết tin này không?"),
+    vocab("あいさつ", "挨拶", "AI TẠT", "chào hỏi, phát biểu", "社長が あいさつを なさいます。", "Giám đốc sẽ phát biểu."),
+    vocab("りょかん", "旅館", "LỮ QUÁN", "nhà trọ kiểu Nhật", "りょかんに とまりました。", "Tôi đã nghỉ ở ryokan."),
+    vocab("バスてい", "バス停", "ĐÌNH", "bến xe buýt", "バスていで おまち ください。", "Xin hãy đợi ở bến xe buýt."),
+    vocab("おくさま", "奥様", "ÁO DẠNG", "phu nhân (vợ người khác)", "おくさまは おげんきですか。", "Phu nhân có khỏe không ạ?"),
+    vocab("たまに", "", "", "thỉnh thoảng", "たまに ゴルフを なさいます。", "Thỉnh thoảng ông ấy chơi golf."),
+    vocab("どなたでも", "", "", "bất cứ ai", "どなたでも さんかできます。", "Ai cũng có thể tham gia."),
+    vocab("しゃちょう", "社長", "XÃ TRƯỞNG", "giám đốc", "しゃちょうは もう かえられました。", "Giám đốc đã về rồi."),
+    vocab("かいぎしつ", "会議室", "HỘI NGHỊ THẤT", "phòng họp", "かいぎしつで おまち ください。", "Xin hãy đợi ở phòng họp."),
+  ],
+  exerciseSets: [
+    {
+      id: "l49-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 49 (1): ～れる／られる・お～になります",
+      grammarPointIds: ["l49-gp1", "l49-gp2"],
+      questions: [
+        choice("l49-g1", "社長は もう ＿＿。", ["かえらせました", "おかえりしました", "かえられました", "かえらされました"], 2),
+        choice("l49-g2", "先生は 何時に ＿＿か。", ["おかえりに なります", "おかえりします", "かえりに なります", "おかえります"], 0),
+        fill("l49-g3", "ぶちょうは 新聞を お読み＿ なって います。", "に"),
+        choice("l49-g4", "田中先生は 毎朝 こうえんを ＿＿そうです。", ["さんぽしられる", "さんぽされる", "さんぽさせる", "さんぽできる"], 1),
+        choice("l49-g5", "おきゃくさまが ＿＿ました。", ["おつきし", "つきに なり", "おつきされ", "おつきに なり"], 3),
+        choice("l49-g6", "部長は らいしゅう アメリカへ しゅっちょう＿＿。", ["なります", "されます", "させます", "しられます"], 1),
+      ],
+    },
+    {
+      id: "l49-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 49 (2): Tôn kính ngữ đặc biệt・お～ください",
+      grammarPointIds: ["l49-gp3", "l49-gp4"],
+      questions: [
+        choice("l49-g7", "先生、どうぞ ＿＿ください。", ["いただいて", "たべられて", "おたべして", "めしあがって"], 3),
+        choice("l49-g8", "社長は いま 会議室に ＿＿。", ["おります", "ございます", "いらっしゃいます", "まいります"], 2),
+        fill("l49-g9", "この ニュースを ご＿＿＿ですか。", "ぞんじ", "存じ"),
+        choice("l49-g10", "先生が そう ＿＿ました。", ["もうし", "いわせ", "おいい", "おっしゃい"], 3),
+        choice("l49-g11", "しょうしょう お＿＿ください。", ["まった", "まち", "まって", "まつ"], 1),
+        choice("l49-g12", "週末は 何を ＿＿か。", ["いたします", "させます", "やります", "なさいます"], 3),
+        choice("l49-g13", "先生は もう その えいがを ＿＿か。", ["見させました", "ごらんに なりました", "はいけんしました", "お見に なりました"], 1),
+      ],
+    },
+    {
+      id: "l49-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 49",
+      grammarPointIds: [],
+      questions: [
+        fill("l49-k1", "利用", "りよう"),
+        fill("l49-k2", "旅館", "りょかん"),
+        fill("l49-k3", "社長", "しゃちょう"),
+        fill("l49-k4", "会議室", "かいぎしつ"),
+        choice("l49-k5", "つとめます", ["働めます", "勧めます", "務わります", "勤めます"], 3),
+        choice("l49-k6", "すごします", ["遇ごします", "過ごします", "週ごします", "通ごします"], 1),
+      ],
+    },
+    {
+      id: "l49-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 49",
+      grammarPointIds: [],
+      questions: [
+        choice("l49-v1", "どうぞ こちらに お＿＿ ください。", ["つとめ", "りよう", "かけ", "すごし"], 2),
+        choice("l49-v2", "この としょかんは ＿＿ りようできます。", ["どなたでも", "たまに", "おくさま", "あいさつ"], 0),
+        choice("l49-v3", "やまださんは ぎんこうに ＿＿ いらっしゃいます。", ["すごして", "りようして", "つとめて", "かけて"], 2),
+        choice("l49-v4", "しゅうまつは どう ＿＿か。", ["あいさつされました", "すごされました", "つとめられました", "かけられました"], 1),
+        choice("l49-v5", "パーティーの はじめに 社長が ＿＿を なさいます。", ["りょかん", "バスてい", "おくさま", "あいさつ"], 3),
+      ],
+    },
+    {
+      id: "l49-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 49",
+      passage:
+        "（会社の しんぶんから）\nことし 4月から 新しい 社長が 来られました。社長は 大阪で お生まれに なって、30年 この 会社に つとめて いらっしゃいます。\n社長は 毎朝 7時に 会社に いらっしゃって、コーヒーを めしあがりながら しんぶんを お読みに なります。\n休みの 日は たまに おくさまと 山に のぼられるそうです。",
+      grammarPointIds: ["l49-gp1", "l49-gp2", "l49-gp3"],
+      questions: [
+        choice("l49-r1", "社長は どこで 生まれましたか。", ["会社", "山", "大阪", "東京"], 2),
+        choice("l49-r2", "社長は 毎朝 会社で 何を しますか。", ["コーヒーを のみながら しんぶんを 読みます", "山に のぼります", "あいさつを します", "7時に 帰ります"], 0),
+        choice("l49-r3", "休みの 日は 何を なさいますか。", ["しんぶんを 書きます", "大阪へ 帰ります", "おくさまと 山に のぼります", "会社に 行きます"], 2),
+      ],
+    },
+  ],
+};

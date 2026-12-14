@@ -1,0 +1,111 @@
+// Lesson 47 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_47: LessonContent = {
+  lesson: 47,
+  grammarPoints: [
+    { id: "l47-gp1", pattern: "普通形 そうです（伝聞）", noteVi: "Nghe nói ... (truyền đạt thông tin). Khác với ～そうです dáng vẻ ở Bài 43." },
+    { id: "l47-gp2", pattern: "N に よると、～そうです", noteVi: "Theo (nguồn tin) thì nghe nói ...." },
+    { id: "l47-gp3", pattern: "普通形 ようです", noteVi: "Có vẻ như ... (phán đoán dựa trên tình huống). なA: ～なよう, N: ～のよう." },
+    { id: "l47-gp4", pattern: "声／音／におい／味 が します", noteVi: "Nghe thấy tiếng, ngửi thấy mùi, cảm thấy vị." },
+  ],
+  vocab: [
+    vocab("ふきます", "吹きます", "XÚY", "(gió) thổi", "つよい かぜが ふいて います。", "Gió mạnh đang thổi."),
+    vocab("もえます", "燃えます", "NHIÊN", "cháy", "ビルが もえて いる そうです。", "Nghe nói tòa nhà đang cháy."),
+    vocab("なくなります", "亡くなります", "VONG", "qua đời", "その かしゅが なくなった そうです。", "Nghe nói ca sĩ đó đã qua đời."),
+    vocab("あつまります", "集まります", "TẬP", "tập trung", "ひとが おおぜい あつまって います。", "Rất nhiều người đang tụ tập."),
+    vocab("わかれます", "別れます", "BIỆT", "chia tay", "ふたりは わかれた そうです。", "Nghe nói hai người đã chia tay."),
+    vocab("きびしい", "厳しい", "NGHIÊM", "nghiêm khắc", "あの 先生は きびしい そうです。", "Nghe nói thầy đó nghiêm khắc."),
+    vocab("ひどい", "", "", "tồi tệ, kinh khủng", "ひどい 雨ですね。", "Mưa kinh khủng nhỉ."),
+    vocab("こわい", "怖い", "PHỐ", "sợ, đáng sợ", "こわい えいがを 見ました。", "Tôi đã xem phim kinh dị."),
+    vocab("じっけん", "実験", "THỰC NGHIỆM", "thí nghiệm", "じっけんは せいこうした そうです。", "Nghe nói thí nghiệm đã thành công."),
+    vocab("じんこう", "人口", "NHÂN KHẨU", "dân số", "とうきょうの じんこうは どのぐらいですか。", "Dân số Tokyo khoảng bao nhiêu?"),
+    vocab("におい", "", "", "mùi", "いい においが します。", "Có mùi thơm."),
+    vocab("かがく", "科学", "KHOA HỌC", "khoa học", "かがくの ざっしを 読みます。", "Đọc tạp chí khoa học."),
+    vocab("いがく", "医学", "Y HỌC", "y học", "だいがくで いがくを べんきょうして います。", "Tôi học y ở đại học."),
+    vocab("ぶんがく", "文学", "VĂN HỌC", "văn học", "日本の ぶんがくに きょうみが あります。", "Tôi quan tâm văn học Nhật."),
+    vocab("きゅうきゅうしゃ", "救急車", "CỨU CẤP XA", "xe cấp cứu", "きゅうきゅうしゃを よんで ください。", "Hãy gọi xe cấp cứu."),
+    vocab("さんせい", "賛成", "TÁN THÀNH", "tán thành", "その いけんに さんせいです。", "Tôi tán thành ý kiến đó."),
+    vocab("はんたい", "反対", "PHẢN ĐỐI", "phản đối", "わたしは はんたいです。", "Tôi phản đối."),
+    vocab("だんせい", "男性", "NAM TÍNH", "nam giới", "だんせいの こえが しました。", "Có giọng đàn ông."),
+    vocab("じょせい", "女性", "NỮ TÍNH", "nữ giới", "じょせいの かいしゃいんが ふえて います。", "Nhân viên nữ đang tăng."),
+    vocab("こいびと", "恋人", "LUYẾN NHÂN", "người yêu", "こいびとが できた そうです。", "Nghe nói đã có người yêu."),
+  ],
+  exerciseSets: [
+    {
+      id: "l47-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 47 (1): ～そうです（nghe nói）・～によると",
+      grammarPointIds: ["l47-gp1", "l47-gp2"],
+      questions: [
+        choice("l47-g1", "てんきよほうに よると、あしたは 雨が ＿＿そうです。", ["ふるな", "ふる", "ふり", "ふって"], 1),
+        choice("l47-g2", "ニュースに よると、きのう 大きな じしんが ＿＿そうです。", ["あり", "あるの", "あって", "あった"], 3),
+        fill("l47-g3", "田中さんの はなしでは、あの みせの ラーメンは おいしい＿＿＿です。", "そう"),
+        choice("l47-g4", "山田さんは らいげつ けっこんする そうです。おくさんは 先生＿＿ そうです。", ["の", "で", "だ", "な"], 2),
+        choice("l47-g5", "あの 先生は とても ＿＿そうです。", ["きびしい", "きびし", "きびしく", "きびしいな"], 0),
+        choice("l47-g6", "テレビの ニュース＿＿ よると、こうそくどうろで じこが あった そうです。", ["を", "から", "に", "で"], 2),
+      ],
+    },
+    {
+      id: "l47-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 47 (2): ～ようです・～がします",
+      grammarPointIds: ["l47-gp3", "l47-gp4"],
+      questions: [
+        choice("l47-g7", "人が おおぜい あつまって いますね。じこが あった ＿＿。", ["ようです", "ばかりです", "つもりです", "ところです"], 0),
+        choice("l47-g8", "へやの でんきが きえて いますね。だれも いない ＿＿。", ["ために", "ようです", "つもりです", "ばかりです"], 1),
+        fill("l47-g9", "あの 人は げんき＿ ようです。よく わらって います。", "な"),
+        choice("l47-g10", "だいどころから いい におい＿＿ します。", ["に", "で", "が", "を"], 2),
+        choice("l47-g11", "となりの へやで へんな ＿＿が しますよ。", ["おと", "あじ", "ひ", "いけん"], 0),
+        choice("l47-g12", "この スープは しょうゆの ＿＿が します。", ["おと", "いろ", "あじ", "こえ"], 2),
+      ],
+    },
+    {
+      id: "l47-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 47",
+      grammarPointIds: [],
+      questions: [
+        fill("l47-k1", "人口", "じんこう"),
+        fill("l47-k2", "実験", "じっけん"),
+        fill("l47-k3", "賛成", "さんせい"),
+        fill("l47-k4", "反対", "はんたい"),
+        choice("l47-k5", "きゅうきゅうしゃ", ["救急車", "求急車", "救急事", "救級車"], 0),
+        choice("l47-k6", "あつまります", ["進まります", "雑まります", "集まります", "隼まります"], 2),
+      ],
+    },
+    {
+      id: "l47-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 47",
+      grammarPointIds: [],
+      questions: [
+        choice("l47-v1", "けが人が いますから、すぐ ＿＿を よんで ください。", ["こいびと", "きゅうきゅうしゃ", "じっけん", "じんこう"], 1),
+        choice("l47-v2", "わたしは その けいかくに ＿＿です。いい けいかくだと 思います。", ["はんたい", "ひどい", "こわい", "さんせい"], 3),
+        choice("l47-v3", "ゆうべは かぜが つよく ＿＿ いました。", ["わかれて", "ふいて", "もえて", "あつまって"], 1),
+        choice("l47-v4", "その えいがは ＿＿ですから、子どもは 見ない ほうが いいです。", ["おかしい", "やさしい", "こわい", "きびしい"], 2),
+        choice("l47-v5", "だいがくで ＿＿を べんきょうして、いしゃに なりたいです。", ["いがく", "ぶんがく", "かがく", "じんこう"], 0),
+      ],
+    },
+    {
+      id: "l47-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 47",
+      passage:
+        "けさの ニュースに よると、ゆうべ えきの ちかくの ビルで かじが あった そうです。けがを した 人は いなかった そうです。げんいんは まだ わからない そうです。\nえきの 前を とおったら、まだ こげた においが して いました。人が おおぜい あつまって、しゃしんを とって いました。けいさつの 人も まだ しらべて いる ようでした。",
+      grammarPointIds: ["l47-gp1", "l47-gp2", "l47-gp3", "l47-gp4"],
+      questions: [
+        choice("l47-r1", "かじは いつ ありましたか。", ["先週", "ゆうべ", "けさ", "きのうの 朝"], 1),
+        choice("l47-r2", "けがを した 人は いましたか。", ["おおぜい いた そうです", "ひとり いた そうです", "まだ わからない そうです", "いなかった そうです"], 3),
+        choice("l47-r3", "えきの 前を とおった とき、何が しましたか。", ["きゅうきゅうしゃの おと", "こげた におい", "へんな おと", "人の こえ"], 1),
+      ],
+    },
+  ],
+};
