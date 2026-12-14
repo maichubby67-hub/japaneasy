@@ -6,6 +6,7 @@ import { toPublicQuestion } from "@/domain/questions";
 import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 import { loadSnapshotQuestions } from "@/lib/homework";
+import { LoadProblem } from "@/components/lms/LoadProblem";
 import { gradePreview } from "./actions";
 
 /** The assignment exactly as a student sees it (answers stripped), for the teacher. */
@@ -18,7 +19,9 @@ export default async function AssignmentPreviewPage({ params }: { params: Promis
     .eq("id", id)
     .maybeSingle();
   if (!assignment) notFound();
-  const questions = await loadSnapshotQuestions(id);
+  const loaded = await loadSnapshotQuestions(id);
+  if (!loaded.ok) return <LoadProblem reason={loaded.reason} />;
+  const questions = loaded.questions;
 
   return (
     <>

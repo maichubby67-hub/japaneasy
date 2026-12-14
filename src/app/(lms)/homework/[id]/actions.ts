@@ -21,7 +21,9 @@ export async function submitAttempt(
   const { data: visible } = await supabase.from("assignments").select("id").eq("id", assignmentId).maybeSingle();
   if (!visible) return { ok: false };
 
-  const questions = await loadSnapshotQuestions(assignmentId);
+  const loaded = await loadSnapshotQuestions(assignmentId);
+  if (!loaded.ok) return { ok: false };
+  const questions = loaded.questions;
   const result = gradeSubmission(questions, answers);
   const { error } = await createAdminClient()
     .from("attempts")

@@ -12,6 +12,7 @@ export async function gradePreview(
   await requireAdmin();
   const parsed = SubmitAttemptSchema.safeParse(input);
   if (!parsed.success) return { ok: false };
-  const questions = await loadSnapshotQuestions(parsed.data.assignmentId);
-  return { ok: true, result: gradeSubmission(questions, parsed.data.answers) };
+  const loaded = await loadSnapshotQuestions(parsed.data.assignmentId);
+  if (!loaded.ok) return { ok: false };
+  return { ok: true, result: gradeSubmission(loaded.questions, parsed.data.answers) };
 }

@@ -7,6 +7,7 @@ import { requireStudent } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 import { loadSnapshotQuestions } from "@/lib/homework";
 import { submitAttempt } from "./actions";
+import { LoadProblem } from "@/components/lms/LoadProblem";
 import { HomeworkRunner } from "./HomeworkRunner";
 
 export default async function HomeworkPage({ params }: { params: Promise<{ id: string }> }) {
@@ -20,11 +21,14 @@ export default async function HomeworkPage({ params }: { params: Promise<{ id: s
     .maybeSingle();
   if (!assignment) notFound();
 
-  const [questions, { data: attempt }] = await Promise.all([
+  const [loaded, { data: attempt }] = await Promise.all([
     loadSnapshotQuestions(id),
     supabase.from("attempts").select("*").eq("assignment_id", id).eq("student_id", profile.id).maybeSingle(),
   ]);
   const results = attempt ? AttemptResultsSchema.safeParse(attempt.results) : null;
+
+  if (!loaded.ok) return <LoadProblem reason={loaded.reason} />;
+  const questions = loaded.questions;
 
   return (
     <>
