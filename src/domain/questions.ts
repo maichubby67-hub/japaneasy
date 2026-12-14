@@ -5,8 +5,11 @@ import type { PublicQuestion, Question } from "./types";
  * (not by deleting keys) so a new answer field can never leak by accident.
  */
 export function toPublicQuestion(q: Question): PublicQuestion {
-  const hint = q.hint === undefined ? {} : { hint: q.hint };
+  const extra = {
+    ...(q.hint === undefined ? {} : { hint: q.hint }),
+    ...(q.passage === undefined ? {} : { passage: q.passage }),
+  };
   return q.kind === "choice"
-    ? { id: q.id, kind: "choice", prompt: q.prompt, ...hint, choices: [...q.choices] }
-    : { id: q.id, kind: "fill", prompt: q.prompt, ...hint };
+    ? { id: q.id, kind: "choice", prompt: q.prompt, ...extra, choices: [...q.choices] }
+    : { id: q.id, kind: "fill", prompt: q.prompt, ...extra };
 }

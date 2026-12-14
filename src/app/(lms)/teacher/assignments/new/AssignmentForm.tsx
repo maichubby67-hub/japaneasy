@@ -1,0 +1,212 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { inputClass, LESSON_OPTIONS } from "@/components/lms/fields";
+import { N4_FIRST_LESSON } from "@/constants/app";
+import { LMS } from "@/constants/labels.vi";
+import { ROUTES } from "@/constants/routes";
+import { isFutureDate } from "@/domain/homework";
+import type { AssignmentTarget, Skill } from "@/domain/types";
+import { createAssignment } from "../actions";
+
+export interface BankQuestion {
+  id: string;
+  lesson: number;
+  session: number;
+  skill: Skill;
+  kind: "choice" | "fill";
+  prompt: string;
+}
+
+interface Props {
+  questions: BankQuestion[];
+  classes: { id: string; name: string }[];
+  students: { id: string; name: string }[];
+}
+
+interface FormValues {
+  title: string;
+  lesson: number;
+  dueAt: string; // datetime-local, in the browser's (Vietnam) time zone
+  questionIds: string[];
+  classIds: string[];
+  studentIds: string[];
+}
+
+export function AssignmentForm({ questions, classes, students }: Props) {
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const { register, handleSubmit, control, setValue, formState } = useForm<FormValues>({
+    defaultValues: {
+      title: "",
+      lesson: N4_FIRST_LESSON,
+      dueAt: "",
+      questionIds: [],
+      classIds: [],
+      studentIds: [],
+    },
+  });
+  const lesson = Number(useWatch({ control, name: "lesson" }));
+  const picked = useWatch({ control, name: "questionIds" });
+  const forLesson = questions.filter((q) => q.lesson === lesson);
+
+  async function onSubmit(values: FormValues) {
+    setError(null);
+    if (values.questionIds.length === 0) return setError(LMS.needQuestions);
+    const targets: AssignmentTarget[] = [
+      ...values.classIds.map((classId) => ({ kind: "class" as const, classId })),
+      ...values.studentIds.map((studentId) => ({ kind: "student" as const, studentId })),
+    ];
+    if (targets.length === 0) return setError(LMS.needTargets);
+    const dueAt = new Date(values.dueAt);
+    if (!isFutureDate(dueAt)) return setError(LMS.dueInPast);
+
+    const result = await createAssignment({
+      title: values.title,
+      lesson: Number(values.lesson),
+      dueAt,
+      questionIds: values.questionIds,
+      targets,
+    });
+    if (!result.ok) return setError(LMS.errorGeneric);
+    router.push(ROUTES.teacherAssignment(result.id));
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="space-y-5"
+    >
+      <div className="grid gap-4 md:grid-cols-3">
+        <label className="space-y-1">
+          <span className="font-bold">{LMS.assignmentTitle}</span>
+          <input
+            required
+            className={inputClass}
+            {...register("title", { required: true })}
+          />
+        </label>
+        <label className="space-y-1">
+          <span className="font-bold">{LMS.importLesson}</span>
+          <select
+            className={inputClass}
+            {...register("lesson", {
+              valueAsNumber: true,
+              onChange: () => setValue("questionIds", []),
+            })}
+          >
+            {LESSON_OPTIONS.map((n) => (
+              <option
+                key={n}
+                value={n}
+              >
+                {LMS.lessonLabel(n)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1">
+          <span className="font-bold">{LMS.dueAt}</span>
+          <input
+            type="datetime-local"
+            required
+            className={inputClass}
+            {...register("dueAt", { required: true })}
+          />
+        </label>
+      </div>
+
+      <fieldset className="space-y-2">
+        <legend className="font-bold">{`${LMS.pickQuestions} · ${LMS.pickedCount(picked.length)}`}</legend>
+        {forLesson.length === 0 ? (
+          <p>{LMS.noQuestionsForLesson}</p>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="pill bg-surface text-sm"
+              onClick={() => setValue("questionIds", forLesson.map((q) => q.id))}
+            >
+              {LMS.pickAll}
+            </button>
+            <ul className="max-h-[28rem] space-y-2 overflow-y-auto pr-2">
+              {forLesson.map((q) => (
+                <li key={q.id}>
+                  <label className="choice flex items-start gap-3 font-normal">
+                    <input
+                      type="checkbox"
+                      value={q.id}
+                      className="mt-1 size-5"
+                      {...register("questionIds")}
+                    />
+                    <span className="text-sm">
+                      {`${LMS.sessionLabel(q.session)} · ${LMS.skills[q.skill]} · ${LMS.kinds[q.kind]}`}
+                    </span>
+                    <span
+                      lang="ja"
+                      className="whitespace-pre-line font-bold"
+                    >
+                      {q.prompt}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </fieldset>
+
+      <fieldset className="space-y-2">
+        <legend className="font-bold">{LMS.targets}</legend>
+        <div className="flex flex-wrap gap-3">
+          {classes.map((c) => (
+            <label
+              key={c.id}
+              className="choice flex items-center gap-2"
+            >
+              <input
+                type="checkbox"
+                value={c.id}
+                className="size-5"
+                {...register("classIds")}
+              />
+              {LMS.targetClass(c.name)}
+            </label>
+          ))}
+        </div>
+        {students.length > 0 && (
+          <details>
+            <summary className="cursor-pointer font-bold">{LMS.targetStudents}</summary>
+            <div className="mt-2 flex flex-wrap gap-3">
+              {students.map((s) => (
+                <label
+                  key={s.id}
+                  className="choice flex items-center gap-2"
+                >
+                  <input
+                    type="checkbox"
+                    value={s.id}
+                    className="size-5"
+                    {...register("studentIds")}
+                  />
+                  {s.name}
+                </label>
+              ))}
+            </div>
+          </details>
+        )}
+      </fieldset>
+
+      <button
+        type="submit"
+        className="pill bg-primary text-lg"
+        disabled={formState.isSubmitting}
+      >
+        {formState.isSubmitting ? LMS.creating : LMS.createAssignment}
+      </button>
+      {error && <p role="alert">{error}</p>}
+    </form>
+  );
+}

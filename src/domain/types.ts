@@ -22,6 +22,8 @@ export type Question =
       kind: "choice";
       prompt: string;
       hint?: string;
+      /** Reading text shown above the question (question-bank questions). */
+      passage?: string;
       choices: string[];
       correctIndex: number;
     }
@@ -30,6 +32,7 @@ export type Question =
       kind: "fill";
       prompt: string;
       hint?: string;
+      passage?: string;
       acceptedAnswers: string[];
     };
 
@@ -87,8 +90,8 @@ export interface LessonContent {
 
 /** A question as sent to a student before submitting: answers removed. */
 export type PublicQuestion =
-  | { id: string; kind: "choice"; prompt: string; hint?: string; choices: string[] }
-  | { id: string; kind: "fill"; prompt: string; hint?: string };
+  | { id: string; kind: "choice"; prompt: string; hint?: string; passage?: string; choices: string[] }
+  | { id: string; kind: "fill"; prompt: string; hint?: string; passage?: string };
 
 /** Who receives a homework assignment. */
 export type AssignmentTarget =

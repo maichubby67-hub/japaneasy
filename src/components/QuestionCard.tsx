@@ -2,10 +2,10 @@
 
 import { CheckCircle2, XCircle } from "lucide-react";
 import { L } from "@/constants/labels.vi";
-import type { Answer, Question } from "@/domain/types";
+import type { Answer, PublicQuestion } from "@/domain/types";
 
 interface Props {
-  question: Question;
+  question: PublicQuestion;
   index: number;
   total: number;
   answer: Answer;
@@ -29,6 +29,14 @@ export function QuestionCard({
       <div className="mb-1 text-sm font-bold opacity-70">
         {L.questionOf(index + 1, total)}
       </div>
+      {question.passage && (
+        <p
+          lang="ja"
+          className="mb-3 whitespace-pre-line rounded-2xl border-[3px] border-ink bg-bg p-3 text-lg"
+        >
+          {question.passage}
+        </p>
+      )}
       <p
         lang="ja"
         className={`whitespace-pre-line font-bold ${big ? "text-4xl" : "text-2xl"}`}

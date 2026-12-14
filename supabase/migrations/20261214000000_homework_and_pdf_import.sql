@@ -169,9 +169,22 @@ create policy "student own class"  on public.classes  for select
 create policy "student own profile" on public.profiles for select using (id = auth.uid());
 create policy "student edit own profile" on public.profiles for update
   using (id = auth.uid()) with check (id = auth.uid());
--- Students may change only these columns (role / class stay teacher-controlled):
-revoke update on public.profiles from authenticated;
-grant  update (full_name, theme) on public.profiles to authenticated;
+-- Students may change only their name and theme; role, class and email stay
+-- teacher-controlled. (A trigger, not column grants: the teacher uses the same
+-- database role and must still be able to move students between classes.)
+create function public.guard_profile_update() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  -- auth.uid() is null for the SQL editor and the service role (trusted).
+  if auth.uid() is not null and not public.is_admin() and (new.role is distinct from old.role
+      or new.class_id is distinct from old.class_id
+      or new.email is distinct from old.email) then
+    raise exception 'only the teacher can change role, class or email';
+  end if;
+  return new;
+end $$;
+create trigger guard_profile_update before update on public.profiles
+  for each row execute function public.guard_profile_update();
 
 create policy "student assigned"   on public.assignments for select
   using (published_at is not null and public.is_assigned_to_me(id));

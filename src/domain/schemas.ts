@@ -99,3 +99,37 @@ export const StartImportSchema = z.object({
 export type StartImportInput = z.infer<typeof StartImportSchema>;
 
 export const DraftListSchema = z.array(DraftQuestionSchema);
+
+/** A question frozen into an assignment (answers included; server-only). */
+export const SnapshotQuestionSchema = z.discriminatedUnion("kind", [
+  z.object({
+    id: z.string(),
+    kind: z.literal("choice"),
+    prompt: z.string(),
+    passage: z.string().optional(),
+    choices: z.array(z.string()),
+    correctIndex: z.number().int(),
+  }),
+  z.object({
+    id: z.string(),
+    kind: z.literal("fill"),
+    prompt: z.string(),
+    passage: z.string().optional(),
+    acceptedAnswers: z.array(z.string()),
+  }),
+]);
+
+/** Per-question grading result stored on an attempt. */
+export const AttemptResultsSchema = z.array(
+  z.object({ id: z.string(), correct: z.boolean(), correctAnswer: z.string() }),
+);
+
+export const CreateClassSchema = z.object({
+  name: NonEmpty.max(ASSIGNMENT_TITLE_MAX_LENGTH),
+  level: z.enum(["N5", "N4"]),
+});
+
+export const OverrideScoreSchema = z.object({
+  attemptId: z.uuid(),
+  score: z.number().int().nonnegative().nullable(),
+});
