@@ -1,0 +1,111 @@
+// Lesson 31 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_31: LessonContent = {
+  lesson: 31,
+  grammarPoints: [
+    { id: "l31-gp1", pattern: "意向形（V-よう・V-おう）", noteVi: "Thể ý chí: dạng ngắn của ～ましょう, dùng trong văn nói thân mật." },
+    { id: "l31-gp2", pattern: "意向形 と 思って います", noteVi: "Đang định làm gì (ý định đã có từ trước và kéo dài)." },
+    { id: "l31-gp3", pattern: "V-る／V-ない つもりです", noteVi: "Dự định chắc chắn sẽ làm / không làm." },
+    { id: "l31-gp4", pattern: "V-る／N の 予定です", noteVi: "Theo kế hoạch, lịch trình đã định." },
+    { id: "l31-gp5", pattern: "まだ V-て いません", noteVi: "Vẫn chưa làm." },
+  ],
+  vocab: [
+    vocab("つづけます", "続けます", "TỤC", "tiếp tục", "にほんごの べんきょうを つづけます。", "Tôi sẽ tiếp tục học tiếng Nhật."),
+    vocab("みつけます", "見つけます", "KIẾN", "tìm thấy", "いい みせを みつけました。", "Tôi đã tìm thấy một quán hay."),
+    vocab("うけます", "受けます", "THỤ", "dự (thi)", "しけんを うけます。", "Tôi sẽ dự thi."),
+    vocab("もうしこみます", "申し込みます", "THÂN NHẬP", "đăng ký", "インターネットで もうしこみました。", "Tôi đã đăng ký qua mạng."),
+    vocab("きゅうけいします", "休憩します", "HƯU KHẾ", "nghỉ giải lao", "すこし きゅうけいしましょう。", "Nghỉ giải lao một chút nhé."),
+    vocab("れんきゅう", "連休", "LIÊN HƯU", "kỳ nghỉ dài", "れんきゅうに りょこうします。", "Tôi sẽ đi du lịch vào kỳ nghỉ dài."),
+    vocab("さくぶん", "作文", "TÁC VĂN", "bài văn", "にほんごで さくぶんを かきます。", "Viết bài văn bằng tiếng Nhật."),
+    vocab("はっぴょう", "発表", "PHÁT BIỂU", "bài phát biểu, thuyết trình", "らいしゅう はっぴょうが あります。", "Tuần sau có buổi thuyết trình."),
+    vocab("てんらんかい", "展覧会", "TRIỂN LÃM HỘI", "triển lãm", "えの てんらんかいに いきました。", "Tôi đã đi xem triển lãm tranh."),
+    vocab("けっこんしき", "結婚式", "KẾT HÔN THỨC", "lễ cưới", "ともだちの けっこんしきに でます。", "Tôi dự đám cưới bạn."),
+    vocab("ほんしゃ", "本社", "BẢN XÃ", "trụ sở chính", "ほんしゃは とうきょうに あります。", "Trụ sở chính ở Tokyo."),
+    vocab("してん", "支店", "CHI ĐIẾM", "chi nhánh", "おおさか してんで はたらいて います。", "Tôi làm ở chi nhánh Osaka."),
+    vocab("だいがくいん", "大学院", "ĐẠI HỌC VIỆN", "cao học", "だいがくいんに はいる つもりです。", "Tôi định học cao học."),
+    vocab("どうぶつえん", "動物園", "ĐỘNG VẬT VIÊN", "sở thú", "こどもと どうぶつえんへ いきます。", "Đi sở thú với con."),
+    vocab("おんせん", "温泉", "ÔN TUYỀN", "suối nước nóng", "おんせんに はいりたいです。", "Tôi muốn tắm suối nước nóng."),
+    vocab("むら", "村", "THÔN", "làng", "ちいさい むらに すんで います。", "Tôi sống ở một ngôi làng nhỏ."),
+    vocab("そつぎょう", "卒業", "TỐT NGHIỆP", "tốt nghiệp", "らいねん そつぎょうします。", "Năm sau tôi tốt nghiệp."),
+    vocab("ずっと", "", "", "suốt, mãi", "ずっと にほんに すみたいです。", "Tôi muốn sống ở Nhật mãi."),
+    vocab("じつは", "実は", "THỰC", "thật ra là", "じつは らいげつ けっこんするんです。", "Thật ra tháng sau tôi kết hôn."),
+  ],
+  exerciseSets: [
+    {
+      id: "l31-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 31 (1): Thể ý chí",
+      grammarPointIds: ["l31-gp1", "l31-gp2"],
+      questions: [
+        choice("l31-g1", "つかれたね。ちょっと ＿＿。", ["休めよう", "休もう", "休みよう", "休むよう"], 1),
+        choice("l31-g2", "あした いっしょに えいがを ＿＿。", ["見おう", "見よう", "見ろう", "見るよう"], 1),
+        fill("l31-g3", "らいねん 日本へ 来＿＿と 思って います。", "よう"),
+        choice("l31-g4", "なつやすみに ふじさんに ＿＿と 思って います。", ["のぼるよう", "のぼれよう", "のぼろう", "のぼりよう"], 2),
+        choice("l31-g5", "しょうらい 自分の 店を ＿＿と 思って います。", ["もとう", "もちよう", "もとよう", "もつよう"], 0),
+        choice("l31-g6", "A：週末 何を しますか。\nB：友だちと テニスを ＿＿と 思って います。", ["するよう", "さよう", "しよう", "しおう"], 2),
+      ],
+    },
+    {
+      id: "l31-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 31 (2): つもり・予定・まだ～ていません",
+      grammarPointIds: ["l31-gp3", "l31-gp4", "l31-gp5"],
+      questions: [
+        choice("l31-g7", "そつぎょうしても、国へ ＿＿ つもりです。", ["帰らない", "帰ろう", "帰らなく", "帰りない"], 0),
+        choice("l31-g8", "らいげつ 大学院の しけんを ＿＿ つもりです。", ["うけた", "うける", "うけよう", "うけて"], 1),
+        fill("l31-g9", "かいぎは 3時に おわる よてい＿＿。", "です"),
+        choice("l31-g10", "あしたから しゅっちょう＿＿ よていです。", ["が", "に", "の", "な"], 2),
+        choice("l31-g11", "A：レポートは もう 書きましたか。\nB：いいえ、まだ ＿＿。", ["書きません", "書いて いません", "書きませんでした", "書かない つもりです"], 1),
+        choice("l31-g12", "ひこうきは 10時に ＿＿ よていですが、すこし おくれて います。", ["ついた", "つきの", "つく", "つこう"], 2),
+      ],
+    },
+    {
+      id: "l31-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 31",
+      grammarPointIds: [],
+      questions: [
+        fill("l31-k1", "連休", "れんきゅう"),
+        fill("l31-k2", "作文", "さくぶん"),
+        fill("l31-k3", "温泉", "おんせん"),
+        fill("l31-k4", "卒業", "そつぎょう"),
+        choice("l31-k5", "してん", ["支店", "支点", "四店", "止店"], 0),
+        choice("l31-k6", "どうぶつえん", ["動物円", "動仏園", "動物園", "働物園"], 2),
+      ],
+    },
+    {
+      id: "l31-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 31",
+      grammarPointIds: [],
+      questions: [
+        choice("l31-v1", "日本語能力試験を ＿＿ つもりです。", ["みつける", "うける", "もうしこむ", "つづける"], 1),
+        choice("l31-v2", "2時間 はたらいたから、すこし ＿＿しましょう。", ["はっぴょう", "そつぎょう", "けっこん", "きゅうけい"], 3),
+        choice("l31-v3", "ゴールデンウィークの ＿＿に 温泉へ 行きます。", ["むら", "れんきゅう", "さくぶん", "ほんしゃ"], 1),
+        choice("l31-v4", "＿＿、らいげつ 会社を やめるんです。", ["まだ", "もう", "じつは", "ずっと"], 2),
+        choice("l31-v5", "えきの ちかくで やすい アパートを ＿＿。", ["みつけました", "うけました", "つづけました", "きゅうけいしました"], 0),
+      ],
+    },
+    {
+      id: "l31-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 31",
+      passage:
+        "わたしは らいねんの 3月に 大学を そつぎょうする よていです。そつぎょうしても、国へ 帰らない つもりです。日本の 会社で はたらこうと 思って います。\nでも、まだ 会社は きめて いません。いま いろいろな 会社を しらべて います。\nしごとを しながら、日本語の べんきょうも ずっと つづけようと 思って います。",
+      grammarPointIds: ["l31-gp2", "l31-gp3", "l31-gp4", "l31-gp5"],
+      questions: [
+        choice("l31-r1", "「わたし」は いつ そつぎょうしますか。", ["ことしの 3月", "らいねんの 3月", "らいげつ", "まだ きめて いません"], 1),
+        choice("l31-r2", "そつぎょうした あと、何を する つもりですか。", ["国へ 帰ります", "大学院に 入ります", "日本の 会社で はたらきます", "旅行します"], 2),
+        choice("l31-r3", "まだ きめて いない ことは 何ですか。", ["日本語の べんきょう", "はたらく 会社", "国", "そつぎょうの 日"], 1),
+      ],
+    },
+  ],
+};

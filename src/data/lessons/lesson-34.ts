@@ -1,0 +1,113 @@
+// Lesson 34 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_34: LessonContent = {
+  lesson: 34,
+  grammarPoints: [
+    { id: "l34-gp1", pattern: "V-た／N の とおりに", noteVi: "Làm đúng theo như (đã thấy, đã nghe, hướng dẫn)." },
+    { id: "l34-gp2", pattern: "V-た／N の あとで", noteVi: "Sau khi ... (nhấn mạnh thứ tự thời gian)." },
+    { id: "l34-gp3", pattern: "V1-て／V1-ないで V2", noteVi: "Làm V2 trong trạng thái có/không làm V1 (ví dụ: không cho đường mà uống)." },
+    { id: "l34-gp4", pattern: "V1-ないで V2（代わりに）", noteVi: "Không làm V1 mà làm V2 thay thế." },
+  ],
+  vocab: [
+    vocab("みがきます", "磨きます", "MA", "đánh (răng), đánh bóng", "ねる まえに はを みがきます。", "Đánh răng trước khi ngủ."),
+    vocab("くみたてます", "組み立てます", "TỔ LẬP", "lắp ráp", "つくえを くみたてました。", "Tôi đã lắp ráp cái bàn."),
+    vocab("おります", "折ります", "CHIẾT", "gấp", "かみを はんぶんに おります。", "Gấp đôi tờ giấy."),
+    vocab("きが つきます", "気が つきます", "KHÍ", "nhận ra", "わすれものに きが つきました。", "Tôi nhận ra là đã quên đồ."),
+    vocab("つけます", "", "", "chấm (nước tương)", "しょうゆを つけて たべます。", "Chấm xì dầu ăn."),
+    vocab("みつかります", "見つかります", "KIẾN", "được tìm thấy", "かぎが みつかりました。", "Đã tìm thấy chìa khóa."),
+    vocab("しつもんします", "質問します", "CHẤT VẤN", "hỏi", "せんせいに しつもんします。", "Hỏi giáo viên."),
+    vocab("さします", "", "", "giương (ô)", "かさを さして あるきます。", "Che ô mà đi."),
+    vocab("せつめいしょ", "説明書", "THUYẾT MINH THƯ", "sách hướng dẫn", "せつめいしょの とおりに します。", "Làm theo sách hướng dẫn."),
+    vocab("ず", "図", "ĐỒ", "hình vẽ, sơ đồ", "この ずを 見て ください。", "Hãy nhìn sơ đồ này."),
+    vocab("せん", "線", "TUYẾN", "đường kẻ", "せんの 上に かいて ください。", "Hãy viết lên đường kẻ."),
+    vocab("やじるし", "矢印", "THỈ ẤN", "mũi tên", "やじるしの ほうへ すすみます。", "Đi theo hướng mũi tên."),
+    vocab("くろ", "黒", "HẮC", "màu đen", "くろの ペンで かきます。", "Viết bằng bút đen."),
+    vocab("しろ", "白", "BẠCH", "màu trắng", "しろの シャツを きます。", "Mặc áo trắng."),
+    vocab("あか", "赤", "XÍCH", "màu đỏ", "あかの せんを ひきます。", "Kẻ đường màu đỏ."),
+    vocab("あお", "青", "THANH", "màu xanh", "あおの ボタンを おします。", "Ấn nút xanh."),
+    vocab("きいろ", "黄色", "HOÀNG SẮC", "màu vàng", "きいろの はなが さいて います。", "Hoa vàng đang nở."),
+    vocab("ちゃいろ", "茶色", "TRÀ SẮC", "màu nâu", "ちゃいろの かばんです。", "Là cái cặp màu nâu."),
+    vocab("しょうゆ", "", "", "xì dầu", "しょうゆを とって ください。", "Lấy giúp tôi xì dầu."),
+    vocab("ゆうべ", "", "", "tối qua", "ゆうべ おそく ねました。", "Tối qua tôi ngủ muộn."),
+    vocab("さっき", "", "", "lúc nãy", "さっき 電話が ありました。", "Lúc nãy có điện thoại."),
+    vocab("さきに", "先に", "TIÊN", "trước", "さきに かえります。", "Tôi về trước."),
+  ],
+  exerciseSets: [
+    {
+      id: "l34-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 34 (1): ～とおりに・～あとで",
+      grammarPointIds: ["l34-gp1", "l34-gp2"],
+      questions: [
+        choice("l34-g1", "わたしが ＿＿ とおりに、書いて ください。", ["言う", "言って", "言わない", "言った"], 3),
+        choice("l34-g2", "せつめいしょ＿＿ とおりに、くみたてました。", ["に", "の", "が", "を"], 1),
+        fill("l34-g3", "先生が やった とお＿＿ やって みて ください。", "りに"),
+        choice("l34-g4", "しごとが ＿＿ あとで、のみに 行きませんか。", ["おわった", "おわる", "おわって", "おわり"], 0),
+        choice("l34-g5", "しょくじ＿＿ あとで、くすりを のみます。", ["を", "で", "の", "が"], 2),
+        choice("l34-g6", "ずの ＿＿ かみを おって ください。", ["とおりに", "あとで", "ないで", "まえに"], 0),
+      ],
+    },
+    {
+      id: "l34-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 34 (2): ～て／～ないで",
+      grammarPointIds: ["l34-gp3", "l34-gp4"],
+      questions: [
+        choice("l34-g7", "雨が ふって いたので、かさを ＿＿ 出かけました。", ["さした", "さす", "さして", "ささないで"], 2),
+        choice("l34-g8", "わたしは いつも さとうを ＿＿ コーヒーを のみます。", ["入れなくて", "入らないで", "入れたら", "入れないで"], 3),
+        fill("l34-g9", "けさは あさごはんを 食べ＿＿＿ 会社へ 行きました。", "ないで"),
+        choice("l34-g10", "日曜日は どこも ＿＿、うちで ゆっくり 休みました。", ["行かなくて", "行かないと", "行かないで", "行って"], 2),
+        choice("l34-g11", "じしょを ＿＿ この 文を 読んで ください。", ["見ないで", "見なくて", "見ない", "見なかった"], 0),
+        choice("l34-g12", "エレベーターに ＿＿、かいだんで 上がりました。", ["のらなくて", "のるな", "のらないで", "のって"], 2),
+      ],
+    },
+    {
+      id: "l34-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 34",
+      grammarPointIds: [],
+      questions: [
+        fill("l34-k1", "説明書", "せつめいしょ"),
+        fill("l34-k2", "黄色", "きいろ"),
+        fill("l34-k3", "茶色", "ちゃいろ"),
+        fill("l34-k4", "質問", "しつもん"),
+        choice("l34-k5", "くみたてます", ["細み立てます", "組み経てます", "組み立てます", "組み建てます"], 2),
+        choice("l34-k6", "やじるし", ["矢印", "失印", "矢卯", "知印"], 0),
+      ],
+    },
+    {
+      id: "l34-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 34",
+      grammarPointIds: [],
+      questions: [
+        choice("l34-v1", "なくした さいふが ＿＿。", ["みつけました", "みがきました", "おりました", "みつかりました"], 3),
+        choice("l34-v2", "ごはんを 食べた あとで、はを ＿＿。", ["さします", "みがきます", "おります", "つけます"], 1),
+        choice("l34-v3", "えきを 出てから、＿＿の ほうへ 行って ください。", ["せつめいしょ", "しょうゆ", "せん", "やじるし"], 3),
+        choice("l34-v4", "＿＿ 田中さんから 電話が ありましたよ。", ["さっき", "さきに", "あとで", "これから"], 0),
+        choice("l34-v5", "でんしゃを おりてから、かさを わすれた ことに 気が ＿＿。", ["かかりました", "しました", "つきました", "みつかりました"], 2),
+      ],
+    },
+    {
+      id: "l34-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 34",
+      passage:
+        "きのう 新しい 本だなを 買いました。家に 帰った あとで、せつめいしょを 見ながら くみたてました。\nでも、せつめいしょを よく 読まないで はじめたので、しっぱいして しまいました。2かいめは ずの とおりに ひとつずつ やりました。1時間 かかりましたが、きれいに できました。\nこんどは さいしょに せつめいしょを ぜんぶ 読もうと 思います。",
+      grammarPointIds: ["l34-gp1", "l34-gp2", "l34-gp3"],
+      questions: [
+        choice("l34-r1", "「わたし」は きのう 何を 買いましたか。", ["つくえ", "本だな", "いす", "せつめいしょ"], 1),
+        choice("l34-r2", "1かいめは どうして しっぱいしたんですか。", ["どうぐが なかったから", "せつめいしょを よく 読まなかったから", "ずが まちがって いたから", "じかんが なかったから"], 1),
+        choice("l34-r3", "2かいめは どう やりましたか。", ["友だちに 手伝って もらいました", "ずの とおりに やりました", "せつめいしょを 見ないで やりました", "店の 人に 聞きました"], 1),
+      ],
+    },
+  ],
+};
