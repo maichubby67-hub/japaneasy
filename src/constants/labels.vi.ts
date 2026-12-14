@@ -110,9 +110,24 @@ export const LMS = {
   fullNameLabel: "Họ tên (chỉ cần lần đầu)",
   sendLink: "Gửi link đăng nhập",
   sending: "Đang gửi…",
-  linkSent: "Đã gửi! Mở email và bấm vào link để vào lớp.",
+  linkSent: "Đã gửi! Mở email (xem cả mục Spam) và bấm vào link để vào lớp.",
   loginFailed: "Không gửi được link. Thử lại sau nhé.",
   invalidEmail: "Email chưa đúng",
+  authErrors: {
+    rateLimit:
+      "Supabase đã chạm giới hạn gửi email miễn phí (vài email mỗi giờ). Đợi khoảng 1 tiếng rồi thử lại, hoặc nối dịch vụ gửi email riêng (SMTP).",
+    notAuthorized:
+      "Email mặc định của Supabase chỉ gửi được tới email của thành viên trong project Supabase. Cần nối dịch vụ gửi email riêng (SMTP) để gửi cho học viên.",
+    emailDisabled: "Đăng nhập bằng email đang bị tắt trong Supabase (Authentication → Sign In / Providers → Email).",
+    signupDisabled: "Supabase đang chặn tạo tài khoản mới (Authentication → Sign In / Providers → Allow new users to sign up).",
+    badKey: "Khoá Supabase trên Vercel không đúng. Kiểm tra lại NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
+    badUrl: "Không kết nối được Supabase. Kiểm tra lại NEXT_PUBLIC_SUPABASE_URL trên Vercel.",
+    smtp: "Supabase không gửi được email. Kiểm tra cài đặt SMTP trong Supabase.",
+    linkInvalid:
+      "Link đăng nhập đã hết hạn hoặc đã được dùng rồi (mỗi link chỉ dùng được 1 lần). Hãy gửi link mới và bấm vào link trong email mới nhất.",
+    linkOtherBrowser:
+      "Link đã được mở ở trình duyệt khác với trình duyệt bạn bấm Gửi. Hãy mở link bằng cùng trình duyệt, hoặc gửi link mới.",
+  },
   signOut: "Đăng xuất",
   prototypeLink: "Bản thử",
   nav: {

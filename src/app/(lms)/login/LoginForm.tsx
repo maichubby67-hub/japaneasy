@@ -9,6 +9,7 @@ import { sendMagicLink } from "./actions";
 
 export function LoginForm() {
   const [status, setStatus] = useState<"idle" | "sent" | "failed">("idle");
+  const [error, setError] = useState("");
   const {
     register,
     handleSubmit,
@@ -16,8 +17,9 @@ export function LoginForm() {
   } = useForm<LoginInput>({ resolver: zodResolver(LoginSchema) });
 
   async function onSubmit(values: LoginInput) {
-    const { ok } = await sendMagicLink(values);
-    setStatus(ok ? "sent" : "failed");
+    const result = await sendMagicLink(values);
+    setError(result.ok ? "" : result.error);
+    setStatus(result.ok ? "sent" : "failed");
   }
 
   return (
@@ -52,7 +54,14 @@ export function LoginForm() {
         {isSubmitting ? LMS.sending : LMS.sendLink}
       </button>
       {status === "sent" && <p role="status">{LMS.linkSent}</p>}
-      {status === "failed" && <p role="alert">{LMS.loginFailed}</p>}
+      {status === "failed" && (
+        <p
+          role="alert"
+          className="break-words"
+        >
+          {error}
+        </p>
+      )}
     </form>
   );
 }

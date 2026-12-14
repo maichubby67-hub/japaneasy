@@ -1,7 +1,11 @@
+/** Query parameter carrying why a magic link failed back to /login. */
+export const LOGIN_ERROR_PARAM = "error";
+
 export const ROUTES = {
   prototype: "/",
   login: "/login",
   authCallback: "/auth/callback",
+  authConfirm: "/auth/confirm",
   signOut: "/auth/signout",
   teacher: "/teacher",
   teacherClasses: "/teacher/classes",
