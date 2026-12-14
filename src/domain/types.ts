@@ -48,3 +48,37 @@ export interface VocabItem {
   example: string;
   exampleVi: string;
 }
+
+/** Which part of the textbook an exercise set practises. */
+export type Skill = "grammar" | "kanji" | "vocab" | "reading" | "listening";
+
+/** One grammar point of a lesson, written in our own words (teacher-facing). */
+export interface GrammarPoint {
+  id: string;
+  pattern: string;
+  noteVi: string;
+}
+
+/** A group of questions that can be assigned as one homework. */
+export interface ExerciseSet {
+  id: string;
+  session: 1 | 2;
+  skill: Skill;
+  title: string;
+  /** Original reading text shown above the questions (reading sets only). */
+  passage?: string;
+  /** Grammar point ids this set targets. */
+  grammarPointIds: string[];
+  questions: Question[];
+}
+
+/**
+ * All teaching content for one Minna lesson. Questions are written fresh for
+ * the lesson's grammar and vocabulary; nothing is copied from the books.
+ */
+export interface LessonContent {
+  lesson: number;
+  grammarPoints: GrammarPoint[];
+  vocab: VocabItem[];
+  exerciseSets: ExerciseSet[];
+}
