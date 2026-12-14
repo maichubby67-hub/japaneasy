@@ -1,0 +1,15 @@
+export const ROUTES = {
+  prototype: "/",
+  login: "/login",
+  authCallback: "/auth/callback",
+  signOut: "/auth/signout",
+  teacher: "/teacher",
+  teacherClasses: "/teacher/classes",
+  teacherImports: "/teacher/imports",
+  teacherImport: (id: string) => `/teacher/imports/${id}`,
+  teacherAssignments: "/teacher/assignments",
+  teacherNewAssignment: "/teacher/assignments/new",
+  teacherAssignment: (id: string) => `/teacher/assignments/${id}`,
+  homework: "/homework",
+  homeworkItem: (id: string) => `/homework/${id}`,
+} as const;

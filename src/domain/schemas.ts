@@ -4,6 +4,7 @@
 import { z } from "zod";
 import {
   ASSIGNMENT_TITLE_MAX_LENGTH,
+  FULL_NAME_MAX_LENGTH,
   MAX_CHOICES,
   MIN_CHOICES,
   N4_LAST_LESSON,
@@ -79,3 +80,10 @@ export const SubmitAttemptSchema = z.object({
   answers: z.record(z.string(), z.union([z.number().int(), z.string(), z.null()])),
 });
 export type SubmitAttemptInput = z.infer<typeof SubmitAttemptSchema>;
+
+/** Magic-link sign-in form. Full name is only used on first sign-up. */
+export const LoginSchema = z.object({
+  email: z.email(),
+  fullName: z.string().trim().max(FULL_NAME_MAX_LENGTH).optional(),
+});
+export type LoginInput = z.infer<typeof LoginSchema>;

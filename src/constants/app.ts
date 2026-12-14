@@ -19,3 +19,6 @@ export const MAX_CHOICES = 6;
 export const ASSIGNMENT_TITLE_MAX_LENGTH = 120;
 export const SESSION_NUMBERS = [1, 2] as const;
 export const SKILLS = ["grammar", "kanji", "vocab", "reading", "listening"] as const;
+export const FULL_NAME_MAX_LENGTH = 80;
+export const APP_LOCALE = "vi-VN";
+export const APP_TIME_ZONE = "Asia/Ho_Chi_Minh";
