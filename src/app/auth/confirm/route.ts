@@ -1,5 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
-import { NextResponse, type NextRequest } from "next/server";
+import { redirect } from "next/navigation";
+import type { NextRequest } from "next/server";
 import { LOGIN_ERROR_PARAM, ROUTES } from "@/constants/routes";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,13 +13,14 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const tokenHash = request.nextUrl.searchParams.get("token_hash");
   const type = (request.nextUrl.searchParams.get("type") ?? "email") as EmailOtpType;
-  if (tokenHash) {
-    const supabase = await createClient();
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) return NextResponse.redirect(new URL(ROUTES.teacher, request.url));
-    const target = new URL(ROUTES.login, request.url);
-    target.searchParams.set(LOGIN_ERROR_PARAM, error.code ?? "link");
-    return NextResponse.redirect(target);
+  if (!tokenHash) redirect(ROUTES.login);
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) {
+    console.error("verifyOtp failed", { code: error.code, message: error.message });
+    redirect(`${ROUTES.login}?${LOGIN_ERROR_PARAM}=${encodeURIComponent(error.code ?? "link")}`);
   }
-  return NextResponse.redirect(new URL(ROUTES.login, request.url));
+  // redirect() keeps the session cookies set by verifyOtp on this response.
+  redirect(ROUTES.teacher);
 }
