@@ -31,7 +31,7 @@ export function QuestionCard({
       </div>
       <p
         lang="ja"
-        className={`font-bold ${big ? "text-4xl" : "text-2xl"}`}
+        className={`whitespace-pre-line font-bold ${big ? "text-4xl" : "text-2xl"}`}
       >
         {question.prompt}
       </p>

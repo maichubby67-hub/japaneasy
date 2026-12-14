@@ -99,7 +99,7 @@ export function QuizConsole() {
           <>
             <p
               lang="ja"
-              className="text-5xl font-bold leading-tight"
+              className="whitespace-pre-line text-5xl font-bold leading-tight"
             >
               {q.prompt}
             </p>
