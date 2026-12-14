@@ -261,4 +261,8 @@ export const LMS = {
   blank: "(bỏ trống)",
   fillPlaceholder: "Gõ kana hoặc romaji…",
   backToList: "Về danh sách",
+  tryAgain: "Làm lại",
+  previewAsStudent: "Xem như học viên",
+  previewBanner: "Bạn đang xem bài này như học viên. Bài làm thử sẽ được chấm nhưng không lưu.",
+  backToAssignment: "Về bài tập",
 };

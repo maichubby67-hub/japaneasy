@@ -8,15 +8,31 @@ import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import type { GradeResult } from "@/domain/grading";
 import type { Answer, PublicQuestion } from "@/domain/types";
-import { submitAttempt } from "./actions";
+
+export type SubmitHomework = (input: {
+  assignmentId: string;
+  answers: Record<string, Answer>;
+}) => Promise<{ ok: true; result: GradeResult } | { ok: false }>;
 
 interface Props {
   assignmentId: string;
+  /** Server action that grades: saves an attempt for students, nothing for the teacher preview. */
+  submitAction: SubmitHomework;
+  backHref?: string;
+  /** Teacher preview: allow trying again after seeing the result. */
+  allowRetry?: boolean;
   questions: PublicQuestion[];
   initial: { answers: Record<string, Answer>; result: GradeResult; overrideScore: number | null } | null;
 }
 
-export function HomeworkRunner({ assignmentId, questions, initial }: Props) {
+export function HomeworkRunner({
+  assignmentId,
+  submitAction,
+  backHref = ROUTES.homework,
+  allowRetry = false,
+  questions,
+  initial,
+}: Props) {
   const [answers, setAnswers] = useState<Record<string, Answer>>(initial?.answers ?? {});
   const [result, setResult] = useState<GradeResult | null>(initial?.result ?? null);
   const [submitting, setSubmitting] = useState(false);
@@ -30,7 +46,7 @@ export function HomeworkRunner({ assignmentId, questions, initial }: Props) {
   async function submit() {
     setSubmitting(true);
     setError(false);
-    const response = await submitAttempt({ assignmentId, answers });
+    const response = await submitAction({ assignmentId, answers });
     setSubmitting(false);
     if (!response.ok) return setError(true);
     setResult(response.result);
@@ -70,12 +86,26 @@ export function HomeworkRunner({ assignmentId, questions, initial }: Props) {
 
       <div className="flex flex-wrap items-center gap-3">
         {result ? (
-          <Link
-            href={ROUTES.homework}
-            className="pill bg-primary"
-          >
-            {LMS.backToList}
-          </Link>
+          <>
+            {allowRetry && (
+              <button
+                type="button"
+                className="pill bg-accent"
+                onClick={() => {
+                  setAnswers({});
+                  setResult(null);
+                }}
+              >
+                {LMS.tryAgain}
+              </button>
+            )}
+            <Link
+              href={backHref}
+              className="pill bg-primary"
+            >
+              {LMS.backToList}
+            </Link>
+          </>
         ) : (
           <>
             <button

@@ -1,7 +1,10 @@
+import { Eye } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Ribbon } from "@/components/Ribbon";
 import { inputClass } from "@/components/lms/fields";
 import { LMS } from "@/constants/labels.vi";
+import { ROUTES } from "@/constants/routes";
 import { assignmentRecipients } from "@/domain/homework";
 import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
@@ -23,7 +26,16 @@ export default async function AssignmentDetailPage({ params }: { params: Promise
 
   return (
     <section className="sticker space-y-4 p-6">
-      <Ribbon n={1}>{assignment.title}</Ribbon>
+      <div className="flex flex-wrap items-center gap-3">
+        <Ribbon n={1}>{assignment.title}</Ribbon>
+        <Link
+          href={ROUTES.teacherAssignmentPreview(assignment.id)}
+          className="pill ml-auto bg-primary"
+        >
+          <Eye aria-hidden />
+          {LMS.previewAsStudent}
+        </Link>
+      </div>
       <p className="font-bold">
         {`${LMS.lessonLabel(assignment.lesson)} · ${LMS.due(formatDateTime(assignment.due_at))} · ${LMS.colSubmitted}: ${LMS.submittedCount(byStudent.size, recipients.length)}`}
       </p>

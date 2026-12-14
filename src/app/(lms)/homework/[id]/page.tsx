@@ -6,6 +6,7 @@ import type { Answer } from "@/domain/types";
 import { requireStudent } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 import { loadSnapshotQuestions } from "@/lib/homework";
+import { submitAttempt } from "./actions";
 import { HomeworkRunner } from "./HomeworkRunner";
 
 export default async function HomeworkPage({ params }: { params: Promise<{ id: string }> }) {
@@ -35,6 +36,7 @@ export default async function HomeworkPage({ params }: { params: Promise<{ id: s
       </header>
       <HomeworkRunner
         assignmentId={assignment.id}
+        submitAction={submitAttempt}
         // Answers are stripped here; correct answers reach the browser only after submitting.
         questions={questions.map(toPublicQuestion)}
         initial={

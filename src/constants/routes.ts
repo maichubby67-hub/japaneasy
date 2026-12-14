@@ -14,6 +14,7 @@ export const ROUTES = {
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
   teacherAssignment: (id: string) => `/teacher/assignments/${id}`,
+  teacherAssignmentPreview: (id: string) => `/teacher/assignments/${id}/preview`,
   homework: "/homework",
   homeworkItem: (id: string) => `/homework/${id}`,
 } as const;
