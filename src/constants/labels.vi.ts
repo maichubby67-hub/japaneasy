@@ -185,7 +185,7 @@ export const LMS = {
   prompt: "Câu hỏi",
   passage: "Đoạn văn (nếu có)",
   choices: "Lựa chọn",
-  choiceN: (i: number) => `Lựa chọn ${String.fromCharCode(65 + i)}`,
+  choiceLetter: (i: number) => "ABCDEF".charAt(i),
   correctChoice: "Đáp án đúng",
   acceptedAnswers: "Các đáp án được chấp nhận (mỗi dòng một đáp án)",
   addChoice: "Thêm lựa chọn",

@@ -87,3 +87,15 @@ export const LoginSchema = z.object({
   fullName: z.string().trim().max(FULL_NAME_MAX_LENGTH).optional(),
 });
 export type LoginInput = z.infer<typeof LoginSchema>;
+
+/** Teacher's PDF upload: where the file landed in Storage plus defaults. */
+export const StartImportSchema = z.object({
+  storagePath: z.string().min(1),
+  fileName: z.string().min(1),
+  lesson: LessonSchema,
+  session: SessionSchema,
+  skill: SkillSchema,
+});
+export type StartImportInput = z.infer<typeof StartImportSchema>;
+
+export const DraftListSchema = z.array(DraftQuestionSchema);

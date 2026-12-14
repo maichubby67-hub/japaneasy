@@ -22,3 +22,13 @@ export const SKILLS = ["grammar", "kanji", "vocab", "reading", "listening"] as c
 export const FULL_NAME_MAX_LENGTH = 80;
 export const APP_LOCALE = "vi-VN";
 export const APP_TIME_ZONE = "Asia/Ho_Chi_Minh";
+
+// PDF import
+export const PDF_MAX_MB = 30;
+export const BYTES_PER_MB = 1024 * 1024;
+export const PDF_BUCKET = "pdf-imports";
+/** Below this many text characters per page, a PDF is treated as a scan. */
+export const MIN_TEXT_CHARS_PER_PAGE = 40;
+export const PDF_IMPORT_MAX_DURATION_SECONDS = 300;
+export const AI_EXTRACTION_MODEL = "claude-opus-5-5";
+export const AI_EXTRACTION_MAX_TOKENS = 32000;
