@@ -1,0 +1,113 @@
+// Lesson 39 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_39: LessonContent = {
+  lesson: 39,
+  grammarPoints: [
+    { id: "l39-gp1", pattern: "V-て／V-なくて、～（感情・状態）", noteVi: "Nguyên nhân dẫn đến cảm xúc, trạng thái không chủ ý (vế sau không dùng ý chí, mệnh lệnh)." },
+    { id: "l39-gp2", pattern: "いA-くて／なA-で／N で、～", noteVi: "Nguyên nhân với tính từ và danh từ (地震で、事故で...)." },
+    { id: "l39-gp3", pattern: "普通形 ので、～", noteVi: "Vì ... nên (khách quan, lịch sự hơn から). なA・N: ～なので." },
+  ],
+  vocab: [
+    vocab("こたえます", "答えます", "ĐÁP", "trả lời", "しつもんに こたえて ください。", "Hãy trả lời câu hỏi."),
+    vocab("たおれます", "倒れます", "ĐẢO", "đổ, ngã", "じしんで きが たおれました。", "Cây đổ vì động đất."),
+    vocab("やけます", "焼けます", "THIÊU", "cháy, được nướng", "かじで いえが やけました。", "Nhà bị cháy vì hỏa hoạn."),
+    vocab("とおります", "通ります", "THÔNG", "đi qua", "この みちを とおって えきへ 行きます。", "Đi qua đường này đến ga."),
+    vocab("しにます", "死にます", "TỬ", "chết", "じこで ひとが しにました。", "Có người chết vì tai nạn."),
+    vocab("びっくりします", "", "", "ngạc nhiên, giật mình", "ニュースを 聞いて びっくりしました。", "Nghe tin tôi giật mình."),
+    vocab("がっかりします", "", "", "thất vọng", "しあいに まけて がっかりしました。", "Thua trận nên thất vọng."),
+    vocab("あんしんします", "安心します", "AN TÂM", "yên tâm", "かぞくの こえを 聞いて あんしんしました。", "Nghe giọng gia đình tôi yên tâm."),
+    vocab("けんかします", "", "", "cãi nhau", "あにと けんかしました。", "Tôi cãi nhau với anh trai."),
+    vocab("ふとります", "太ります", "THÁI", "béo lên", "あまい ものを 食べすぎて ふとりました。", "Ăn nhiều đồ ngọt nên béo lên."),
+    vocab("やせます", "", "", "gầy đi", "びょうきで やせました。", "Gầy đi vì ốm."),
+    vocab("ふくざつな", "複雑な", "PHỨC TẠP", "phức tạp", "てつづきが ふくざつで わかりません。", "Thủ tục phức tạp nên không hiểu."),
+    vocab("じゃま", "邪魔", "TÀ MA", "cản trở, phiền", "にもつが じゃまです。", "Hành lý vướng víu."),
+    vocab("かたい", "硬い", "NGẠNH", "cứng", "この パンは かたいです。", "Bánh mì này cứng."),
+    vocab("やわらかい", "軟らかい", "NHUYỄN", "mềm", "やわらかい ベッドが すきです。", "Tôi thích giường mềm."),
+    vocab("うれしい", "", "", "vui mừng", "てがみを もらって うれしかったです。", "Nhận được thư nên vui."),
+    vocab("かなしい", "悲しい", "BI", "buồn", "ともだちが かえって かなしいです。", "Bạn về nước nên buồn."),
+    vocab("はずかしい", "恥ずかしい", "SỈ", "xấu hổ", "まちがえて はずかしかったです。", "Nhầm nên xấu hổ."),
+    vocab("じしん", "地震", "ĐỊA CHẤN", "động đất", "じしんで でんしゃが とまりました。", "Tàu dừng vì động đất."),
+    vocab("たいふう", "台風", "ĐÀI PHONG", "bão", "たいふうで がっこうが やすみです。", "Trường nghỉ vì bão."),
+    vocab("かじ", "火事", "HỎA SỰ", "hỏa hoạn", "ゆうべ かじが ありました。", "Tối qua có hỏa hoạn."),
+    vocab("じこ", "事故", "SỰ CỐ", "tai nạn", "じこで みちが こんで います。", "Đường đông vì tai nạn."),
+    vocab("おおぜい", "大勢", "ĐẠI THẾ", "nhiều người", "ひとが おおぜい います。", "Có rất nhiều người."),
+  ],
+  exerciseSets: [
+    {
+      id: "l39-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 39 (1): ～て／～なくて (nguyên nhân)",
+      grammarPointIds: ["l39-gp1", "l39-gp2"],
+      questions: [
+        choice("l39-g1", "ニュースを ＿＿、びっくりしました。", ["聞いたら", "聞きながら", "聞いて", "聞くので"], 2),
+        choice("l39-g2", "かぞくに ＿＿、さびしいです。", ["あえなくて", "あえないで", "あわなくても", "あえない"], 0),
+        fill("l39-g3", "この もんだいは ふくざつ＿、わかりません。", "で"),
+        choice("l39-g4", "じしん＿＿ たてものが たおれました。", ["を", "で", "に", "が"], 1),
+        choice("l39-g5", "この くつは ＿＿、あしが いたいです。", ["小さいで", "小さいな", "小さく", "小さくて"], 3),
+        choice("l39-g6", "しけんに ＿＿、がっかりしました。", ["ごうかくできないと", "ごうかくできなくて", "ごうかくしないで", "ごうかくしなくても"], 1),
+        choice("l39-g7", "たいふう＿＿ ひこうきが とびませんでした。", ["に", "を", "と", "で"], 3),
+      ],
+    },
+    {
+      id: "l39-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 39 (2): ～ので",
+      grammarPointIds: ["l39-gp3"],
+      questions: [
+        choice("l39-g8", "あたまが いたい＿＿、きょうは はやく かえっても いいですか。", ["なので", "でので", "ので", "のに"], 2),
+        choice("l39-g9", "あしたは 休み＿＿ので、どこかへ 行きませんか。", ["な", "だ", "の", "で"], 0),
+        fill("l39-g10", "この へやは しずか＿＿＿、よく べんきょうできます。", "なので"),
+        choice("l39-g11", "じかんが ＿＿ので、タクシーで 行きましょう。", ["なかったら", "ない", "なくて", "なくない"], 1),
+        choice("l39-g12", "＿＿ので、さきに かえっても いいですか。", ["ようじが あって", "ようじが あったら", "ようじに ある", "ようじが ある"], 3),
+      ],
+    },
+    {
+      id: "l39-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 39",
+      grammarPointIds: [],
+      questions: [
+        fill("l39-k1", "地震", "じしん"),
+        fill("l39-k2", "台風", "たいふう"),
+        fill("l39-k3", "火事", "かじ"),
+        fill("l39-k4", "事故", "じこ"),
+        choice("l39-k5", "あんしん", ["案心", "安必", "安新", "安心"], 3),
+        choice("l39-k6", "こたえます", ["等えます", "答えます", "合えます", "笑えます"], 1),
+      ],
+    },
+    {
+      id: "l39-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 39",
+      grammarPointIds: [],
+      questions: [
+        choice("l39-v1", "むすこから 電話が あって、＿＿しました。", ["じゃま", "じこ", "あんしん", "けんか"], 2),
+        choice("l39-v2", "この にくは ＿＿て、食べにくいです。", ["かたく", "やわらかく", "うれしく", "おおぜい"], 0),
+        choice("l39-v3", "人の まえで まちがえて ＿＿かったです。", ["ふくざつ", "やわらか", "はずかし", "うれし"], 2),
+        choice("l39-v4", "あまい ものを 食べすぎて、3キロ ＿＿。", ["やけました", "ふとりました", "やせました", "たおれました"], 1),
+        choice("l39-v5", "コンサートに 人が ＿＿ 来ました。", ["じゃま", "かなり", "びっくり", "おおぜい"], 3),
+      ],
+    },
+    {
+      id: "l39-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 39",
+      passage:
+        "先週 たいふうが 来ました。かぜが つよくて、まどが ガタガタ なって、こわかったです。うちの 前の 木も たおれて しまいました。\nたいふうで でんしゃが とまったので、会社を 休みました。国の 母から 電話が ありましたが、わたしの こえを 聞いて あんしんしたと 言って いました。\nつぎの 日は いい 天気に なって、ほっと しました。",
+      grammarPointIds: ["l39-gp1", "l39-gp2", "l39-gp3"],
+      questions: [
+        choice("l39-r1", "たいふうの とき、「わたし」は どう 思いましたか。", ["はずかしかった", "がっかりした", "こわかった", "うれしかった"], 2),
+        choice("l39-r2", "どうして 会社を 休みましたか。", ["でんしゃが とまったから", "木が たおれたから", "びょうきだったから", "母が 来たから"], 0),
+        choice("l39-r3", "母は どうして あんしんしましたか。", ["会社が 休みだったから", "木が たおれなかったから", "「わたし」の こえを 聞いたから", "天気が よく なったから"], 2),
+      ],
+    },
+  ],
+};

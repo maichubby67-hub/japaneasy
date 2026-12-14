@@ -1,0 +1,113 @@
+// Lesson 40 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_40: LessonContent = {
+  lesson: 40,
+  grammarPoints: [
+    { id: "l40-gp1", pattern: "疑問詞 普通形 か、～", noteVi: "Câu hỏi có từ để hỏi lồng trong câu: ... không biết là gì/ở đâu." },
+    { id: "l40-gp2", pattern: "普通形 か どうか、～", noteVi: "Lồng câu hỏi có/không: ... hay không." },
+    { id: "l40-gp3", pattern: "V-て みます", noteVi: "Thử làm." },
+    { id: "l40-gp4", pattern: "いA-さ（名詞化）", noteVi: "Biến tính từ thành danh từ chỉ mức độ: 長さ, 重さ, 高さ." },
+  ],
+  vocab: [
+    vocab("かぞえます", "数えます", "SỐ", "đếm", "ひとの かずを かぞえます。", "Đếm số người."),
+    vocab("はかります", "測ります", "TRẮC", "đo", "せの たかさを はかります。", "Đo chiều cao."),
+    vocab("たしかめます", "確かめます", "XÁC", "xác nhận, kiểm tra", "じかんを たしかめて ください。", "Hãy kiểm tra lại giờ."),
+    vocab("あいます", "", "", "vừa (cỡ)", "サイズが あうか どうか きて みます。", "Mặc thử xem có vừa cỡ không."),
+    vocab("しゅっぱつします", "出発します", "XUẤT PHÁT", "xuất phát", "バスは 8じに しゅっぱつします。", "Xe buýt xuất phát lúc 8 giờ."),
+    vocab("とうちゃくします", "到着します", "ĐÁO TRƯỚC", "đến nơi", "ひこうきは なんじに とうちゃくしますか。", "Máy bay đến lúc mấy giờ?"),
+    vocab("よいます", "酔います", "TÚY", "say", "おさけに よいました。", "Tôi say rượu."),
+    vocab("そうだんします", "相談します", "TƯƠNG ĐÀM", "trao đổi, bàn bạc", "せんせいに そうだんします。", "Tôi trao đổi với giáo viên."),
+    vocab("ひつような", "必要な", "TẤT YẾU", "cần thiết", "なにが ひつようか しらべます。", "Tìm hiểu xem cần những gì."),
+    vocab("てんきよほう", "天気予報", "THIÊN KHÍ DỰ BÁO", "dự báo thời tiết", "てんきよほうを 見ます。", "Xem dự báo thời tiết."),
+    vocab("ぼうねんかい", "忘年会", "VONG NIÊN HỘI", "tiệc tất niên", "ぼうねんかいは いつですか。", "Tiệc tất niên khi nào?"),
+    vocab("たいかい", "大会", "ĐẠI HỘI", "đại hội, cuộc thi", "スピーチたいかいに でます。", "Tôi dự cuộc thi hùng biện."),
+    vocab("マラソン", "", "", "marathon", "マラソンに でて みたいです。", "Tôi muốn thử chạy marathon."),
+    vocab("おもて", "表", "BIỂU", "mặt trước", "かみの おもてに なまえを かきます。", "Viết tên ở mặt trước tờ giấy."),
+    vocab("うら", "裏", "LÝ", "mặt sau", "うらも 見て ください。", "Hãy xem cả mặt sau."),
+    vocab("まちがい", "間違い", "GIAN VI", "lỗi sai", "まちがいが ないか どうか たしかめます。", "Kiểm tra xem có lỗi sai không."),
+    vocab("きず", "傷", "THƯƠNG", "vết xước", "テーブルに きずが あります。", "Bàn có vết xước."),
+    vocab("ながさ", "長さ", "TRƯỜNG", "chiều dài", "ながさを はかります。", "Đo chiều dài."),
+    vocab("おもさ", "重さ", "TRỌNG", "trọng lượng", "にもつの おもさは どのぐらいですか。", "Hành lý nặng bao nhiêu?"),
+    vocab("たかさ", "高さ", "CAO", "chiều cao", "やまの たかさを しって いますか。", "Bạn có biết độ cao ngọn núi không?"),
+    vocab("おおきさ", "大きさ", "ĐẠI", "độ lớn, kích cỡ", "おおきさが ちょうど いいです。", "Kích cỡ vừa đúng."),
+  ],
+  exerciseSets: [
+    {
+      id: "l40-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 40 (1): ～か、～・～かどうか、～",
+      grammarPointIds: ["l40-gp1", "l40-gp2"],
+      questions: [
+        choice("l40-g1", "かいぎが 何時に おわる＿＿、わかりません。", ["か", "かどうか", "の", "と"], 0),
+        choice("l40-g2", "あした 雨が ふる＿＿、わかりません。", ["と どうか", "なら", "か どうか", "か なにか"], 2),
+        fill("l40-g3", "パーティーに だれが 来る＿、しって いますか。", "か"),
+        choice("l40-g4", "この 漢字の 読み方が ただしい＿＿、先生に 聞いて ください。", ["か", "と", "なら", "か どうか"], 3),
+        choice("l40-g5", "わすれものが ＿＿か どうか、たしかめて ください。", ["なかったら", "ない", "なくて", "ないで"], 1),
+        choice("l40-g6", "どこで チケットを 買う＿＿、おしえて いただけませんか。", ["か どうか", "と", "ので", "か"], 3),
+        choice("l40-g7", "あの 人が だれ＿＿、わかりますか。", ["が どうか", "か", "だと", "なか"], 1),
+      ],
+    },
+    {
+      id: "l40-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 40 (2): ～てみます・～さ",
+      grammarPointIds: ["l40-gp3", "l40-gp4"],
+      questions: [
+        choice("l40-g8", "この くつ、ちょっと ＿＿ みても いいですか。", ["はいて", "はく", "はいた", "はき"], 0),
+        choice("l40-g9", "おいしいか どうか、＿＿ みて ください。", ["食べた", "食べ", "食べて", "食べる"], 2),
+        fill("l40-g10", "日本の おさけを いちど のんで み＿＿＿です。", "たい"),
+        choice("l40-g11", "ふじさんの ＿＿は 3776メートルです。", ["たかさ", "たかい", "たかく", "たかいさ"], 0),
+        choice("l40-g12", "この にもつの ＿＿を はかって ください。", ["おもく", "おもいさ", "おもさ", "おもい"], 2),
+        choice("l40-g13", "サイズが あうか どうか、＿＿ みます。", ["きて", "きる", "きた", "きよう"], 0),
+      ],
+    },
+    {
+      id: "l40-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 40",
+      grammarPointIds: [],
+      questions: [
+        fill("l40-k1", "天気予報", "てんきよほう"),
+        fill("l40-k2", "出発", "しゅっぱつ"),
+        fill("l40-k3", "相談", "そうだん"),
+        fill("l40-k4", "必要", "ひつよう"),
+        choice("l40-k5", "たしかめます", ["碓かめます", "確かめます", "確がめます", "硬かめます"], 1),
+        choice("l40-k6", "ぼうねんかい", ["亡年会", "忘念会", "望年会", "忘年会"], 3),
+      ],
+    },
+    {
+      id: "l40-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 40",
+      grammarPointIds: [],
+      questions: [
+        choice("l40-v1", "ひこうきは 午後 3時に ＿＿する よていです。", ["とうちゃく", "そうだん", "たいかい", "まちがい"], 0),
+        choice("l40-v2", "かいぎの まえに 人の かずを ＿＿ ください。", ["あって", "はかって", "かぞえて", "よって"], 2),
+        choice("l40-v3", "しごとの ことで こまったら、いつでも ＿＿して ください。", ["そうだん", "しゅっぱつ", "とうちゃく", "マラソン"], 0),
+        choice("l40-v4", "かみの ＿＿に なまえ、うらに じゅうしょを 書いて ください。", ["きず", "ながさ", "たかさ", "おもて"], 3),
+        choice("l40-v5", "くるまの 中で 本を 読むと、＿＿ しまいます。", ["かぞえて", "よって", "あって", "はかって"], 1),
+      ],
+    },
+    {
+      id: "l40-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 40",
+      passage:
+        "らいげつ 会社の ぼうねんかいが あります。わたしは かかりですから、いま じゅんびを して います。\nまだ 何人 来るか わかりません。みんなに 来られるか どうか メールで 聞いて います。ばしょは えきまえの レストランに しようと 思って いますが、30人 入れるか どうか、電話で たしかめて みます。\nりょうりの ねだんも 店の 人に そうだんして みる つもりです。",
+      grammarPointIds: ["l40-gp1", "l40-gp2", "l40-gp3"],
+      questions: [
+        choice("l40-r1", "まだ わからない ことは 何ですか。", ["何人 来るか", "ぼうねんかいが いつか", "だれが かかりか", "レストランの ばしょ"], 0),
+        choice("l40-r2", "レストランに 何を たしかめますか。", ["ばしょが どこか", "メールが あるか どうか", "30人 入れるか どうか", "何時に あくか"], 2),
+        choice("l40-r3", "りょうりの ねだんは どう しますか。", ["店の 人に そうだんして みます", "みんなに メールで 聞きます", "かかりが きめます", "まだ わかりません"], 0),
+      ],
+    },
+  ],
+};

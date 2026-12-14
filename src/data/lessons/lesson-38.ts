@@ -1,0 +1,113 @@
+// Lesson 38 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_38: LessonContent = {
+  lesson: 38,
+  grammarPoints: [
+    { id: "l38-gp1", pattern: "V-る の は 形容詞 です", noteVi: "Danh từ hóa động từ bằng の: việc ... thì (vui, khó...)." },
+    { id: "l38-gp2", pattern: "V-る の が 好きです／上手です／早いです", noteVi: "Thích / giỏi / nhanh trong việc ...." },
+    { id: "l38-gp3", pattern: "V-る の を わすれました", noteVi: "Quên làm việc gì." },
+    { id: "l38-gp4", pattern: "普通形 の を 知って いますか", noteVi: "Có biết việc ... không?" },
+    { id: "l38-gp5", pattern: "普通形 の は N です", noteVi: "Nhấn mạnh: cái/người/lúc ... là N." },
+  ],
+  vocab: [
+    vocab("そだてます", "育てます", "DỤC", "nuôi dạy, trồng", "やさいを そだてるのは たのしいです。", "Trồng rau thật vui."),
+    vocab("はこびます", "運びます", "VẬN", "vận chuyển, mang", "にもつを はこぶのを てつだいます。", "Tôi giúp chuyển đồ."),
+    vocab("なくなります", "亡くなります", "VONG", "mất, qua đời", "そふが なくなりました。", "Ông tôi đã mất."),
+    vocab("にゅういんします", "入院します", "NHẬP VIỆN", "nhập viện", "ちちが にゅういんしました。", "Bố tôi nhập viện."),
+    vocab("たいいんします", "退院します", "THOÁI VIỆN", "ra viện", "らいしゅう たいいんします。", "Tuần sau ra viện."),
+    vocab("いれます", "入れます", "NHẬP", "bật (nguồn)", "でんげんを いれます。", "Bật nguồn."),
+    vocab("きります", "切ります", "THIẾT", "tắt (nguồn)", "でんげんを きるのを わすれました。", "Tôi quên tắt nguồn."),
+    vocab("かけます", "", "", "khóa (cửa)", "かぎを かけるのを わすれました。", "Tôi quên khóa cửa."),
+    vocab("うそを つきます", "", "", "nói dối", "うそを つくのは よくないです。", "Nói dối là không tốt."),
+    vocab("きもちが いい", "気持ちが いい", "KHÍ TRÌ", "dễ chịu", "あさ はしるのは きもちが いいです。", "Chạy buổi sáng thật dễ chịu."),
+    vocab("あかちゃん", "赤ちゃん", "XÍCH", "em bé", "あかちゃんが うまれました。", "Em bé đã chào đời."),
+    vocab("しょうがっこう", "小学校", "TIỂU HỌC HIỆU", "trường tiểu học", "しょうがっこうの 先生です。", "Là giáo viên tiểu học."),
+    vocab("ちゅうがっこう", "中学校", "TRUNG HỌC HIỆU", "trường THCS", "ちゅうがっこうで えいごを ならいました。", "Tôi học tiếng Anh ở THCS."),
+    vocab("えきまえ", "駅前", "DỊCH TIỀN", "trước ga", "えきまえで まちましょう。", "Hẹn ở trước ga nhé."),
+    vocab("かいがん", "海岸", "HẢI NGẠN", "bờ biển", "かいがんを さんぽするのが すきです。", "Tôi thích đi dạo bờ biển."),
+    vocab("こうじょう", "工場", "CÔNG TRƯỜNG", "nhà máy", "こうじょうで はたらいて います。", "Tôi làm ở nhà máy."),
+    vocab("ゆびわ", "指輪", "CHỈ LUÂN", "nhẫn", "ゆびわを なくしました。", "Tôi làm mất nhẫn."),
+    vocab("でんげん", "電源", "ĐIỆN NGUYÊN", "nguồn điện", "でんげんを きって ください。", "Hãy tắt nguồn."),
+    vocab("おととし", "", "", "năm kia", "おととし 日本へ 来ました。", "Năm kia tôi đến Nhật."),
+    vocab("うっかり", "", "", "lơ đễnh, sơ ý", "うっかり わすれて しまいました。", "Tôi sơ ý quên mất."),
+    vocab("もうすぐ", "", "", "sắp sửa", "もうすぐ なつやすみです。", "Sắp đến kỳ nghỉ hè."),
+  ],
+  exerciseSets: [
+    {
+      id: "l38-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 38 (1): ～のは・～のが",
+      grammarPointIds: ["l38-gp1", "l38-gp2"],
+      questions: [
+        choice("l38-g1", "日本語で てがみを 書く＿＿は むずかしいです。", ["ので", "もの", "ところ", "の"], 3),
+        choice("l38-g2", "わたしは 料理を つくる＿＿が 好きです。", ["に", "の", "を", "は"], 1),
+        fill("l38-g3", "ミラーさんは 走る＿＿ はやいです。", "のが"),
+        choice("l38-g4", "子どもを そだてる＿＿は たいへんです。", ["の", "が", "を", "に"], 0),
+        choice("l38-g5", "あさ こうえんを さんぽする＿＿は きもちが いいです。", ["のに", "ので", "の", "のを"], 2),
+        choice("l38-g6", "母は 字を ＿＿のが じょうずです。", ["書く", "書いて", "書き", "書いた"], 0),
+      ],
+    },
+    {
+      id: "l38-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 38 (2): ～のを忘れました・～のを知っていますか・～のは～です",
+      grammarPointIds: ["l38-gp3", "l38-gp4", "l38-gp5"],
+      questions: [
+        choice("l38-g7", "あ、かぎを かける＿＿ わすれました。", ["のは", "のに", "のを", "のが"], 2),
+        choice("l38-g8", "木村さんに 赤ちゃんが うまれた＿＿ 知って いますか。", ["のは", "のが", "ので", "のを"], 3),
+        fill("l38-g9", "パソコンの でんげんを 切る＿＿ わすれないで ください。", "のを"),
+        choice("l38-g10", "わたしが 生まれた ＿＿は 北海道の 小さい むらです。", ["のを", "ので", "のに", "の"], 3),
+        choice("l38-g11", "いちばん たのしかった＿＿は ふじさんに のぼった ことです。", ["ので", "の", "のを", "のに"], 1),
+        choice("l38-g12", "A：はじめて 日本へ 来たのは いつですか。\nB：＿＿。", ["おととしの 4月に 来ました", "いつも 来ます", "もうすぐです", "おととしの 4月です"], 3),
+      ],
+    },
+    {
+      id: "l38-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 38",
+      grammarPointIds: [],
+      questions: [
+        fill("l38-k1", "入院", "にゅういん"),
+        fill("l38-k2", "退院", "たいいん"),
+        fill("l38-k3", "工場", "こうじょう"),
+        fill("l38-k4", "小学校", "しょうがっこう"),
+        choice("l38-k5", "かいがん", ["毎岸", "海炭", "海岸", "海岩"], 2),
+        choice("l38-k6", "はこびます", ["運びます", "選びます", "遊びます", "連びます"], 0),
+      ],
+    },
+    {
+      id: "l38-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 38",
+      grammarPointIds: [],
+      questions: [
+        choice("l38-v1", "ちちは けがで 1しゅうかん ＿＿しました。", ["たいいん", "そだて", "はこび", "にゅういん"], 3),
+        choice("l38-v2", "＿＿ でんしゃに かさを わすれて しまいました。", ["かならず", "うっかり", "もうすぐ", "やっと"], 1),
+        choice("l38-v3", "＿＿ 夏休みですね。どこか 行きますか。", ["おととし", "うっかり", "さっき", "もうすぐ"], 3),
+        choice("l38-v4", "にもつが おもいので、いっしょに ＿＿ いただけませんか。", ["はこんで", "そだてて", "かけて", "きって"], 0),
+        choice("l38-v5", "うそを ＿＿のは よくないですよ。", ["する", "かける", "つく", "いう"], 2),
+      ],
+    },
+    {
+      id: "l38-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 38",
+      passage:
+        "わたしの しゅみは やさいを そだてる ことです。おととしから うちの にわで トマトや きゅうりを そだてて います。やさいを そだてるのは たいへんですが、とても たのしいです。\nいちばん うれしいのは じぶんで そだてた やさいを 食べる ときです。\nでも、先週 りょこうに 行った とき、となりの 人に 水やりを たのむのを わすれて しまいました。帰ったら、トマトが 元気が ありませんでした。",
+      grammarPointIds: ["l38-gp1", "l38-gp3", "l38-gp5"],
+      questions: [
+        choice("l38-r1", "「わたし」は いつから やさいを そだてて いますか。", ["きょねん", "ことし", "先週", "おととし"], 3),
+        choice("l38-r2", "いちばん うれしいのは いつですか。", ["水を やる とき", "じぶんの やさいを 食べる とき", "やさいを 買う とき", "りょこうに 行く とき"], 1),
+        choice("l38-r3", "先週 何を わすれましたか。", ["トマトを 食べる こと", "かぎを かける こと", "でんげんを 切る こと", "水やりを たのむ こと"], 3),
+      ],
+    },
+  ],
+};

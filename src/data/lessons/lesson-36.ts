@@ -1,0 +1,110 @@
+// Lesson 36 content: original questions written for the lesson's grammar
+// and vocabulary. The textbook is used only as a syllabus reference.
+import type { LessonContent } from "@/domain/types";
+import { choice, fill, vocab } from "./builders";
+
+export const LESSON_36: LessonContent = {
+  lesson: 36,
+  grammarPoints: [
+    { id: "l36-gp1", pattern: "V-る／V-ない ように、～", noteVi: "Để (đạt trạng thái) ... / để không .... Thường đi với động từ khả năng, động từ không chủ ý." },
+    { id: "l36-gp2", pattern: "V-る ように なります", noteVi: "Trở nên có thể / bắt đầu làm được (thay đổi năng lực, thói quen)." },
+    { id: "l36-gp3", pattern: "V-る／V-ない ように して います", noteVi: "Cố gắng duy trì làm / không làm (thói quen)." },
+    { id: "l36-gp4", pattern: "V-る／V-ない ように して ください", noteVi: "Yêu cầu lịch sự: hãy cố gắng (không) làm." },
+  ],
+  vocab: [
+    vocab("あいます", "", "", "gặp (tai nạn)", "じこに あいました。", "Tôi gặp tai nạn."),
+    vocab("ちょきんします", "貯金します", "TRỮ KIM", "tiết kiệm tiền", "まいつき ちょきんして います。", "Tháng nào tôi cũng tiết kiệm."),
+    vocab("すぎます", "過ぎます", "QUÁ", "qua, quá", "7じを すぎました。", "Đã quá 7 giờ."),
+    vocab("なれます", "慣れます", "QUÁN", "quen", "日本の せいかつに なれました。", "Tôi đã quen cuộc sống Nhật."),
+    vocab("くさります", "腐ります", "HỦ", "thiu, hỏng", "ぎゅうにゅうが くさりました。", "Sữa bị hỏng."),
+    vocab("けんどう", "剣道", "KIẾM ĐẠO", "kiếm đạo", "けんどうを ならって います。", "Tôi đang học kiếm đạo."),
+    vocab("じゅうどう", "柔道", "NHU ĐẠO", "nhu đạo", "じゅうどうが できます。", "Tôi biết judo."),
+    vocab("ラッシュ", "", "", "giờ cao điểm", "ラッシュの でんしゃは たいへんです。", "Tàu giờ cao điểm thật vất vả."),
+    vocab("きょく", "曲", "KHÚC", "bản nhạc", "この きょくが ひけるように なりたいです。", "Tôi muốn chơi được bản nhạc này."),
+    vocab("やっと", "", "", "cuối cùng thì", "やっと かんじが よめるように なりました。", "Cuối cùng tôi đã đọc được chữ Hán."),
+    vocab("かなり", "", "", "khá", "かなり じょうずに なりました。", "Đã khá giỏi rồi."),
+    vocab("かならず", "必ず", "TẤT", "nhất định", "かならず しゅくだいを だして ください。", "Nhất định phải nộp bài tập."),
+    vocab("ぜったいに", "絶対に", "TUYỆT ĐỐI", "tuyệt đối", "ぜったいに わすれないで ください。", "Tuyệt đối đừng quên."),
+    vocab("できるだけ", "", "", "càng ... càng tốt", "できるだけ あるくように して います。", "Tôi cố đi bộ nhiều nhất có thể."),
+    vocab("このごろ", "", "", "dạo này", "このごろ よく ねられません。", "Dạo này tôi khó ngủ."),
+    vocab("～ずつ", "", "", "mỗi, từng", "すこしずつ わかるように なりました。", "Tôi dần dần hiểu được."),
+    vocab("けんこう", "健康", "KIỆN KHANG", "sức khỏe", "けんこうの ために あるきます。", "Đi bộ vì sức khỏe."),
+    vocab("はつおん", "発音", "PHÁT ÂM", "phát âm", "はつおんを れんしゅうします。", "Luyện phát âm."),
+    vocab("まいとし", "毎年", "MỖI NIÊN", "mỗi năm", "まいとし 日本へ 行きます。", "Năm nào tôi cũng đi Nhật."),
+  ],
+  exerciseSets: [
+    {
+      id: "l36-s1-grammar-a",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 36 (1): ～ように・～ようになります",
+      grammarPointIds: ["l36-gp1", "l36-gp2"],
+      questions: [
+        choice("l36-g1", "うしろの 人にも ＿＿ように、大きい こえで 話して ください。", ["聞こえる", "聞く", "聞こえない", "聞いた"], 0),
+        choice("l36-g2", "かぜを ＿＿ように、セーターを きます。", ["ひかなく", "ひいた", "ひかない", "ひく"], 2),
+        fill("l36-g3", "わすれない＿＿＿、メモして おきます。", "ように"),
+        choice("l36-g4", "毎日 れんしゅうして、やっと ピアノが ＿＿ように なりました。", ["ひく", "ひいた", "ひかない", "ひける"], 3),
+        choice("l36-g5", "日本に 来てから、なっとうが 食べられる ＿＿。", ["ことに なりました", "ように なりました", "ように しました", "ために なりました"], 1),
+        choice("l36-g6", "子どもは 1さいぐらいで ＿＿ように なります。", ["あるく", "あるけ", "あるいて", "あるける"], 3),
+      ],
+    },
+    {
+      id: "l36-s1-grammar-b",
+      session: 1,
+      skill: "grammar",
+      title: "Ngữ pháp Bài 36 (2): ～ようにしています・～ようにしてください",
+      grammarPointIds: ["l36-gp3", "l36-gp4"],
+      questions: [
+        choice("l36-g7", "けんこうの ために、毎朝 やさいを ＿＿ように して います。", ["食べよう", "食べる", "食べた", "食べて"], 1),
+        choice("l36-g8", "よる おそく あまい ものを ＿＿ように して います。", ["食べない", "食べなく", "食べなかった", "食べないで"], 0),
+        fill("l36-g9", "じゅぎょうに おくれないように して くだ＿＿＿。", "さい"),
+        choice("l36-g10", "できるだけ かいだんを ＿＿ように して います。", ["つかおう", "つかえ", "つかう", "つかって"], 2),
+        choice("l36-g11", "あしたは 9時までに かならず ＿＿ように して ください。", ["来る", "来て", "来た", "来よう"], 0),
+        choice("l36-g12", "A：日本語が じょうずですね。\nB：毎日 日本の ニュースを ＿＿ように して いるんです。", ["聞いた", "聞こえない", "聞く", "聞いて"], 2),
+      ],
+    },
+    {
+      id: "l36-s1-kanji",
+      session: 1,
+      skill: "kanji",
+      title: "Chữ Hán Bài 36",
+      grammarPointIds: [],
+      questions: [
+        fill("l36-k1", "貯金", "ちょきん"),
+        fill("l36-k2", "健康", "けんこう"),
+        fill("l36-k3", "発音", "はつおん"),
+        fill("l36-k4", "毎年", "まいとし", "まいねん"),
+        choice("l36-k5", "かならず", ["化ず", "必ず", "心ず", "必す"], 1),
+        choice("l36-k6", "なれます", ["憤れます", "貫れます", "習れます", "慣れます"], 3),
+      ],
+    },
+    {
+      id: "l36-s2-vocab",
+      session: 2,
+      skill: "vocab",
+      title: "Từ vựng Bài 36",
+      grammarPointIds: [],
+      questions: [
+        choice("l36-v1", "日本の せいかつに もう ＿＿か。", ["なれました", "すぎました", "あいました", "くさりました"], 0),
+        choice("l36-v2", "れいぞうこに 入れないと、たべものが ＿＿よ。", ["すぎます", "あいます", "くさります", "なれます"], 2),
+        choice("l36-v3", "あさの ＿＿の じかんは でんしゃが こんで います。", ["ラッシュ", "けんどう", "きょく", "ちょきん"], 0),
+        choice("l36-v4", "あたらしい くるまを 買う ために ＿＿して います。", ["けんこう", "はつおん", "ラッシュ", "ちょきん"], 3),
+        choice("l36-v5", "すこし＿＿ かんじが 読めるように なりました。", ["ほど", "ずつ", "だけ", "しか"], 1),
+      ],
+    },
+    {
+      id: "l36-s2-reading",
+      session: 2,
+      skill: "reading",
+      title: "Đọc hiểu Bài 36",
+      passage:
+        "わたしは 日本に 来て 1年に なります。はじめは 日本語が ぜんぜん わかりませんでしたが、このごろ すこしずつ ニュースが わかるように なりました。\n毎日 かんじを 5つずつ おぼえるように して います。わすれないように、ノートに 書いて、ねる まえに もう いちど 読みます。\nまた、けんこうの ために、できるだけ えきまで あるくように して います。",
+      grammarPointIds: ["l36-gp1", "l36-gp2", "l36-gp3"],
+      questions: [
+        choice("l36-r1", "このごろ 何が できるように なりましたか。", ["ニュースが すこし わかる", "かんじが ぜんぶ 書ける", "日本語で 電話できる", "ピアノが ひける"], 0),
+        choice("l36-r2", "毎日 かんじを いくつ おぼえるように して いますか。", ["10", "ぜんぶ", "5つ", "1つ"], 2),
+        choice("l36-r3", "けんこうの ために 何を して いますか。", ["えきまで あるく", "毎日 はしる", "やさいを 食べる", "早く ねる"], 0),
+      ],
+    },
+  ],
+};
