@@ -106,7 +106,9 @@ describe("toPublicQuestion", () => {
 describe("VerifyCodeSchema", () => {
   it("accepts a 6-digit code with spaces trimmed and rejects letters", () => {
     expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: " 123456 " }).success).toBe(true);
-    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "12ab56" }).success).toBe(false);
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "123 456" }).data?.code).toBe("123456");
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "１２３４５６" }).data?.code).toBe("123456");
+    expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "12ab" }).success).toBe(false);
     expect(VerifyCodeSchema.safeParse({ email: "a@b.co", code: "12345" }).success).toBe(false);
   });
 });

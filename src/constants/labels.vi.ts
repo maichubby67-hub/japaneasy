@@ -128,7 +128,9 @@ export const LMS = {
     smtp: "Supabase không gửi được email. Kiểm tra cài đặt SMTP trong Supabase.",
     linkInvalid:
       "Link đăng nhập đã hết hạn hoặc đã được dùng rồi (mỗi link chỉ dùng được 1 lần). Hãy gửi link mới và bấm vào link trong email mới nhất.",
-    codeInvalid: "Mã không đúng hoặc đã hết hạn. Dùng mã trong email mới nhất, hoặc gửi lại.",
+    codeInvalid:
+      "Mã không đúng hoặc đã hết hạn. Dùng mã trong email mới nhất (đừng bấm link trong email đó, vì bấm link sẽ dùng mất mã), hoặc gửi lại.",
+    codeFormat: "Hãy nhập đúng dãy số trong email (6 số trở lên).",
     noProfile:
       "Bạn đã đăng nhập được, nhưng trang web chưa đọc được hồ sơ của bạn trong Supabase. Cần chạy file SQL cấp quyền (supabase/migrations/20261214010000_grant_api_access.sql).",
     linkOtherBrowser:

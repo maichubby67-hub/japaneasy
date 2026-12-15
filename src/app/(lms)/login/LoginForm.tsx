@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import type { z } from "zod";
 import { LMS } from "@/constants/labels.vi";
 import { LoginSchema, VerifyCodeSchema, type LoginInput, type VerifyCodeInput } from "@/domain/schemas";
 import { sendMagicLink, verifyLoginCode } from "./actions";
@@ -15,7 +16,7 @@ function CodeForm({ email }: { email: string }) {
     register,
     handleSubmit,
     formState: { isSubmitting },
-  } = useForm<VerifyCodeInput>({ resolver: zodResolver(VerifyCodeSchema), defaultValues: { email, code: "" } });
+  } = useForm<z.input<typeof VerifyCodeSchema>, unknown, VerifyCodeInput>({ resolver: zodResolver(VerifyCodeSchema), defaultValues: { email, code: "" } });
 
   async function onSubmit(values: VerifyCodeInput) {
     const result = await verifyLoginCode(values);
@@ -26,7 +27,7 @@ function CodeForm({ email }: { email: string }) {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit, () => setError(LMS.authErrors.codeInvalid))}
+      onSubmit={handleSubmit(onSubmit, () => setError(LMS.authErrors.codeFormat))}
       className="space-y-3 border-t-[3px] border-ink pt-4"
     >
       <label className="block space-y-1">

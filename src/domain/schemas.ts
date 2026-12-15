@@ -139,9 +139,10 @@ export const OverrideScoreSchema = z.object({
 /** Second login step: the numeric code from the sign-in email. */
 export const VerifyCodeSchema = z.object({
   email: z.email(),
+  // Pasted codes may carry spaces, dashes or full-width digits: keep digits only.
   code: z
     .string()
-    .trim()
-    .regex(new RegExp(`^\\d{${OTP_MIN_DIGITS},${OTP_MAX_DIGITS}}$`)),
+    .transform((v) => v.normalize("NFKC").replace(/\D/gu, ""))
+    .pipe(z.string().regex(new RegExp(`^\\d{${OTP_MIN_DIGITS},${OTP_MAX_DIGITS}}$`))),
 });
 export type VerifyCodeInput = z.infer<typeof VerifyCodeSchema>;
