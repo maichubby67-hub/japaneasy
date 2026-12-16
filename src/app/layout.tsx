@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,6 +8,13 @@ export const metadata: Metadata = {
     "claude:search":
       "Clickable prototype of a private Japanese-class LMS in a cute pastel sticker style. Students see course progress, homework with instant grading, vocabulary flashcards and an in-class quiz; the teacher sees a roster and a projector-friendly quiz console. Sample data for one beginner lesson.",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Lets the page reach the screen edges; the safe-area utility pads around the notch.
+  viewportFit: "cover",
 };
 
 const FONTS_URL =
