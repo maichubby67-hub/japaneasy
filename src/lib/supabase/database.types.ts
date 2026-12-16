@@ -1,4 +1,4 @@
-// Mirrors supabase/migrations/20261214000000_homework_and_pdf_import.sql in the
+// Mirrors supabase/migrations/*.sql in the
 // shape `supabase gen types typescript` produces. Once the Supabase project
 // exists, regenerate with:
 //   npx supabase gen types typescript --project-id <id> > src/lib/supabase/database.types.ts
@@ -176,6 +176,12 @@ export type Database = {
           submitted_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["attempts"]["Insert"]>;
+        Relationships: [];
+      };
+      attempt_drafts: {
+        Row: { assignment_id: string; student_id: string; answers: Json; updated_at: string };
+        Insert: { assignment_id: string; student_id: string; answers?: Json; updated_at?: string };
+        Update: { assignment_id?: string; student_id?: string; answers?: Json; updated_at?: string };
         Relationships: [];
       };
     };

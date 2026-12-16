@@ -110,7 +110,9 @@ export const LMS = {
   fullNameLabel: "Họ tên (chỉ cần lần đầu)",
   sendLink: "Gửi link đăng nhập",
   sending: "Đang gửi…",
-  linkSent: "Đã gửi! Mở email (xem cả mục Spam): bấm vào link, hoặc nhập mã trong email vào ô dưới đây.",
+  linkSent:
+    "Đã gửi! Mở email (xem cả mục Spam): bấm vào link, hoặc nhập mã trong email vào ô dưới đây. Nếu bạn đang mở trang này trong Messenger hay Zalo, hãy nhập mã thay vì bấm link.",
+  sameEmailHint: "Luôn dùng đúng một email để bài làm và tiến trình của bạn không bị mất.",
   codeLabel: "Mã đăng nhập trong email",
   verifyCode: "Đăng nhập bằng mã",
   verifying: "Đang kiểm tra…",
@@ -134,7 +136,7 @@ export const LMS = {
     noProfile:
       "Bạn đã đăng nhập được, nhưng trang web chưa đọc được hồ sơ của bạn trong Supabase. Cần chạy file SQL cấp quyền (supabase/migrations/20261214010000_grant_api_access.sql).",
     linkOtherBrowser:
-      "Link đã được mở ở trình duyệt khác với trình duyệt bạn bấm Gửi. Hãy mở link bằng cùng trình duyệt, hoặc gửi link mới.",
+      "Link đã được mở ở trình duyệt khác với trình duyệt bạn bấm Gửi (ví dụ bấm Gửi trong Messenger nhưng mở link bằng Gmail). Hãy gửi lại rồi nhập mã trong email vào ô đăng nhập bằng mã.",
   },
   signOut: "Đăng xuất",
   prototypeLink: "Bản thử",
@@ -148,6 +150,11 @@ export const LMS = {
   save: "Lưu",
   saving: "Đang lưu…",
   saved: "Đã lưu",
+  draftStatus: {
+    saving: "Đang lưu bài làm…",
+    saved: "Đã lưu bài làm, đăng nhập lại vẫn còn",
+    failed: "Chưa lưu được bài làm, kiểm tra mạng nhé",
+  },
   cancel: "Huỷ",
   delete: "Xoá",
   errorGeneric: "Có lỗi xảy ra, thử lại nhé.",

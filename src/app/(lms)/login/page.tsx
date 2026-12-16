@@ -24,6 +24,7 @@ export default async function LoginPage({
     <section className="sticker mx-auto max-w-md space-y-3 p-6">
       <h1 className="font-head text-2xl font-bold">{LMS.loginTitle}</h1>
       <p>{LMS.loginIntro}</p>
+      <p className="text-sm">{LMS.sameEmailHint}</p>
       {problem && (
         <p
           role="alert"
