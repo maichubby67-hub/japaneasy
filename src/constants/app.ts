@@ -20,6 +20,8 @@ export const ASSIGNMENT_TITLE_MAX_LENGTH = 120;
 export const SESSION_NUMBERS = [1, 2] as const;
 export const SKILLS = ["grammar", "kanji", "vocab", "reading", "listening"] as const;
 export const FULL_NAME_MAX_LENGTH = 80;
+/** Wait this long after the last answer change before autosaving a homework draft. */
+export const DRAFT_AUTOSAVE_DELAY_MS = 1500;
 export const APP_LOCALE = "vi-VN";
 export const APP_TIME_ZONE = "Asia/Ho_Chi_Minh";
 

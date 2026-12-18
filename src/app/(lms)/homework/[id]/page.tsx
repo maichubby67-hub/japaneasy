@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import { LMS } from "@/constants/labels.vi";
 import { toPublicQuestion } from "@/domain/questions";
-import { AttemptResultsSchema } from "@/domain/schemas";
+import { AnswersSchema, AttemptResultsSchema } from "@/domain/schemas";
 import type { Answer } from "@/domain/types";
 import { requireStudent } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 import { loadSnapshotQuestions } from "@/lib/homework";
-import { submitAttempt } from "./actions";
+import { saveDraft, submitAttempt } from "./actions";
 import { LoadProblem } from "@/components/lms/LoadProblem";
 import { HomeworkRunner } from "./HomeworkRunner";
 
@@ -21,11 +21,14 @@ export default async function HomeworkPage({ params }: { params: Promise<{ id: s
     .maybeSingle();
   if (!assignment) notFound();
 
-  const [loaded, { data: attempt }] = await Promise.all([
+  const [loaded, { data: attempt }, { data: draft }] = await Promise.all([
     loadSnapshotQuestions(id),
     supabase.from("attempts").select("*").eq("assignment_id", id).eq("student_id", profile.id).maybeSingle(),
+    // Missing table (migration not run yet) just means no draft.
+    supabase.from("attempt_drafts").select("answers").eq("assignment_id", id).eq("student_id", profile.id).maybeSingle(),
   ]);
   const results = attempt ? AttemptResultsSchema.safeParse(attempt.results) : null;
+  const draftAnswers = draft ? AnswersSchema.safeParse(draft.answers) : null;
 
   if (!loaded.ok) return <LoadProblem reason={loaded.reason} />;
   const questions = loaded.questions;
@@ -41,6 +44,8 @@ export default async function HomeworkPage({ params }: { params: Promise<{ id: s
       <HomeworkRunner
         assignmentId={assignment.id}
         submitAction={submitAttempt}
+        saveDraftAction={saveDraft}
+        draftAnswers={draftAnswers?.success ? draftAnswers.data : null}
         // Answers are stripped here; correct answers reach the browser only after submitting.
         questions={questions.map(toPublicQuestion)}
         initial={

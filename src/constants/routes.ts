@@ -2,7 +2,7 @@
 export const LOGIN_ERROR_PARAM = "error";
 
 export const ROUTES = {
-  prototype: "/",
+  prototype: "/prototype",
   login: "/login",
   authCallback: "/auth/callback",
   authConfirm: "/auth/confirm",

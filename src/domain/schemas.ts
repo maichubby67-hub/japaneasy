@@ -76,12 +76,19 @@ export function createAssignmentSchema(now: () => Date = () => new Date()) {
 }
 export type CreateAssignmentInput = z.infer<ReturnType<typeof createAssignmentSchema>>;
 
+/** Student answers keyed by question id: choice index, typed text, or blank. */
+export const AnswersSchema = z.record(z.string(), z.union([z.number().int(), z.string(), z.null()]));
+
 /** A student's homework submission; keys are question ids. */
 export const SubmitAttemptSchema = z.object({
   assignmentId: z.uuid(),
-  answers: z.record(z.string(), z.union([z.number().int(), z.string(), z.null()])),
+  answers: AnswersSchema,
 });
 export type SubmitAttemptInput = z.infer<typeof SubmitAttemptSchema>;
+
+/** Autosaved, unsubmitted answers (same shape as a submission). */
+export const SaveDraftSchema = SubmitAttemptSchema;
+export type SaveDraftInput = z.infer<typeof SaveDraftSchema>;
 
 /** Magic-link sign-in form. Full name is only used on first sign-up. */
 export const LoginSchema = z.object({
