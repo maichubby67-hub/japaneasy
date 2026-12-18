@@ -139,6 +139,10 @@ export const LMS = {
       "Link đã được mở ở trình duyệt khác với trình duyệt bạn bấm Gửi (ví dụ bấm Gửi trong Messenger nhưng mở link bằng Gmail). Hãy gửi lại rồi nhập mã trong email vào ô đăng nhập bằng mã.",
   },
   signOut: "Đăng xuất",
+  openMenu: "Mở menu",
+  closeMenu: "Đóng menu",
+  back: "Quay lại",
+  mainNav: "Điều hướng chính",
   prototypeLink: "Bản thử",
   nav: {
     teacher: "Tổng quan",

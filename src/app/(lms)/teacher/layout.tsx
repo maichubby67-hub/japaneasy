@@ -1,12 +1,9 @@
-import { LmsHeader } from "@/components/lms/LmsHeader";
+import { AppShell } from "@/components/lms/AppShell";
 import { requireAdmin } from "@/lib/auth";
 
 export default async function TeacherLayout({ children }: { children: React.ReactNode }) {
   const { profile } = await requireAdmin();
   return (
-    <>
-      <LmsHeader profile={profile} />
-      {children}
-    </>
+    <AppShell profile={profile}>{children}</AppShell>
   );
 }
