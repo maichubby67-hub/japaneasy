@@ -1,5 +1,5 @@
 import { N5_FIRST_LESSON, N4_LAST_LESSON } from "@/constants/app";
-import type { LessonContent } from "./types";
+import type { LessonContent, Question } from "./types";
 
 /**
  * Check a lesson file for authoring mistakes. Returns a list of problems;
@@ -30,17 +30,24 @@ export function validateLesson(content: LessonContent): string[] {
     }
     for (const q of set.questions) {
       checkId(q.id);
-      if (q.kind === "choice") {
-        if (q.correctIndex < 0 || q.correctIndex >= q.choices.length) {
-          problems.push(`${q.id} correctIndex out of range`);
-        }
-        if (new Set(q.choices).size !== q.choices.length) {
-          problems.push(`${q.id} has duplicate choices`);
-        }
-      } else if (q.acceptedAnswers.length === 0) {
-        problems.push(`${q.id} has no accepted answers`);
-      }
+      problems.push(...validateQuestion(q));
     }
+  }
+  return problems;
+}
+
+/** Check one question's answer key. Returns a list of problems. */
+export function validateQuestion(q: Question): string[] {
+  const problems: string[] = [];
+  if (q.kind === "choice") {
+    if (q.correctIndex < 0 || q.correctIndex >= q.choices.length) {
+      problems.push(`${q.id} correctIndex out of range`);
+    }
+    if (new Set(q.choices).size !== q.choices.length) {
+      problems.push(`${q.id} has duplicate choices`);
+    }
+  } else if (q.acceptedAnswers.length === 0) {
+    problems.push(`${q.id} has no accepted answers`);
   }
   return problems;
 }

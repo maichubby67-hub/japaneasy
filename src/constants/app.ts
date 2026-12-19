@@ -37,3 +37,15 @@ export const AI_EXTRACTION_MAX_TOKENS = 32000;
 /** Supabase email OTP codes are 6 digits by default (configurable up to 10). */
 export const OTP_MIN_DIGITS = 6;
 export const OTP_MAX_DIGITS = 10;
+
+// V1 exams (backend-free: answer keys bundled, graded in the browser)
+export const USERNAME_MIN_LENGTH = 2;
+export const USERNAME_MAX_LENGTH = 30;
+/** Final exam score is shown on the Vietnamese 10-point scale. */
+export const EXAM_SCORE_SCALE = 10;
+export const EXAM_SCORE_DECIMALS = 1;
+/** localStorage keys for the V1 exam flow. */
+export const EXAM_STORAGE_KEYS = {
+  username: "japaneasy.v1.username",
+  results: "japaneasy.v1.results",
+} as const;
