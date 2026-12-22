@@ -74,11 +74,15 @@ export function buildExamResult(
   };
 }
 
-/** Correct answers converted to the 10-point scale, rounded to 1 decimal. */
-export function scoreOnScale(score: number, maxScore: number): number {
+/** Correct answers converted to a scale (default 10), rounded to 1 decimal. */
+export function scoreOnScale(
+  score: number,
+  maxScore: number,
+  scale: number = EXAM_SCORE_SCALE,
+): number {
   if (maxScore <= 0) return 0;
   const factor = 10 ** EXAM_SCORE_DECIMALS;
-  return Math.round((score / maxScore) * EXAM_SCORE_SCALE * factor) / factor;
+  return Math.round((score / maxScore) * scale * factor) / factor;
 }
 
 /** How the student's answer reads on the results screen; null if blank. */

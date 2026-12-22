@@ -8,15 +8,25 @@ interface Props {
   title: string;
   score: number;
   maxScore: number;
+  /** Points of a perfect score: 10 for exams, 100 for workbook parts. */
+  scale?: number;
+  /** What one point is: a question (exams) or an answer box (workbooks). */
+  unit?: "question" | "box";
 }
 
-/** Final score on the 10-point scale with right/wrong counts and a mascot. */
-export function ScoreSummary({ title, score, maxScore }: Props) {
+/** Final score with right/wrong counts and a mascot reaction. */
+export function ScoreSummary({
+  title,
+  score,
+  maxScore,
+  scale = EXAM_SCORE_SCALE,
+  unit = "question",
+}: Props) {
   const wrong = maxScore - score;
   const perfect = wrong === 0;
   const scaled = new Intl.NumberFormat(APP_LOCALE, {
     maximumFractionDigits: EXAM_SCORE_DECIMALS,
-  }).format(scoreOnScale(score, maxScore));
+  }).format(scoreOnScale(score, maxScore, scale));
 
   return (
     <section className="sticker pop flex flex-wrap items-center gap-5 p-5">
@@ -29,7 +39,7 @@ export function ScoreSummary({ title, score, maxScore }: Props) {
           {EXAM.resultTitle} · {title}
         </p>
         <p className="font-head text-fluid-h1 font-bold">
-          {EXAM.finalScore} {EXAM.scoreOutOf(scaled, EXAM_SCORE_SCALE)}
+          {EXAM.finalScore} {EXAM.scoreOutOf(scaled, scale)}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           <span className="pill bg-good">
@@ -37,14 +47,14 @@ export function ScoreSummary({ title, score, maxScore }: Props) {
               aria-hidden
               size={18}
             />
-            {EXAM.correctCount(score, maxScore)}
+            {unit === "box" ? EXAM.correctBoxes(score, maxScore) : EXAM.correctCount(score, maxScore)}
           </span>
           <span className={`pill ${perfect ? "bg-surface" : "bg-bad"}`}>
             <XCircle
               aria-hidden
               size={18}
             />
-            {EXAM.wrongCount(wrong)}
+            {unit === "box" ? EXAM.wrongBoxes(wrong) : EXAM.wrongCount(wrong)}
           </span>
         </div>
       </div>

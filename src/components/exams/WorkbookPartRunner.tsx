@@ -5,8 +5,8 @@ import { EXAM } from "@/constants/labels.vi";
 import type { ExamResult } from "@/domain/exams";
 import {
   buildPartResult,
-  isWorkbookAnswered,
-  partQuestions,
+  isItemAnswered,
+  partItems,
   partResultId,
   type Workbook,
   type WorkbookAnswer,
@@ -14,9 +14,8 @@ import {
 } from "@/domain/workbook";
 import { clearDraft, loadDraft, saveDraft, saveResult } from "@/lib/exam-store";
 import { ExamGate } from "./ExamGate";
-import { JaText } from "./JaText";
 import { WorkbookPartResult } from "./WorkbookPartResult";
-import { WorkbookQuestionCard } from "./WorkbookQuestionCard";
+import { WorkbookGroupView } from "./WorkbookGroupView";
 
 interface Props {
   workbook: Workbook;
@@ -35,9 +34,9 @@ function Runner({ workbook, part, username }: Props & { username: string }) {
     if (!result) saveDraft(username, resultId, answers);
   }, [answers, result, username, resultId]);
 
-  const questions = partQuestions(part);
-  const answered = questions.filter((q) => isWorkbookAnswered(q, answers[q.id])).length;
-  const total = questions.length;
+  const items = partItems(part);
+  const answered = items.filter((item) => isItemAnswered(item, answers[item.id])).length;
+  const total = items.length;
   const allAnswered = answered === total;
 
   function submit() {
@@ -65,37 +64,24 @@ function Runner({ workbook, part, username }: Props & { username: string }) {
     );
   }
 
-  const numberOf = new Map(questions.map((q, i) => [q.id, i + 1]));
+  const numberOf = new Map(items.map((item, i) => [item.id, i + 1]));
   return (
     <div className="space-y-5">
       <header>
         <p className="font-bold opacity-80">{workbook.title}</p>
         <h1 className="font-head text-fluid-h1 font-bold">
-          <span lang="ja">{part.title}</span>
+          {part.title}
         </h1>
-        {part.source && <p className="text-sm opacity-80">{part.source}</p>}
         <p className="mt-1 text-sm">{EXAM.draftSaved}</p>
       </header>
       {part.groups.map((group) => (
-        <section
+        <WorkbookGroupView
           key={group.id}
-          className="space-y-3"
-        >
-          {group.instruction && (
-            <p className="rounded-2xl border-[3px] border-ink bg-accent px-4 py-2 text-lg leading-loose font-bold">
-              <JaText text={group.instruction} />
-            </p>
-          )}
-          {group.questions.map((q) => (
-            <WorkbookQuestionCard
-              key={q.id}
-              question={q}
-              number={numberOf.get(q.id) ?? 0}
-              answer={answers[q.id]}
-              onAnswer={(a) => setAnswers((prev) => ({ ...prev, [q.id]: a }))}
-            />
-          ))}
-        </section>
+          group={group}
+          numberOf={numberOf}
+          answers={answers}
+          onAnswer={(id, a) => setAnswers((prev) => ({ ...prev, [id]: a }))}
+        />
       ))}
       <div className="sticker sticky bottom-2 flex flex-wrap items-center gap-3 p-3">
         <button
