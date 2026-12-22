@@ -112,7 +112,7 @@ export function ExamGate({
           <span className="truncate font-bold">{EXAM.signedInAs(username)}</span>
           <button
             type="button"
-            className="pill bg-surface text-sm"
+            className="pill bg-surface text-sm whitespace-nowrap"
             onClick={signOut}
           >
             <LogOut

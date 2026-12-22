@@ -1,10 +1,8 @@
-import { CheckCircle2, XCircle } from "lucide-react";
 import Link from "next/link";
-import { APP_LOCALE, EXAM_SCORE_DECIMALS, EXAM_SCORE_SCALE } from "@/constants/app";
 import { EXAM } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { scoreOnScale, wrongAnswers, type Exam, type ExamResult } from "@/domain/exams";
-import { Mascot } from "../Mascot";
+import { wrongAnswers, type Exam, type ExamResult } from "@/domain/exams";
+import { ScoreSummary } from "./ScoreSummary";
 
 interface Props {
   exam: Exam;
@@ -16,43 +14,14 @@ interface Props {
 export function ExamResultView({ exam, result, onRetake }: Props) {
   const wrong = wrongAnswers(exam, result.answers);
   const perfect = wrong.length === 0;
-  const scaled = new Intl.NumberFormat(APP_LOCALE, {
-    maximumFractionDigits: EXAM_SCORE_DECIMALS,
-  }).format(scoreOnScale(result.score, result.maxScore));
 
   return (
     <div className="space-y-5">
-      <section className="sticker pop flex flex-wrap items-center gap-5 p-5">
-        <Mascot
-          pose={perfect ? "celebrate" : result.score > 0 ? "thumbsUp" : "comfort"}
-          size={96}
-        />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold opacity-80">
-            {EXAM.resultTitle} · {exam.title}
-          </p>
-          <p className="font-head text-fluid-h1 font-bold">
-            {EXAM.finalScore}{" "}
-            {EXAM.scoreOutOf(scaled, EXAM_SCORE_SCALE)}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <span className="pill bg-good">
-              <CheckCircle2
-                aria-hidden
-                size={18}
-              />
-              {EXAM.correctCount(result.score, result.maxScore)}
-            </span>
-            <span className={`pill ${perfect ? "bg-surface" : "bg-bad"}`}>
-              <XCircle
-                aria-hidden
-                size={18}
-              />
-              {EXAM.wrongCount(wrong.length)}
-            </span>
-          </div>
-        </div>
-      </section>
+      <ScoreSummary
+        title={exam.title}
+        score={result.score}
+        maxScore={result.maxScore}
+      />
 
       <section className="space-y-3">
         <h2 className="font-head text-fluid-h2 font-bold">{EXAM.wrongTitle}</h2>

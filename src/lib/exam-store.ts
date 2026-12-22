@@ -7,6 +7,7 @@ import {
   parseStoredUsername,
   type ExamResult,
 } from "@/domain/exams";
+import { parseDraft, type WorkbookAnswer } from "@/domain/workbook";
 
 /** What the V1 exam flow keeps in this browser. */
 export interface ExamStoreState {
@@ -72,4 +73,25 @@ export function saveResult(result: ExamResult) {
   const results = parseStoredResults(localStorage.getItem(EXAM_STORAGE_KEYS.results));
   localStorage.setItem(EXAM_STORAGE_KEYS.results, JSON.stringify([...results, result]));
   notify();
+}
+
+function draftKey(username: string, resultId: string) {
+  return `${EXAM_STORAGE_KEYS.draftPrefix}${username}:${resultId}`;
+}
+
+/** Unsubmitted workbook answers for one user and part. */
+export function loadDraft(username: string, resultId: string): Record<string, WorkbookAnswer> {
+  return parseDraft(localStorage.getItem(draftKey(username, resultId)));
+}
+
+export function saveDraft(
+  username: string,
+  resultId: string,
+  answers: Record<string, WorkbookAnswer>,
+) {
+  localStorage.setItem(draftKey(username, resultId), JSON.stringify(answers));
+}
+
+export function clearDraft(username: string, resultId: string) {
+  localStorage.removeItem(draftKey(username, resultId));
 }

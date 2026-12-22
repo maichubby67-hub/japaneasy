@@ -48,4 +48,6 @@ export const EXAM_SCORE_DECIMALS = 1;
 export const EXAM_STORAGE_KEYS = {
   username: "japaneasy.v1.username",
   results: "japaneasy.v1.results",
+  /** Unsubmitted answers: `${draftPrefix}${username}:${resultId}`. */
+  draftPrefix: "japaneasy.v1.draft:",
 } as const;

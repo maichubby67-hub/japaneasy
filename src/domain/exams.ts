@@ -31,7 +31,13 @@ export const UsernameSchema = z
   .min(USERNAME_MIN_LENGTH)
   .max(USERNAME_MAX_LENGTH);
 
-const AnswerSchema = z.union([z.number().int().nonnegative(), z.string(), z.null()]);
+/** Choice index, typed text, one string per blank (workbook parts), or blank. */
+const AnswerSchema = z.union([
+  z.number().int().nonnegative(),
+  z.string(),
+  z.array(z.string()),
+  z.null(),
+]);
 
 /**
  * One submitted exam, kept in localStorage. Later sent as-is to the Google
@@ -41,7 +47,7 @@ export const ExamResultSchema = z.object({
   username: UsernameSchema,
   examId: z.string().min(1),
   answers: z.record(z.string(), AnswerSchema),
-  /** Number of correct answers. */
+  /** Number of correct answers (open workbook questions are not counted). */
   score: z.number().int().nonnegative(),
   /** Number of questions. */
   maxScore: z.number().int().positive(),
@@ -94,7 +100,11 @@ export interface WrongAnswer {
 }
 
 /** Every wrongly answered (or blank) question, in exam order. */
-export function wrongAnswers(exam: Exam, answers: Record<string, Answer>): WrongAnswer[] {
+export function wrongAnswers(exam: Exam, stored: ExamResult["answers"]): WrongAnswer[] {
+  // Exam answers are never per-blank arrays (those belong to workbook parts).
+  const answers: Record<string, Answer> = Object.fromEntries(
+    Object.entries(stored).map(([id, a]) => [id, Array.isArray(a) ? null : a]),
+  );
   const graded = gradeSubmission(exam.questions, answers);
   return exam.questions.flatMap((question, i) =>
     graded.perQuestion[i].correct

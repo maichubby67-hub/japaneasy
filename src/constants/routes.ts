@@ -19,4 +19,6 @@ export const ROUTES = {
   homeworkItem: (id: string) => `/homework/${id}`,
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,
+  workbook: (id: string) => `/de-thi/bai-tap/${id}`,
+  workbookPart: (id: string, partId: string) => `/de-thi/bai-tap/${id}/${partId}`,
 } as const;
