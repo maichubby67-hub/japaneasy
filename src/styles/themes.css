@@ -28,3 +28,26 @@
   --primary: #8db8e8;
   --accent: #ffd84d;
 }
+/*
+ * "hoa": soft sakura pink and mint, after the owner's reference picture.
+ * Used by the V1 pages (/de-thi). Thin lines instead of thick ink frames.
+ */
+[data-theme="hoa"] {
+  --bg: #fff7f8;
+  --stripe: #fdecef;
+  --primary: #f6bfcb;
+  --accent: #dff0d8;
+  --ink: #4a3a3f;
+  --surface: #ffffff;
+  --good: #d6ecd0;
+  --bad: #fadbe1;
+  /* Thin frame lines and quiet text. */
+  --line: #ecc9d1;
+  --line-strong: #d9a5b2;
+  --muted: #7a6a6f;
+  /* Mint dots and sage accents from the reference picture. */
+  --mint: #dff0d8;
+  --mint-dot: #a9cfa2;
+  --sage: #5f7d57;
+  --petal: #f9dde3;
+}

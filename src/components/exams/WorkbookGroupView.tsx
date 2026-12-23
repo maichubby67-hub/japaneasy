@@ -1,7 +1,12 @@
 "use client";
 
+import { CheckCircle2, RotateCcw, Send, XCircle } from "lucide-react";
 import { EXAM } from "@/constants/labels.vi";
 import {
+  boxFeedback,
+  gradeGroup,
+  isItemAnswered,
+  percentScore,
   splitInline,
   type Blank,
   type WorkbookAnswer,
@@ -10,81 +15,128 @@ import {
 } from "@/domain/workbook";
 import { JaText } from "./JaText";
 
-interface Props {
+export interface GroupViewProps {
   group: WorkbookGroup;
   numberOf: Map<string, number>;
   answers: Record<string, WorkbookAnswer>;
+  /** After submitting: answers are locked and right/wrong is shown. */
+  locked: boolean;
   onAnswer: (itemId: string, answer: WorkbookAnswer) => void;
+  onSubmit: () => void;
+  onRetake: () => void;
 }
 
-const INPUT =
-  "min-w-0 rounded-2xl border-[3px] border-ink bg-surface px-3 py-1.5 text-xl leading-normal";
+const FIELD = "field min-w-0 px-3 py-1.5 text-xl leading-normal disabled:opacity-100";
 /** Short boxes for particles and single words, wide boxes for sentences. */
 const INLINE_WIDTH = { exact: "w-28", sentence: "w-full sm:w-80", contains: "w-full sm:w-80" };
-
-function BlankInput({
-  blank,
-  value,
-  label,
-  className,
-  onChange,
-}: {
-  blank: Blank;
-  value: string;
-  label: string;
-  className: string;
-  onChange: (v: string) => void;
-}) {
-  return (
-    <input
-      type="text"
-      lang="ja"
-      autoComplete="off"
-      value={value}
-      placeholder={blank.mode === "exact" ? undefined : EXAM.typePlaceholder}
-      aria-label={label}
-      onChange={(e) => onChange(e.target.value)}
-      className={`${INPUT} ${className}`}
-    />
-  );
-}
 
 function boxValues(answer: WorkbookAnswer | undefined, count: number): string[] {
   const values = Array.isArray(answer) ? answer : [];
   return Array.from({ length: count }, (_, i) => values[i] ?? "");
 }
 
+function BlankInput({
+  blank,
+  value,
+  label,
+  locked,
+  className,
+  onChange,
+}: {
+  blank: Blank;
+  value: string;
+  label: string;
+  locked: boolean;
+  className: string;
+  onChange: (v: string) => void;
+}) {
+  const { correct } = boxFeedback(blank, value);
+  return (
+    <input
+      type="text"
+      lang="ja"
+      autoComplete="off"
+      value={value}
+      disabled={locked}
+      placeholder={blank.mode === "exact" ? undefined : EXAM.typePlaceholder}
+      aria-label={label}
+      aria-invalid={locked && !correct ? true : undefined}
+      data-state={locked ? (correct ? "good" : "bad") : undefined}
+      onChange={(e) => onChange(e.target.value)}
+      className={`${FIELD} ${className}`}
+    />
+  );
+}
+
+function KeyLine({ blank, value, label }: { blank: Blank; value: string; label?: string }) {
+  const { correct, key } = boxFeedback(blank, value);
+  if (correct) return null;
+  return (
+    <p className="text-base text-sage">
+      <span className="font-bold">{label ?? EXAM.keyIs}</span> <JaText text={key} />
+    </p>
+  );
+}
+
+function Note({ item, locked }: { item: WorkbookItem; locked: boolean }) {
+  if (!locked || !("note" in item) || !item.note) return null;
+  return (
+    <p className="text-base text-muted">
+      <span className="font-bold">{EXAM.explanation}</span> {item.note}
+    </p>
+  );
+}
+
 function ItemCard({
   item,
   number,
   answer,
+  locked,
   onAnswer,
 }: {
   item: Exclude<WorkbookItem, { kind: "table" }>;
   number: number;
   answer: WorkbookAnswer | undefined;
+  locked: boolean;
   onAnswer: (a: WorkbookAnswer) => void;
 }) {
   if (item.kind === "choice") {
     return (
-      <div className="sticker space-y-3 p-4 md:p-5">
-        <p className="flex gap-3 text-xl leading-loose font-bold">
-          <span className="shrink-0 opacity-70">{number}.</span>
+      <div className="space-y-3 border-t border-[color:var(--line)] pt-4 first:border-t-0 first:pt-0">
+        <p className="flex gap-3 text-xl leading-loose">
+          <span className="shrink-0 text-muted">{number}.</span>
           <JaText text={item.prompt} />
         </p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {item.choices.map((c, i) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={answer === i}
-              onClick={() => onAnswer(i)}
-              className={`choice text-lg leading-loose ${answer === i ? "bg-primary" : ""}`}
-            >
-              {String.fromCharCode(65 + i)}. <JaText text={c} />
-            </button>
-          ))}
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          {item.choices.map((c, i) => {
+            const picked = answer === i;
+            const tone = locked
+              ? i === item.correctIndex
+                ? "bg-good"
+                : picked
+                  ? "bg-bad"
+                  : ""
+              : picked
+                ? "bg-primary"
+                : "";
+            return (
+              <button
+                key={c}
+                type="button"
+                disabled={locked}
+                aria-pressed={picked}
+                onClick={() => onAnswer(i)}
+                className={`choice text-lg leading-loose ${tone}`}
+              >
+                {String.fromCharCode(65 + i)}. <JaText text={c} />
+              </button>
+            );
+          })}
         </div>
+        <Note
+          item={item}
+          locked={locked}
+        />
       </div>
     );
   }
@@ -95,17 +147,16 @@ function ItemCard({
     next[i] = v;
     onAnswer(next);
   };
-  const label = (i: number) =>
-    item.blanks.length > 1 ? EXAM.boxN(number, i + 1) : EXAM.answerLabel(number);
+  const multi = item.blanks.length > 1;
+  const label = (i: number) => (multi ? EXAM.boxN(number, i + 1) : EXAM.answerLabel(number));
 
-  if (item.inline) {
-    const pieces = splitInline(item.prompt);
-    return (
-      <div className="sticker p-4 md:p-5">
-        <p className="flex gap-3 text-xl leading-[2.6] font-bold">
-          <span className="shrink-0 opacity-70">{number}.</span>
+  return (
+    <div className="space-y-2 border-t border-[color:var(--line)] pt-4 first:border-t-0 first:pt-0">
+      {item.inline ? (
+        <p className="flex gap-3 text-xl leading-[2.6]">
+          <span className="shrink-0 text-muted">{number}.</span>
           <span>
-            {pieces.map((piece, i) => (
+            {splitInline(item.prompt).map((piece, i) => (
               <span key={i}>
                 <JaText text={piece.text} />
                 {i < item.blanks.length && (
@@ -115,7 +166,8 @@ function ItemCard({
                       blank={item.blanks[i]}
                       value={values[i]}
                       label={label(i)}
-                      className={`mx-1 inline-block align-middle font-normal ${INLINE_WIDTH[item.blanks[i].mode]}`}
+                      locked={locked}
+                      className={`mx-1 inline-block align-middle ${INLINE_WIDTH[item.blanks[i].mode]}`}
                       onChange={(v) => setBox(i, v)}
                     />
                     {piece.marker.startsWith("（") && <span lang="ja">）</span>}
@@ -125,46 +177,69 @@ function ItemCard({
             ))}
           </span>
         </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="sticker space-y-3 p-4 md:p-5">
-      <p className="flex gap-3 text-xl leading-loose font-bold">
-        <span className="shrink-0 opacity-70">{number}.</span>
-        <JaText text={item.prompt} />
-      </p>
-      {item.blanks.map((blank, i) => (
-        <label
-          key={i}
-          className="flex items-center gap-2"
-        >
-          {blank.prefix && (
-            <span
-              lang="ja"
-              className="shrink-0 font-bold"
+      ) : (
+        <>
+          <p className="flex gap-3 text-xl leading-loose">
+            <span className="shrink-0 text-muted">{number}.</span>
+            <JaText text={item.prompt} />
+          </p>
+          {item.blanks.map((blank, i) => (
+            <div
+              key={i}
+              className="space-y-1 pl-7"
             >
-              {blank.prefix}
-            </span>
-          )}
-          <BlankInput
-            blank={blank}
-            value={values[i]}
-            label={label(i)}
-            className="w-full"
-            onChange={(v) => setBox(i, v)}
-          />
-        </label>
-      ))}
+              <label className="flex items-center gap-2">
+                {blank.prefix && (
+                  <span
+                    lang="ja"
+                    className="shrink-0 text-muted"
+                  >
+                    {blank.prefix}
+                  </span>
+                )}
+                <BlankInput
+                  blank={blank}
+                  value={values[i]}
+                  label={label(i)}
+                  locked={locked}
+                  className="w-full"
+                  onChange={(v) => setBox(i, v)}
+                />
+              </label>
+              {locked && (
+                <KeyLine
+                  blank={blank}
+                  value={values[i]}
+                />
+              )}
+            </div>
+          ))}
+        </>
+      )}
+      {locked && item.inline && (
+        <div className="pl-7">
+          {item.blanks.map((blank, i) => (
+            <KeyLine
+              key={i}
+              blank={blank}
+              value={values[i]}
+              label={multi ? EXAM.boxKey(i + 1) : undefined}
+            />
+          ))}
+        </div>
+      )}
+      <Note
+        item={item}
+        locked={locked}
+      />
     </div>
   );
 }
 
-function ConjugationTable({ group, numberOf, answers, onAnswer }: Props) {
+function ConjugationTable({ group, numberOf, answers, locked, onAnswer }: GroupViewProps) {
   return (
-    <div className="sticker overflow-x-auto p-3 md:p-4">
-      <table className="w-full border-separate border-spacing-2 text-lg">
+    <div className="overflow-x-auto">
+      <table className="w-full border-separate border-spacing-x-2 border-spacing-y-1 text-lg">
         {group.columns && (
           <thead>
             <tr>
@@ -173,7 +248,7 @@ function ConjugationTable({ group, numberOf, answers, onAnswer }: Props) {
                 <th
                   key={c}
                   lang="ja"
-                  className="text-left text-base font-bold"
+                  className="text-left text-base font-bold text-muted"
                 >
                   {c}
                 </th>
@@ -185,31 +260,36 @@ function ConjugationTable({ group, numberOf, answers, onAnswer }: Props) {
           {group.items.map((item) => {
             if (item.kind !== "table") return null;
             const number = numberOf.get(item.id) ?? 0;
-            const blankCount = item.cells.filter((c) => "blank" in c).length;
-            const values = boxValues(answers[item.id], blankCount);
-            let box = -1;
+            const blankIndex = new Map<number, number>();
+            item.cells.forEach((c, ci) => {
+              if ("blank" in c) blankIndex.set(ci, blankIndex.size);
+            });
+            const values = boxValues(answers[item.id], blankIndex.size);
             return (
               <tr key={item.id}>
-                <td className="font-bold opacity-70">{number}.</td>
+                <td className="align-top pt-2 text-muted">{number}.</td>
                 {item.cells.map((cell, ci) => {
                   if ("given" in cell) {
                     return (
                       <td
                         key={ci}
-                        className="font-bold whitespace-nowrap leading-loose"
+                        className="whitespace-nowrap pt-1 align-top leading-loose"
                       >
                         <JaText text={cell.given} />
                       </td>
                     );
                   }
-                  box += 1;
-                  const i = box;
+                  const i = blankIndex.get(ci) ?? 0;
                   return (
-                    <td key={ci}>
+                    <td
+                      key={ci}
+                      className="align-top"
+                    >
                       <BlankInput
                         blank={cell.blank}
                         value={values[i]}
                         label={EXAM.boxN(number, i + 1)}
+                        locked={locked}
                         className="w-full min-w-24"
                         onChange={(v) => {
                           const next = [...values];
@@ -217,6 +297,12 @@ function ConjugationTable({ group, numberOf, answers, onAnswer }: Props) {
                           onAnswer(item.id, next);
                         }}
                       />
+                      {locked && (
+                        <KeyLine
+                          blank={cell.blank}
+                          value={values[i]}
+                        />
+                      )}
                     </td>
                   );
                 })}
@@ -229,60 +315,123 @@ function ConjugationTable({ group, numberOf, answers, onAnswer }: Props) {
   );
 }
 
-/** One exercise: title, instruction, examples, word box, then its items. */
-export function WorkbookGroupView(props: Props) {
-  const { group, numberOf, answers, onAnswer } = props;
+/** One exercise with its own submit: header, items, then submit or the result. */
+export function WorkbookGroupView(props: GroupViewProps) {
+  const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake } = props;
   const isTable = group.items.every((i) => i.kind === "table");
+  const answered = group.items.filter((item) => isItemAnswered(item, answers[item.id])).length;
+  const total = group.items.length;
+  const grade = gradeGroup(group, answers);
+
   return (
-    <section className="space-y-3">
-      <div className="space-y-2 rounded-3xl border-[3px] border-ink bg-accent p-4">
-        <h2 className="font-head text-fluid-h2 font-bold">{group.title}</h2>
-        {group.instruction && <p className="font-bold">{group.instruction}</p>}
-        {group.examples && (
-          <div className="rounded-2xl border-[3px] border-ink bg-surface px-3 py-2">
-            <p className="text-sm font-bold">{EXAM.examplesTitle}</p>
-            {group.examples.map((ex, i) => (
-              <p
-                key={i}
-                className="text-lg leading-loose"
-              >
-                <JaText text={ex} />
-              </p>
-            ))}
+    <section
+      id={group.id}
+      className="panel scroll-mt-4 overflow-hidden"
+    >
+      <header className="space-y-3 border-b border-[color:var(--line)] bg-[color:var(--petal)]/40 p-4 md:p-5">
+        <h2 className="font-head text-fluid-h2">{group.title}</h2>
+        {group.instruction && <p>{group.instruction}</p>}
+        {(group.examples || group.wordBox) && (
+          <div className="grid gap-3 lg:grid-cols-2">
+            {group.examples && (
+              <div className="field px-3 py-2">
+                <p className="text-sm font-bold text-sage">{EXAM.examplesTitle}</p>
+                {group.examples.map((ex, i) => (
+                  <p
+                    key={i}
+                    className="text-lg leading-loose"
+                  >
+                    <JaText text={ex} />
+                  </p>
+                ))}
+              </div>
+            )}
+            {group.wordBox && (
+              <div className="field mint-dots px-3 py-2">
+                <p className="text-sm font-bold text-sage">{EXAM.wordBoxTitle}</p>
+                <ul className="mt-1 flex flex-wrap gap-2">
+                  {group.wordBox.map((w, i) => (
+                    <li
+                      key={i}
+                      className={`rounded-full border border-[color:var(--line-strong)] bg-surface px-3 text-lg leading-loose ${w.used ? "line-through opacity-50" : ""}`}
+                    >
+                      <JaText text={w.text} />
+                      {w.used && <span className="sr-only"> ({EXAM.wordUsed})</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
-        {group.wordBox && (
-          <div className="rounded-2xl border-[3px] border-ink bg-surface px-3 py-2">
-            <p className="text-sm font-bold">{EXAM.wordBoxTitle}</p>
-            <ul className="mt-1 flex flex-wrap gap-2">
-              {group.wordBox.map((w, i) => (
-                <li
-                  key={i}
-                  className={`rounded-full border-2 border-ink px-3 text-lg leading-loose ${w.used ? "line-through opacity-60" : ""}`}
-                >
-                  <JaText text={w.text} />
-                  {w.used && <span className="sr-only"> ({EXAM.wordUsed})</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
+      </header>
+
+      <div className="space-y-4 p-4 md:p-5">
+        {isTable ? (
+          <ConjugationTable {...props} />
+        ) : (
+          group.items.map((item) =>
+            item.kind === "table" ? null : (
+              <ItemCard
+                key={item.id}
+                item={item}
+                number={numberOf.get(item.id) ?? 0}
+                answer={answers[item.id]}
+                locked={locked}
+                onAnswer={(a) => onAnswer(item.id, a)}
+              />
+            ),
+          )
         )}
       </div>
-      {isTable ? (
-        <ConjugationTable {...props} />
-      ) : (
-        group.items.map((item) =>
-          item.kind === "table" ? null : (
-            <ItemCard
-              key={item.id}
-              item={item}
-              number={numberOf.get(item.id) ?? 0}
-              answer={answers[item.id]}
-              onAnswer={(a) => onAnswer(item.id, a)}
-            />
-          ),
-        )
-      )}
+
+      <footer className="flex flex-wrap items-center gap-3 border-t border-[color:var(--line)] px-4 py-3 md:px-5">
+        {locked ? (
+          <>
+            <span className={`pill ${grade.score === grade.maxScore ? "bg-good" : "bg-surface"}`}>
+              {grade.score === grade.maxScore ? (
+                <CheckCircle2
+                  aria-hidden
+                  size={18}
+                />
+              ) : (
+                <XCircle
+                  aria-hidden
+                  size={18}
+                />
+              )}
+              {EXAM.exerciseScore(grade.score, grade.maxScore, percentScore(grade.score, grade.maxScore))}
+            </span>
+            <button
+              type="button"
+              className="pill bg-surface"
+              onClick={onRetake}
+            >
+              <RotateCcw
+                aria-hidden
+                size={18}
+              />
+              {EXAM.retakeExercise}
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="pill bg-primary"
+              disabled={answered < total}
+              onClick={onSubmit}
+            >
+              <Send
+                aria-hidden
+                size={18}
+              />
+              {EXAM.submitExercise}
+            </button>
+            <span className="text-muted">{EXAM.answeredCount(answered, total)}</span>
+          </>
+        )}
+      </footer>
     </section>
   );
 }

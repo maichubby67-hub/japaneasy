@@ -7,9 +7,10 @@ import { ROUTES } from "@/constants/routes";
 import { EXAMS } from "@/data/exams";
 import { WORKBOOKS } from "@/data/workbooks";
 import { latestResult } from "@/domain/exams";
-import { partResultId } from "@/domain/workbook";
+import { lessonProgress } from "@/domain/workbook";
 import { Ribbon } from "../Ribbon";
 import { ExamGate } from "./ExamGate";
+import { ProgressBar } from "./ProgressBar";
 
 export function ExamList() {
   return (
@@ -19,30 +20,36 @@ export function ExamList() {
           <section>
             <Ribbon n={1}>{EXAM.workbooksTitle}</Ribbon>
             <p className="mb-4">{EXAM.workbooksIntro}</p>
-            <ul className="grid gap-4 md:grid-cols-2">
+            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {WORKBOOKS.map((wb) => {
-                const done = wb.parts.filter((p) =>
-                  latestResult(results, username, partResultId(wb, p)),
-                ).length;
+                const lesson = lessonProgress(wb, (id) => latestResult(results, username, id));
                 return (
                   <li
                     key={wb.id}
-                    className="sticker flex items-center justify-between gap-3 p-5"
+                    className="sticker flex flex-col gap-3 p-5"
                   >
-                    <div className="min-w-0">
+                    <div className="flex items-center justify-between gap-3">
                       <h2 className="flex items-center gap-2 font-head text-2xl font-bold">
                         <BookOpen aria-hidden />
                         {wb.title}
                       </h2>
-                      <p className="text-sm font-bold opacity-80">{EXAM.partCount(wb.parts.length)}</p>
-                      <p className="mt-1 text-sm">{EXAM.partsDone(done, wb.parts.length)}</p>
+                      <Link
+                        href={ROUTES.workbook(wb.id)}
+                        className="pill shrink-0 bg-primary"
+                      >
+                        {EXAM.openWorkbook}
+                      </Link>
                     </div>
-                    <Link
-                      href={ROUTES.workbook(wb.id)}
-                      className="pill shrink-0 bg-primary"
-                    >
-                      {EXAM.openWorkbook}
-                    </Link>
+                    <ProgressBar
+                      value={lesson.submitted}
+                      total={lesson.total}
+                    />
+                    <p className="text-sm">
+                      {EXAM.partCount(wb.parts.length)} · {EXAM.exercisesDone(lesson.submitted, lesson.total)}
+                      {lesson.score !== null && (
+                        <span className="font-bold text-sage"> · {EXAM.lessonScore(lesson.score)}</span>
+                      )}
+                    </p>
                   </li>
                 );
               })}
@@ -51,7 +58,7 @@ export function ExamList() {
           <section>
             <Ribbon n={2}>{EXAM.examsTitle}</Ribbon>
             <p className="mb-4">{EXAM.listIntro}</p>
-            <ul className="grid gap-4 md:grid-cols-2">
+            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {EXAMS.map((exam) => {
                 const last = latestResult(results, username, exam.id);
                 return (

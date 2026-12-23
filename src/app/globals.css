@@ -181,3 +181,91 @@ ruby rt {
     transition: none;
   }
 }
+
+/*
+ * V1 pages (/de-thi) with the "hoa" theme: thinner, softer fonts, thin
+ * frames, flat surfaces and a sakura-pink / mint background.
+ */
+.hoa {
+  --font-soft: "Quicksand", "Zen Maru Gothic", system-ui, sans-serif;
+  --font-soft-jp: "Zen Maru Gothic", "Quicksand", sans-serif;
+  font-family: var(--font-soft);
+  font-weight: 500;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--petal) 0 2px, transparent 2.5px),
+    linear-gradient(45deg, transparent 48%, var(--stripe) 48% 52%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, var(--stripe) 48% 52%, transparent 52%);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+.hoa [lang="ja"] {
+  font-family: var(--font-soft-jp);
+}
+.hoa .font-head {
+  font-family: var(--font-soft);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hoa .font-bold {
+  font-weight: 600;
+}
+.hoa .sticker,
+.hoa .panel {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+.hoa .pill {
+  min-height: 40px;
+  border: 1.5px solid var(--line-strong);
+  box-shadow: none;
+  font-weight: 600;
+}
+.hoa .pill:active {
+  transform: translateY(1px);
+}
+.hoa .choice {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  font-weight: 500;
+}
+.hoa .choice[aria-pressed="true"] {
+  border-color: var(--line-strong);
+}
+/* Shared components still carry the old thick-frame utilities. */
+.hoa .border-\[3px\] {
+  border-width: 1.5px;
+}
+.hoa .border-ink {
+  border-color: var(--line);
+}
+.hoa .field {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.hoa .field:focus-visible {
+  outline: 2px solid var(--line-strong);
+  outline-offset: 2px;
+}
+/* Mint polka-dot band, like the left strip of the reference picture. */
+.hoa .mint-dots {
+  background-color: var(--mint);
+  background-image: radial-gradient(circle, var(--mint-dot) 1.5px, transparent 2px);
+  background-size: 14px 14px;
+}
+.hoa .text-muted {
+  color: var(--muted);
+}
+.hoa .text-sage {
+  color: var(--sage);
+}
+.hoa .field[data-state="good"] {
+  background: var(--good);
+  border-color: var(--mint-dot);
+}
+.hoa .field[data-state="bad"] {
+  background: var(--bad);
+  border-color: var(--line-strong);
+}

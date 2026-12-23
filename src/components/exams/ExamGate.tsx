@@ -27,7 +27,7 @@ function UsernameForm() {
   });
 
   return (
-    <section className="sticker relative space-y-4 p-6">
+    <section className="sticker relative mx-auto max-w-xl space-y-4 p-6">
       <div className="flex items-center gap-4">
         <Mascot
           pose="wave"
@@ -100,7 +100,7 @@ export function ExamGate({
   const { username } = state;
   return (
     <>
-      <header className="sticker flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticker mint-dots flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link
           href={ROUTES.exams}
           className="flex items-center gap-2 font-head text-xl font-bold"
@@ -109,7 +109,7 @@ export function ExamGate({
           {EXAM.appName}
         </Link>
         <div className="flex min-w-0 items-center gap-3">
-          <span className="truncate font-bold">{EXAM.signedInAs(username)}</span>
+          <span className="truncate rounded-full bg-surface/80 px-3 py-1 font-bold">{EXAM.signedInAs(username)}</span>
           <button
             type="button"
             className="pill bg-surface text-sm whitespace-nowrap"

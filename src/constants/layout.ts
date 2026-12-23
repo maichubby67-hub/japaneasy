@@ -11,6 +11,8 @@ export const CONTAINER = {
   reading: "max-w-[720px]",
   /** Dashboards, lists, teacher pages: room for a 3-column grid. */
   dashboard: "max-w-[1120px]",
+  /** V1 exam and homework pages: fill laptop screens, cap on very wide ones. */
+  fluid: "max-w-[1440px]",
   /** Live quiz console on a projector. */
   stage: "max-w-[1600px]",
 } as const;

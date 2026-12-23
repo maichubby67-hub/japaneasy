@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { parseFurigana, plainText } from "./furigana";
 import {
+  buildGroupResult,
+  gradeGroup,
   gradePart,
+  groupResultId,
+  lessonProgress,
+  partProgress,
   isBlankCorrect,
   isItemAnswered,
   lessonScore,
@@ -11,6 +16,7 @@ import {
   splitInline,
   wrongBoxes,
   type Blank,
+  type Workbook,
   type WorkbookPart,
 } from "./workbook";
 
@@ -124,5 +130,32 @@ describe("inline prompts and furigana", () => {
       { text: "。" },
     ]);
     expect(plainText("{山|やま}へ{行|い}きます")).toBe("山へ行きます");
+  });
+});
+
+describe("per-exercise submit and progress", () => {
+  const ex = (id: string, key: string) => ({
+    id,
+    title: id,
+    items: [{ id: `${id}-1`, kind: "blanks" as const, prompt: "（　）", inline: true, blanks: [{ mode: "exact" as const, keys: [key] }] }],
+  });
+  const part: WorkbookPart = { id: "rb", title: "RB", groups: [ex("g1", "に"), ex("g2", "を")] };
+  const wb: Workbook = { id: "bai-9", lesson: 9, title: "Bài 9", parts: [part] };
+
+  it("grades one exercise and stores only its answers", () => {
+    const r = buildGroupResult(wb, part, part.groups[0], "lan", { "g1-1": ["に"], "g2-1": ["x"] });
+    expect(r.examId).toBe("bai-9/rb/g1");
+    expect(r.answers).toEqual({ "g1-1": ["に"] });
+    expect([r.score, r.maxScore]).toEqual([1, 1]);
+    expect(gradeGroup(part.groups[1], { "g2-1": ["に"] })).toEqual({ score: 0, maxScore: 1 });
+  });
+
+  it("counts progress by submitted exercises and scores the lesson when all are done", () => {
+    const one = { [groupResultId(wb, part, part.groups[0])]: { score: 1, maxScore: 1 } };
+    const latestOne = (id: string) => one[id];
+    expect(partProgress(wb, part, latestOne)).toEqual({ submitted: 1, total: 2, score: 1, maxScore: 1 });
+    expect(lessonProgress(wb, latestOne).score).toBeNull();
+    const both = { ...one, [groupResultId(wb, part, part.groups[1])]: { score: 0, maxScore: 1 } };
+    expect(lessonProgress(wb, (id) => both[id])).toEqual({ submitted: 2, total: 2, score: 50 });
   });
 });

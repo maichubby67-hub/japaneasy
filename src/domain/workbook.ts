@@ -288,6 +288,85 @@ export function partResultId(workbook: Workbook, part: WorkbookPart): string {
   return `${workbook.id}/${part.id}`;
 }
 
+/** Result id for one exercise: "bai-26/rb/26-RB1". Exercises are submitted one by one. */
+export function groupResultId(workbook: Workbook, part: WorkbookPart, group: WorkbookGroup): string {
+  return `${partResultId(workbook, part)}/${group.id}`;
+}
+
+export function gradeGroup(
+  group: WorkbookGroup,
+  answers: Record<string, WorkbookAnswer>,
+): WorkbookGrade {
+  return {
+    score: group.items.reduce((sum, item) => sum + itemScore(item, answers[item.id]), 0),
+    maxScore: group.items.reduce((sum, item) => sum + itemPoints(item), 0),
+  };
+}
+
+export interface Progress {
+  /** Exercises submitted at least once. */
+  submitted: number;
+  total: number;
+  /** Points over the submitted exercises (latest attempt of each). */
+  score: number;
+  maxScore: number;
+}
+
+/** Progress of one part from the latest result of each exercise. */
+export function partProgress(
+  workbook: Workbook,
+  part: WorkbookPart,
+  latest: (resultId: string) => WorkbookGrade | undefined,
+): Progress {
+  const grades = part.groups.map((g) => latest(groupResultId(workbook, part, g)));
+  const done = grades.filter((g) => g !== undefined);
+  return {
+    submitted: done.length,
+    total: part.groups.length,
+    score: done.reduce((sum, g) => sum + g.score, 0),
+    maxScore: done.reduce((sum, g) => sum + g.maxScore, 0),
+  };
+}
+
+/** Lesson progress: exercises submitted, and the lesson score once all are done. */
+export function lessonProgress(
+  workbook: Workbook,
+  latest: (resultId: string) => WorkbookGrade | undefined,
+): { submitted: number; total: number; score: number | null } {
+  const parts = workbook.parts.map((p) => partProgress(workbook, p, latest));
+  const submitted = parts.reduce((sum, p) => sum + p.submitted, 0);
+  const total = parts.reduce((sum, p) => sum + p.total, 0);
+  const score =
+    submitted === total ? lessonScore(parts.map((p) => percentScore(p.score, p.maxScore))) : null;
+  return { submitted, total, score };
+}
+
+/** Package one graded exercise as a stored result. */
+export function buildGroupResult(
+  workbook: Workbook,
+  part: WorkbookPart,
+  group: WorkbookGroup,
+  username: string,
+  answers: Record<string, WorkbookAnswer>,
+  now: Date = new Date(),
+): ExamResult {
+  const own = Object.fromEntries(group.items.map((item) => [item.id, answers[item.id] ?? null]));
+  const { score, maxScore } = gradeGroup(group, own);
+  return {
+    username,
+    examId: groupResultId(workbook, part, group),
+    answers: own,
+    score,
+    maxScore,
+    submittedAt: now.toISOString(),
+  };
+}
+
+/** Feedback for one box after submitting. */
+export function boxFeedback(blank: Blank, given: string | undefined) {
+  return { correct: isBlankCorrect(blank, given), key: blankKeyText(blank) };
+}
+
 const INLINE_MARKER = /＿+|（[\s　]*）/gu;
 
 /** Split an inline prompt around its ＿＿ / （　） markers. */
@@ -335,25 +414,6 @@ export function validateWorkbook(wb: Workbook): string[] {
     }
   }
   return problems;
-}
-
-/** Package a graded part as a stored result (same record as exams). */
-export function buildPartResult(
-  workbook: Workbook,
-  part: WorkbookPart,
-  username: string,
-  answers: Record<string, WorkbookAnswer>,
-  now: Date = new Date(),
-): ExamResult {
-  const { score, maxScore } = gradePart(part, answers);
-  return {
-    username,
-    examId: partResultId(workbook, part),
-    answers,
-    score,
-    maxScore,
-    submittedAt: now.toISOString(),
-  };
 }
 
 const DraftSchema = z.record(
