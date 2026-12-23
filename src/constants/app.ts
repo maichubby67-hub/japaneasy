@@ -54,7 +54,7 @@ export const EXAM_STORAGE_KEYS = {
   palette: "japaneasy.v1.palette",
 } as const;
 /** Student-selectable palettes for /de-thi; CSS lives under data-theme="hoa-<id>". */
-export const EXAM_PALETTES = ["sakura", "lace", "vine", "meadow", "dots"] as const;
+export const EXAM_PALETTES = ["sakura", "lace", "vine", "meadow", "dots", "slate"] as const;
 export type ExamPalette = (typeof EXAM_PALETTES)[number];
 export const DEFAULT_EXAM_PALETTE: ExamPalette = "sakura";
 export const EXAM_THEME_PREFIX = "hoa-";

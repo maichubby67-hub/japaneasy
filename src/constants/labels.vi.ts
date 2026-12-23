@@ -308,6 +308,7 @@ export const EXAM = {
     vine: "Dây leo",
     meadow: "Hoa nhí",
     dots: "Chấm bi",
+    slate: "Tối xám",
   },
   signOut: "Đăng xuất",
   listTitle: "Chọn đề",

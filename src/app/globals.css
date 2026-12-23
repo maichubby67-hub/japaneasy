@@ -191,10 +191,23 @@ ruby rt {
   --font-soft-jp: "Zen Maru Gothic", "Quicksand", sans-serif;
   font-family: var(--font-soft);
   font-weight: 500;
+  color: var(--ink);
+  background-color: var(--bg);
+  position: relative;
+  isolation: isolate;
+}
+/* The palette picture stays put behind the page while it scrolls. */
+.hoa::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: var(--bg);
   background-image: var(--pattern);
   background-size: var(--pattern-size);
   background-position: var(--pattern-position);
+  background-repeat: var(--pattern-repeat, repeat);
 }
 .hoa [lang="ja"] {
   font-family: var(--font-soft-jp);
