@@ -116,9 +116,7 @@ function ItemCard({
                 : picked
                   ? "bg-bad"
                   : ""
-              : picked
-                ? "bg-primary"
-                : "";
+              : "";
             return (
               <button
                 key={c}

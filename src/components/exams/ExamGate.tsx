@@ -11,6 +11,7 @@ import { ROUTES } from "@/constants/routes";
 import { UsernameSchema } from "@/domain/exams";
 import { signIn, signOut, useExamStore, type ExamStoreState } from "@/lib/exam-store";
 import { Mascot } from "../Mascot";
+import { PalettePicker } from "./PalettePicker";
 
 const LoginFormSchema = z.object({ username: UsernameSchema });
 type LoginFormInput = z.input<typeof LoginFormSchema>;
@@ -108,7 +109,8 @@ export function ExamGate({
           <GraduationCap aria-hidden />
           {EXAM.appName}
         </Link>
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <PalettePicker />
           <span className="truncate rounded-full bg-surface/80 px-3 py-1 font-bold">{EXAM.signedInAs(username)}</span>
           <button
             type="button"

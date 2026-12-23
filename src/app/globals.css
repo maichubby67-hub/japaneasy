@@ -183,8 +183,8 @@ ruby rt {
 }
 
 /*
- * V1 pages (/de-thi) with the "hoa" theme: thinner, softer fonts, thin
- * frames, flat surfaces and a sakura-pink / mint background.
+ * V1 pages (/de-thi) with a "hoa-*" palette: thinner, softer fonts, thin
+ * frames, flat surfaces and a patterned background from the chosen palette.
  */
 .hoa {
   --font-soft: "Quicksand", "Zen Maru Gothic", system-ui, sans-serif;
@@ -192,11 +192,9 @@ ruby rt {
   font-family: var(--font-soft);
   font-weight: 500;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 25% 25%, var(--petal) 0 2px, transparent 2.5px),
-    linear-gradient(45deg, transparent 48%, var(--stripe) 48% 52%, transparent 52%),
-    linear-gradient(-45deg, transparent 48%, var(--stripe) 48% 52%, transparent 52%);
-  background-size: 28px 28px, 56px 56px, 56px 56px;
+  background-image: var(--pattern);
+  background-size: var(--pattern-size);
+  background-position: var(--pattern-position);
 }
 .hoa [lang="ja"] {
   font-family: var(--font-soft-jp);
@@ -215,6 +213,8 @@ ruby rt {
   border: 1.5px solid var(--line);
   border-radius: 18px;
   box-shadow: none;
+  outline: var(--panel-outline, none);
+  outline-offset: 3px;
 }
 .hoa .pill {
   min-height: 40px;
@@ -230,8 +230,14 @@ ruby rt {
   border-radius: 14px;
   font-weight: 500;
 }
-.hoa .choice[aria-pressed="true"] {
+.hoa .choice:hover:not(:disabled) {
   border-color: var(--line-strong);
+}
+/* Selected before submitting: honey in every palette, never right/wrong colors. */
+.hoa .choice[aria-pressed="true"]:not(:disabled) {
+  background: var(--pick);
+  border-color: var(--pick-line);
+  box-shadow: inset 0 0 0 1px var(--pick-line);
 }
 /* Shared components still carry the old thick-frame utilities. */
 .hoa .border-\[3px\] {
@@ -245,9 +251,11 @@ ruby rt {
   border-radius: 12px;
   background: var(--surface);
 }
-.hoa .field:focus-visible {
-  outline: 2px solid var(--line-strong);
-  outline-offset: 2px;
+.hoa .field:focus-visible,
+.hoa .field:focus {
+  outline: 2px solid var(--pick-line);
+  outline-offset: 1px;
+  background: color-mix(in srgb, var(--pick) 35%, var(--surface));
 }
 /* Mint polka-dot band, like the left strip of the reference picture. */
 .hoa .mint-dots {
@@ -263,9 +271,30 @@ ruby rt {
 }
 .hoa .field[data-state="good"] {
   background: var(--good);
-  border-color: var(--mint-dot);
+  border-color: var(--good-line);
 }
 .hoa .field[data-state="bad"] {
   background: var(--bad);
-  border-color: var(--line-strong);
+  border-color: var(--bad-line);
+}
+.hoa .choice.bg-good {
+  border-color: var(--good-line);
+}
+.hoa .choice.bg-bad {
+  border-color: var(--bad-line);
+}
+/* Palette picker swatch: that palette's background and two key colors. */
+.hoa .palette-swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--line-strong);
+  background:
+    radial-gradient(circle at 36% 36%, var(--primary) 0 24%, transparent 26%),
+    radial-gradient(circle at 68% 66%, var(--mint-dot) 0 16%, transparent 18%),
+    var(--bg);
+}
+.hoa .palette-swatch[aria-pressed="true"] {
+  outline: 2.5px solid var(--pick-line);
+  outline-offset: 2px;
 }

@@ -50,4 +50,11 @@ export const EXAM_STORAGE_KEYS = {
   results: "japaneasy.v1.results",
   /** Unsubmitted answers: `${draftPrefix}${username}:${resultId}`. */
   draftPrefix: "japaneasy.v1.draft:",
+  /** Palette the student picked on this device (one of EXAM_PALETTES). */
+  palette: "japaneasy.v1.palette",
 } as const;
+/** Student-selectable palettes for /de-thi; CSS lives under data-theme="hoa-<id>". */
+export const EXAM_PALETTES = ["sakura", "lace", "vine", "meadow", "dots"] as const;
+export type ExamPalette = (typeof EXAM_PALETTES)[number];
+export const DEFAULT_EXAM_PALETTE: ExamPalette = "sakura";
+export const EXAM_THEME_PREFIX = "hoa-";
