@@ -304,11 +304,12 @@ export const EXAM = {
   paletteLabel: "Bảng màu",
   paletteNames: {
     sakura: "Hoa anh đào",
-    lace: "Ren xanh",
+    lace: "Nơ ren",
     vine: "Dây leo",
     meadow: "Hoa nhí",
     dots: "Chấm bi",
     slate: "Tối xám",
+    mono: "Đen trắng",
   },
   signOut: "Đăng xuất",
   listTitle: "Chọn đề",
