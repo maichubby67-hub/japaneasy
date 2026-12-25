@@ -1,0 +1,2063 @@
+{
+  "id": "bai-2",
+  "lesson": 2,
+  "title": "Bài 2",
+  "parts": [
+    {
+      "id": "renshuu",
+      "title": "Renshuu B",
+      "groups": [
+        {
+          "id": "2-renshuu_B_1",
+          "title": "Renshuu B – Bài 1",
+          "instruction": "Nhìn tranh, dùng これ／それ／あれ theo vị trí đồ vật (gần người nói → これ, gần người nghe → それ, xa cả hai → あれ) rồi trả lời.",
+          "examples": [
+            "例1：これは {雑誌|ざっし}です。",
+            "例2：それは ノートです。",
+            "例3：あれは {辞書|じしょ}です。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/b94a.png",
+              "width": 977,
+              "height": 256
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_1-1",
+              "kind": "blanks",
+              "prompt": "＿＿は かばんです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それ"
+                  ],
+                  "patterns": [
+                    "それ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_1-2",
+              "kind": "blanks",
+              "prompt": "＿＿は かぎです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これ"
+                  ],
+                  "patterns": [
+                    "これ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_1-3",
+              "kind": "blanks",
+              "prompt": "＿＿は テレビです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "あれ"
+                  ],
+                  "patterns": [
+                    "あれ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_2",
+          "title": "Renshuu B – Bài 2",
+          "instruction": "Nhìn tranh, hỏi 「これは ～ですか」 với từ gợi ý và trả lời はい／いいえ.",
+          "examples": [
+            "例：{本|ほん}→ これは 本ですか。……はい、本です。",
+            "例：{手帳|てちょう}→ これは 手帳ですか。……いいえ、本です。"
+          ],
+          "wordBox": [
+            {
+              "text": "{時計|とけい} đồng hồ",
+              "used": false
+            },
+            {
+              "text": "ラジオ radio",
+              "used": false
+            },
+            {
+              "text": "{鉛筆|えんぴつ} bút chì",
+              "used": false
+            },
+            {
+              "text": "いす ghế",
+              "used": false
+            }
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/b94b.png",
+              "width": 972,
+              "height": 211
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_2-1",
+              "kind": "blanks",
+              "prompt": "{時計|とけい}：これは 時計ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、時計です。",
+                    "はい、とけいです。"
+                  ],
+                  "patterns": [
+                    "はい、{時計|とけい}です。",
+                    "はい、とけいです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_2-2",
+              "kind": "blanks",
+              "prompt": "ラジオ：これは ラジオですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いいえ、カメラです。"
+                  ],
+                  "patterns": [
+                    "いいえ、カメラです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_2-3",
+              "kind": "blanks",
+              "prompt": "{鉛筆|えんぴつ}：これは 鉛筆ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いいえ、ボールペンです。",
+                    "いいえ、シャープペンシルです。"
+                  ],
+                  "patterns": [
+                    "いいえ、ボールペンです。",
+                    "いいえ、シャープペンシルです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_2-4",
+              "kind": "blanks",
+              "prompt": "いす：これは いすですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、いすです。"
+                  ],
+                  "patterns": [
+                    "はい、いすです。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_3",
+          "title": "Renshuu B – Bài 3",
+          "instruction": "Nhìn tranh và trả lời 「これは 何[なん]ですか」.",
+          "examples": [
+            "例：これは {何|なん}ですか。……{本|ほん}です。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/b94b.png",
+              "width": 972,
+              "height": 211
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_3-1",
+              "kind": "blanks",
+              "prompt": "これは {何|なん}ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "時計です。",
+                    "時計"
+                  ],
+                  "patterns": [
+                    "{時計|とけい}です。",
+                    "{時計|とけい}"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_3-2",
+              "kind": "blanks",
+              "prompt": "これは {何|なん}ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "カメラです。",
+                    "カメラ"
+                  ],
+                  "patterns": [
+                    "カメラです。",
+                    "カメラ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_3-3",
+              "kind": "blanks",
+              "prompt": "これは {何|なん}ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "ボールペンです。",
+                    "ボールペン",
+                    "シャープペンシルです。"
+                  ],
+                  "patterns": [
+                    "ボールペンです。",
+                    "ボールペン",
+                    "シャープペンシルです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_3-4",
+              "kind": "blanks",
+              "prompt": "これは {何|なん}ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いすです。",
+                    "いす"
+                  ],
+                  "patterns": [
+                    "いすです。",
+                    "いす"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_4",
+          "title": "Renshuu B – Bài 4",
+          "instruction": "Hỏi câu hỏi lựa chọn 「A ですか、B ですか」 rồi trả lời bằng đáp án đúng (trong ngoặc).",
+          "examples": [
+            "シャープペンシル・ボールペン（ボールペン）→ これは シャープペンシルですか、ボールペンですか。……ボールペンです。"
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_4-1",
+              "kind": "blanks",
+              "prompt": "{本|ほん}・{雑誌|ざっし}（本）",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは 本ですか、雑誌ですか。",
+                    "これ本ですか、雑誌ですか。"
+                  ],
+                  "patterns": [
+                    "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
+                    "これ{本|ほん}ですか、{雑誌|ざっし}ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "本です。"
+                  ],
+                  "patterns": [
+                    "{本|ほん}です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_4-2",
+              "kind": "blanks",
+              "prompt": "「い」・「り」（「り」）",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは「い」ですか、「り」ですか。"
+                  ],
+                  "patterns": [
+                    "これは「い」ですか、「り」ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "「り」です。"
+                  ],
+                  "patterns": [
+                    "「り」です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_4-3",
+              "kind": "blanks",
+              "prompt": "「１」・「７」（「７」）",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは「１」ですか、「７」ですか。"
+                  ],
+                  "patterns": [
+                    "これは「１」ですか、「７」ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "「７」です。"
+                  ],
+                  "patterns": [
+                    "「７」です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_4-4",
+              "kind": "blanks",
+              "prompt": "「シ」・「ツ」（「シ」）",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは「シ」ですか、「ツ」ですか。"
+                  ],
+                  "patterns": [
+                    "これは「シ」ですか、「ツ」ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "「シ」です。"
+                  ],
+                  "patterns": [
+                    "「シ」です。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_5",
+          "title": "Renshuu B – Bài 5",
+          "instruction": "Nhìn tranh, hỏi 「それは 何の ～ですか」 rồi trả lời.",
+          "examples": [
+            "例：かぎ → それは {何|なん}の かぎですか。……{車|くるま}の かぎです。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/r95a.png",
+              "width": 965,
+              "height": 218
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_5-1",
+              "kind": "blanks",
+              "prompt": "{雑誌|ざっし}",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何の 雑誌ですか。",
+                    "それは なんの 雑誌ですか。",
+                    "それ何の 雑誌ですか。",
+                    "それなんの 雑誌ですか。"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}の {雑誌|ざっし}ですか。",
+                    "それは なんの {雑誌|ざっし}ですか。",
+                    "それ{何|なに|なん}の {雑誌|ざっし}ですか。",
+                    "それなんの {雑誌|ざっし}ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "車の 雑誌です。",
+                    "くるまの 雑誌です。"
+                  ],
+                  "patterns": [
+                    "{車|くるま}の {雑誌|ざっし}です。",
+                    "くるまの {雑誌|ざっし}です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_5-2",
+              "kind": "blanks",
+              "prompt": "CD",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何の CDですか。",
+                    "それ何の CDですか。"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}の CDですか。",
+                    "それ{何|なに|なん}の CDですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "日本語の CDです。",
+                    "にほんごの CDです。"
+                  ],
+                  "patterns": [
+                    "{日本語|にほんご}の CDです。",
+                    "にほんごの CDです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_5-3",
+              "kind": "blanks",
+              "prompt": "{雑誌|ざっし}",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何の 雑誌ですか。",
+                    "それ何の 雑誌ですか。"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}の {雑誌|ざっし}ですか。",
+                    "それ{何|なに|なん}の {雑誌|ざっし}ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "カメラの 雑誌です。"
+                  ],
+                  "patterns": [
+                    "カメラの {雑誌|ざっし}です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_5-4",
+              "kind": "blanks",
+              "prompt": "{本|ほん}",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何の 本ですか。",
+                    "それ何の 本ですか。"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}の {本|ほん}ですか。",
+                    "それ{何|なに|なん}の {本|ほん}ですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "日本語の 本です。"
+                  ],
+                  "patterns": [
+                    "{日本語|にほんご}の {本|ほん}です。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_6",
+          "title": "Renshuu B – Bài 6",
+          "instruction": "Nhìn tên ghi trên đồ vật, hỏi 「これは だれの ～ですか」 rồi trả lời.",
+          "examples": [
+            "例：これは だれの ノートですか。……カリナさんの ノートです。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/r95b.png",
+              "width": 968,
+              "height": 218
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_6-1",
+              "kind": "blanks",
+              "prompt": "túi",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは だれの かばんですか。",
+                    "これだれの かばんですか。"
+                  ],
+                  "patterns": [
+                    "これは だれの かばんですか。",
+                    "これだれの かばんですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "山田さんの かばんです。",
+                    "やまださんの かばんです。"
+                  ],
+                  "patterns": [
+                    "{山田|やまだ}さんの かばんです。",
+                    "やまださんの かばんです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_6-2",
+              "kind": "blanks",
+              "prompt": "máy ảnh",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは だれの カメラですか。",
+                    "これだれの カメラですか。"
+                  ],
+                  "patterns": [
+                    "これは だれの カメラですか。",
+                    "これだれの カメラですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "サントスさんの カメラです。"
+                  ],
+                  "patterns": [
+                    "サントスさんの カメラです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_6-3",
+              "kind": "blanks",
+              "prompt": "ô",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは だれの 傘ですか。",
+                    "これは だれの かさですか。",
+                    "これだれの 傘ですか。",
+                    "これだれの かさですか。"
+                  ],
+                  "patterns": [
+                    "これは だれの {傘|かさ}ですか。",
+                    "これは だれの かさですか。",
+                    "これだれの {傘|かさ}ですか。",
+                    "これだれの かさですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "佐藤さんの 傘です。",
+                    "さとうさんの 傘です。"
+                  ],
+                  "patterns": [
+                    "{佐藤|さとう}さんの {傘|かさ}です。",
+                    "さとうさんの {傘|かさ}です。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_6-4",
+              "kind": "blanks",
+              "prompt": "sổ tay",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは だれの 手帳ですか。",
+                    "これは だれの てちょうですか。",
+                    "これだれの 手帳ですか。",
+                    "これだれの てちょうですか。"
+                  ],
+                  "patterns": [
+                    "これは だれの {手帳|てちょう}ですか。",
+                    "これは だれの てちょうですか。",
+                    "これだれの {手帳|てちょう}ですか。",
+                    "これだれの てちょうですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "ワットさんの 手帳です。"
+                  ],
+                  "patterns": [
+                    "ワットさんの {手帳|てちょう}です。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_7",
+          "title": "Renshuu B – Bài 7",
+          "instruction": "Hỏi 「これは ～さんのですか」 theo tên gợi ý, nhìn tranh rồi trả lời はい／いいえ.",
+          "examples": [
+            "カリナさん → これは カリナさんのですか。……はい、カリナさんのです。",
+            "ミラーさん → これは ミラーさんのですか。……いいえ、ミラーさんのじゃありません。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/r95b.png",
+              "width": 968,
+              "height": 218
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_7-1",
+              "kind": "blanks",
+              "prompt": "ワンさん",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは ワンさんのですか。",
+                    "これワンさんのですか。"
+                  ],
+                  "patterns": [
+                    "これは ワンさんのですか。",
+                    "これワンさんのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いいえ、ワンさんのじゃありません。"
+                  ],
+                  "patterns": [
+                    "いいえ、ワンさんのじゃありません。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_7-2",
+              "kind": "blanks",
+              "prompt": "サントスさん",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは サントスさんのですか。",
+                    "これサントスさんのですか。"
+                  ],
+                  "patterns": [
+                    "これは サントスさんのですか。",
+                    "これサントスさんのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、サントスさんのです。"
+                  ],
+                  "patterns": [
+                    "はい、サントスさんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_7-3",
+              "kind": "blanks",
+              "prompt": "{佐藤|さとう}さん",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは 佐藤さんのですか。",
+                    "これ佐藤さんのですか。"
+                  ],
+                  "patterns": [
+                    "これは {佐藤|さとう}さんのですか。",
+                    "これ{佐藤|さとう}さんのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、佐藤さんのです。"
+                  ],
+                  "patterns": [
+                    "はい、{佐藤|さとう}さんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_7-4",
+              "kind": "blanks",
+              "prompt": "ワットさん",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは ワットさんのですか。",
+                    "これワットさんのですか。"
+                  ],
+                  "patterns": [
+                    "これは ワットさんのですか。",
+                    "これワットさんのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、ワットさんのです。"
+                  ],
+                  "patterns": [
+                    "はい、ワットさんのです。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-renshuu_B_8",
+          "title": "Renshuu B – Bài 8",
+          "instruction": "Nhìn tranh, hỏi 「この ～は だれのですか」 rồi trả lời.",
+          "examples": [
+            "この ノートは だれのですか。……カリナさんのです。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/r95b.png",
+              "width": 968,
+              "height": 218
+            }
+          ],
+          "items": [
+            {
+              "id": "2-renshuu_B_8-1",
+              "kind": "blanks",
+              "prompt": "túi",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この かばんは だれのですか。",
+                    "この かばんだれのですか。"
+                  ],
+                  "patterns": [
+                    "この かばんは だれのですか。",
+                    "この かばんだれのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "山田さんのです。",
+                    "やまださんのです。"
+                  ],
+                  "patterns": [
+                    "{山田|やまだ}さんのです。",
+                    "やまださんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_8-2",
+              "kind": "blanks",
+              "prompt": "máy ảnh",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この カメラは だれのですか。",
+                    "この カメラだれのですか。"
+                  ],
+                  "patterns": [
+                    "この カメラは だれのですか。",
+                    "この カメラだれのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "サントスさんのです。"
+                  ],
+                  "patterns": [
+                    "サントスさんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_8-3",
+              "kind": "blanks",
+              "prompt": "ô",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この 傘は だれのですか。",
+                    "この かさは だれのですか。",
+                    "この 傘だれのですか。",
+                    "この かさだれのですか。"
+                  ],
+                  "patterns": [
+                    "この {傘|かさ}は だれのですか。",
+                    "この かさは だれのですか。",
+                    "この {傘|かさ}だれのですか。",
+                    "この かさだれのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "佐藤さんのです。",
+                    "さとうさんのです。"
+                  ],
+                  "patterns": [
+                    "{佐藤|さとう}さんのです。",
+                    "さとうさんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-renshuu_B_8-4",
+              "kind": "blanks",
+              "prompt": "sổ tay",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この 手帳は だれのですか。",
+                    "この てちょうは だれのですか。",
+                    "この 手帳だれのですか。",
+                    "この てちょうだれのですか。"
+                  ],
+                  "patterns": [
+                    "この {手帳|てちょう}は だれのですか。",
+                    "この てちょうは だれのですか。",
+                    "この {手帳|てちょう}だれのですか。",
+                    "この てちょうだれのですか。"
+                  ]
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "ワットさんのです。"
+                  ],
+                  "patterns": [
+                    "ワットさんのです。"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mondai",
+      "title": "Mondai",
+      "groups": [
+        {
+          "id": "2-mondai_4",
+          "title": "Mondai 4",
+          "instruction": "Chọn từ đúng trong ngoặc.",
+          "examples": [
+            "それは（{何|なん}）ですか。……{本|ほん}です。"
+          ],
+          "items": [
+            {
+              "id": "2-mondai_4-1",
+              "kind": "choice",
+              "prompt": "ミラーさんは（　　）ですか。……28{歳|さい}です。",
+              "choices": [
+                "どなた",
+                "{何歳|なんさい}",
+                "{何|なん}"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-mondai_4-2",
+              "kind": "choice",
+              "prompt": "ワンさんは（　　）ですか。……いいえ、{違|ちが}います。",
+              "choices": [
+                "だれ",
+                "{先生|せんせい}",
+                "{何|なん}"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-mondai_4-3",
+              "kind": "choice",
+              "prompt": "それは（　　）の {雑誌|ざっし}ですか。……カメラの 雑誌です。",
+              "choices": [
+                "イーさん",
+                "だれ",
+                "{何|なん}"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "2-mondai_4-4",
+              "kind": "choice",
+              "prompt": "これは（　　）のですか。……はい、わたしのです。",
+              "choices": [
+                "わたし",
+                "あなた",
+                "あの{人|ひと}"
+              ],
+              "correctIndex": 1
+            }
+          ]
+        },
+        {
+          "id": "2-mondai_5",
+          "title": "Mondai 5",
+          "instruction": "Nhìn tranh, điền これ／それ／あれ.",
+          "examples": [
+            "（これ）は かぎです。"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/m100.png",
+              "width": 977,
+              "height": 212
+            }
+          ],
+          "items": [
+            {
+              "id": "2-mondai_5-1",
+              "kind": "blanks",
+              "prompt": "（　　）は ラジオです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それ"
+                  ],
+                  "patterns": [
+                    "それ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_5-2",
+              "kind": "blanks",
+              "prompt": "（　　）は テレビです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "あれ"
+                  ],
+                  "patterns": [
+                    "あれ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_5-3",
+              "kind": "blanks",
+              "prompt": "（　　）は {辞書|じしょ}です。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これ"
+                  ],
+                  "patterns": [
+                    "これ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-mondai_6",
+          "title": "Mondai 6",
+          "instruction": "Điền từ nghi vấn thích hợp vào ngoặc.",
+          "examples": [
+            "あの {人|ひと}は（だれ）ですか。……ミラーさんです。"
+          ],
+          "items": [
+            {
+              "id": "2-mondai_6-1",
+              "kind": "blanks",
+              "prompt": "それは（　　）ですか。……カメラです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "何"
+                  ],
+                  "patterns": [
+                    "{何|なに|なん}"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_6-2",
+              "kind": "blanks",
+              "prompt": "それは（　　）の CDですか。……{韓国語|かんこくご}の CDです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "何語",
+                    "なにご"
+                  ],
+                  "patterns": [
+                    "{何|なに|なん}{語|ご}",
+                    "{何語|なにご}",
+                    "なにご"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_6-3",
+              "kind": "blanks",
+              "prompt": "これは（　　）の {鉛筆|えんぴつ}ですか。……{木村|きむら}さんの 鉛筆です。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "だれ"
+                  ],
+                  "patterns": [
+                    "だれ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-mondai_7",
+          "title": "Mondai 7 – Sắp xếp câu",
+          "instruction": "Sắp xếp các từ thành câu đúng.",
+          "examples": [
+            "は／本／です／これ → これは {本|ほん}です。"
+          ],
+          "items": [
+            {
+              "id": "2-mondai_7-1",
+              "kind": "blanks",
+              "prompt": "です／それ／は／の／わたし／かぎ",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは わたしの かぎです。",
+                    "それわたしの かぎです。"
+                  ],
+                  "patterns": [
+                    "それは わたしの かぎです。",
+                    "それわたしの かぎです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_7-2",
+              "kind": "blanks",
+              "prompt": "の／です／ミラーさん／{辞書|じしょ}／は／この",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この 辞書は ミラーさんのです。",
+                    "この 辞書ミラーさんのです。"
+                  ],
+                  "patterns": [
+                    "この {辞書|じしょ}は ミラーさんのです。",
+                    "この {辞書|じしょ}ミラーさんのです。"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_7-3",
+              "kind": "blanks",
+              "prompt": "だれ／その／の／か／{傘|かさ}／です／は",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "その 傘は だれのですか。",
+                    "その 傘だれのですか。"
+                  ],
+                  "patterns": [
+                    "その {傘|かさ}は だれのですか。",
+                    "その {傘|かさ}だれのですか。"
+                  ]
+                }
+              ],
+              "note": "Đáp án có thể là その傘はだれのですか。"
+            },
+            {
+              "id": "2-mondai_7-4",
+              "kind": "blanks",
+              "prompt": "あれ／です／{先生|せんせい}／{机|つくえ}／の／は",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "あれは 先生の 机です。",
+                    "あれ先生の 机です。"
+                  ],
+                  "patterns": [
+                    "あれは {先生|せんせい}の {机|つくえ}です。",
+                    "あれ{先生|せんせい}の {机|つくえ}です。"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-mondai_8",
+          "title": "Mondai 8 – Hội thoại",
+          "instruction": "Điền câu chào hỏi thích hợp vào chỗ trống.",
+          "examples": [
+            "{山田|やまだ}：はい。どなたですか。サントス：{408|よんまるはち}の サントスです。"
+          ],
+          "items": [
+            {
+              "id": "2-mondai_8-1",
+              "kind": "blanks",
+              "prompt": "サントス：これから（　　）。どうぞ よろしく。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "お世話になります",
+                    "おせわになります"
+                  ],
+                  "patterns": [
+                    "お{世話|せわ}になります",
+                    "おせわになります"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-mondai_8-2",
+              "kind": "blanks",
+              "prompt": "サントス：あのう、これ、お{土産|みやげ}です。山田：（　　）。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "どうぞ"
+                  ],
+                  "patterns": [
+                    "どうぞ"
+                  ]
+                }
+              ],
+              "note": "Câu này của サントス: đưa quà."
+            },
+            {
+              "id": "2-mondai_8-3",
+              "kind": "blanks",
+              "prompt": "山田：えっ、{何|なん}ですか。サントス：コーヒーです。山田：（　　）。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "ありがとうございます"
+                  ],
+                  "patterns": [
+                    "ありがとうございます"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fukushuu",
+      "title": "Fukushuu A (1・2)",
+      "groups": [
+        {
+          "id": "2-fukushuu_1",
+          "title": "Fukushuu A – 1",
+          "instruction": "Viết tên đồ vật trong tranh.",
+          "examples": [
+            "{手帳|てちょう}"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/f110a.png",
+              "width": 1059,
+              "height": 155
+            },
+            {
+              "src": "/workbooks/bai-2/f110b.png",
+              "width": 1061,
+              "height": 157
+            }
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_1-1",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "時計",
+                    "とけい"
+                  ],
+                  "patterns": [
+                    "{時計|とけい}",
+                    "とけい"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-2",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "カメラ"
+                  ],
+                  "patterns": [
+                    "カメラ"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-3",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いす"
+                  ],
+                  "patterns": [
+                    "いす"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-4",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "雑誌",
+                    "ざっし"
+                  ],
+                  "patterns": [
+                    "{雑誌|ざっし}",
+                    "ざっし"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-5",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "本",
+                    "ほん"
+                  ],
+                  "patterns": [
+                    "{本|ほん}",
+                    "ほん"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-6",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "ノート"
+                  ],
+                  "patterns": [
+                    "ノート"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-7",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "かばん"
+                  ],
+                  "patterns": [
+                    "かばん"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-8",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "コンピューター"
+                  ],
+                  "patterns": [
+                    "コンピューター"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_1-9",
+              "kind": "blanks",
+              "prompt": "＿＿",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "傘",
+                    "かさ"
+                  ],
+                  "patterns": [
+                    "{傘|かさ}",
+                    "かさ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_2",
+          "title": "Fukushuu A – 2",
+          "instruction": "Điền trợ từ vào ngoặc (は／も／の).",
+          "examples": [
+            "あの{方|かた}（は）どなたですか。"
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_2-1",
+              "kind": "blanks",
+              "prompt": "サントスさんは ブラジル{人|じん}です。マリアさん（　）ブラジル人ですか。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "も"
+                  ],
+                  "patterns": [
+                    "も"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_2-2",
+              "kind": "blanks",
+              "prompt": "B：はい、マリアさん（　）ブラジル人です。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "も"
+                  ],
+                  "patterns": [
+                    "も"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_2-3",
+              "kind": "blanks",
+              "prompt": "A：ミラーさん（　）ブラジル人ですか。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "も"
+                  ],
+                  "patterns": [
+                    "も"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_2-4",
+              "kind": "blanks",
+              "prompt": "B：いいえ、ミラーさん（　）ブラジル人じゃ ありません。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "は"
+                  ],
+                  "patterns": [
+                    "は"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_2-5",
+              "kind": "blanks",
+              "prompt": "グプタさんは IMC（　）{社員|しゃいん}です。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "の"
+                  ],
+                  "patterns": [
+                    "の"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_3",
+          "title": "Fukushuu A – 3",
+          "instruction": "Nhìn tranh, chọn từ chỉ định đúng.",
+          "examples": [
+            "（これ）（このかばん）"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/f110c.png",
+              "width": 946,
+              "height": 325
+            }
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_3-1",
+              "kind": "blanks",
+              "prompt": "それ（　　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "そのかばん",
+                    "その かばん"
+                  ],
+                  "patterns": [
+                    "そのかばん",
+                    "その かばん"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_3-2",
+              "kind": "blanks",
+              "prompt": "（　　　） あのかばん",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "あれ"
+                  ],
+                  "patterns": [
+                    "あれ"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_4",
+          "title": "Fukushuu A – 4",
+          "instruction": "Điền vào chỗ trống để hoàn thành câu trả lời/câu hỏi.",
+          "examples": [
+            "ミラーさんは {会社員|かいしゃいん}ですか。……はい、会社員です。"
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_4-1",
+              "kind": "blanks",
+              "prompt": "カリナさんは {学生|がくせい}ですか。……はい、＿＿＿。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "学生です",
+                    "学生"
+                  ],
+                  "patterns": [
+                    "{学生|がくせい}です",
+                    "{学生|がくせい}"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_4-2",
+              "kind": "blanks",
+              "prompt": "ワンさんも 学生ですか。……いいえ、＿＿＿。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "学生じゃ ありません",
+                    "学生じゃありません",
+                    "学生ではありません"
+                  ],
+                  "patterns": [
+                    "{学生|がくせい}じゃ ありません",
+                    "{学生|がくせい}じゃありません",
+                    "{学生|がくせい}ではありません"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_4-3",
+              "kind": "blanks",
+              "prompt": "あの{方|かた}は＿＿＿。……{山田|やまだ}さんです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "どなたですか",
+                    "だれですか"
+                  ],
+                  "patterns": [
+                    "どなたですか",
+                    "だれですか"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_4-4",
+              "kind": "blanks",
+              "prompt": "この {傘|かさ}は＿＿＿。……ミラーさんのです。",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "だれのですか"
+                  ],
+                  "patterns": [
+                    "だれのですか"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_5",
+          "title": "Fukushuu A – 5 (Nối câu)",
+          "instruction": "Nối câu hỏi với câu trả lời a–i (mỗi đáp án dùng một lần; còn thừa 1 câu).",
+          "examples": [
+            "これは 本ですか。→ d"
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_5-1",
+              "kind": "choice",
+              "prompt": "あの {人|ひと}は だれですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 5
+            },
+            {
+              "id": "2-fukushuu_5-2",
+              "kind": "choice",
+              "prompt": "これは ノートですか、{雑誌|ざっし}ですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "id": "2-fukushuu_5-3",
+              "kind": "choice",
+              "prompt": "それは {何|なん}の 雑誌ですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 7
+            },
+            {
+              "id": "2-fukushuu_5-4",
+              "kind": "choice",
+              "prompt": "{山田|やまだ}さんは おいくつですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-fukushuu_5-5",
+              "kind": "choice",
+              "prompt": "あの 人は 山田さんですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "2-fukushuu_5-6",
+              "kind": "choice",
+              "prompt": "これは だれの {時計|とけい}ですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 4
+            },
+            {
+              "id": "2-fukushuu_5-7",
+              "kind": "choice",
+              "prompt": "ワットさんは {学生|がくせい}ですか。",
+              "choices": [
+                "a. それは ノートです。",
+                "b. {38|さんじゅうはち}{歳|さい}です。",
+                "c. はい、{山田|やまだ}さんです。",
+                "d. はい、それは {本|ほん}です。",
+                "e. 山田さんのです。",
+                "f. 山田さんです。",
+                "g. いいえ、{先生|せんせい}です。",
+                "h. {車|くるま}の 雑誌です。",
+                "i. はい、わたしのです。"
+              ],
+              "correctIndex": 6
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_6",
+          "title": "Fukushuu A – 6",
+          "instruction": "Chọn từ đúng trong ngoặc.",
+          "examples": [
+            "（この、これ）は {本|ほん}です。→ これ"
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_6-1",
+              "kind": "choice",
+              "prompt": "それは（　　）のかばんですか。",
+              "choices": [
+                "だれ",
+                "{何|なん}"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "id": "2-fukushuu_6-2",
+              "kind": "choice",
+              "prompt": "……（　　）です。",
+              "choices": [
+                "わたし",
+                "わたしの"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-fukushuu_6-3",
+              "kind": "choice",
+              "prompt": "（　　）は {何|なん}の CDですか。……{日本語|にほんご}の CDです。",
+              "choices": [
+                "その",
+                "それ"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-fukushuu_6-4",
+              "kind": "choice",
+              "prompt": "（　　）{傘|かさ}は あなたのですか。",
+              "choices": [
+                "この",
+                "これ"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "id": "2-fukushuu_6-5",
+              "kind": "choice",
+              "prompt": "……いいえ、（　　）のじゃ ありません。",
+              "choices": [
+                "あなた",
+                "わたし"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-fukushuu_6-6",
+              "kind": "choice",
+              "prompt": "これは（　　）ですか。……はい、それは 新聞です。",
+              "choices": [
+                "{新聞|しんぶん}",
+                "{何|なん}"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "id": "2-fukushuu_6-7",
+              "kind": "choice",
+              "prompt": "あの {人|ひと}は（　　）ですか。……{佐藤|さとう}さんです。",
+              "choices": [
+                "{何|なん}",
+                "だれ"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-fukushuu_6-8",
+              "kind": "choice",
+              "prompt": "テレーザちゃんは（　　）ですか。……9{歳|さい}です。",
+              "choices": [
+                "だれ",
+                "{何歳|なんさい}"
+              ],
+              "correctIndex": 1
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_7",
+          "title": "Fukushuu A – 7",
+          "instruction": "Viết cách đọc số tuổi bằng hiragana.",
+          "examples": [
+            "グプタさんは 42{歳|さい}です。→ よんじゅうにさい"
+          ],
+          "items": [
+            {
+              "id": "2-fukushuu_7-1",
+              "kind": "blanks",
+              "prompt": "イーさんは 35{歳|さい}です。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "さんじゅうごさい"
+                  ],
+                  "patterns": [
+                    "さんじゅうごさい"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_7-2",
+              "kind": "blanks",
+              "prompt": "{太郎|たろう}ちゃんは 8{歳|さい}です。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はっさい"
+                  ],
+                  "patterns": [
+                    "はっさい"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_7-3",
+              "kind": "blanks",
+              "prompt": "ワンさんは 29{歳|さい}です。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "にじゅうきゅうさい"
+                  ],
+                  "patterns": [
+                    "にじゅうきゅうさい"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_7-4",
+              "kind": "blanks",
+              "prompt": "カリナさんは 24{歳|さい}です。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "にじゅうよんさい"
+                  ],
+                  "patterns": [
+                    "にじゅうよんさい"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-fukushuu_8",
+          "title": "Fukushuu A – 8 (Trả lời tự do)",
+          "instruction": "Trả lời về bản thân bạn.",
+          "items": [
+            {
+              "id": "2-fukushuu_8-1",
+              "kind": "blanks",
+              "prompt": "あなたは {学生|がくせい}ですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "contains",
+                  "keys": [],
+                  "required": [],
+                  "model": "Chấp nhận はい、学生です／いいえ、学生じゃありません hoặc nghề nghiệp đúng ngữ pháp"
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_8-2",
+              "kind": "blanks",
+              "prompt": "お{名前|なまえ}は？",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "contains",
+                  "keys": [],
+                  "required": [],
+                  "model": "Chấp nhận 「(tên)です」"
+                }
+              ]
+            },
+            {
+              "id": "2-fukushuu_8-3",
+              "kind": "blanks",
+              "prompt": "おいくつですか。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "contains",
+                  "keys": [],
+                  "required": [],
+                  "model": "Chấp nhận 「(số)歳です」"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -134,6 +134,7 @@ function blank(b) {
     case "sent":
       return { mode: "sentence", keys: b.keys, patterns: [...new Set(b.keys.flatMap(patterns))], ...prefix };
     case "req":
+      // An empty `req` (free answer) accepts any non-empty answer; `model` shows a sample.
       return { mode: "contains", keys: [], required: b.req, ...(b.model ? { model: b.model } : {}), ...prefix };
     default:
       throw new Error(`Unknown blank kind ${b.k}`);
@@ -162,6 +163,7 @@ function group(e) {
     ...(e.ex?.length ? { examples: e.ex.map(ja) } : {}),
     ...(e.w?.length ? { wordBox: e.w.map((w) => ({ text: ja(w.h), used: Boolean(w.s) })) } : {}),
     ...(e.cols ? { columns: e.cols } : {}),
+    ...(e.img?.length ? { images: e.img } : {}),
     items: e.items.map((it, i) => item(it, `${e.id}-${i + 1}`)),
   };
 }

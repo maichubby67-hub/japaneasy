@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { CheckCircle2, RotateCcw, Send, XCircle } from "lucide-react";
 import { EXAM } from "@/constants/labels.vi";
 import {
@@ -329,6 +330,16 @@ export function WorkbookGroupView(props: GroupViewProps) {
       <header className="space-y-3 border-b border-[color:var(--line)] bg-[color:var(--petal)]/40 p-4 md:p-5">
         <h2 className="font-head text-fluid-h2">{group.title}</h2>
         {group.instruction && <p>{group.instruction}</p>}
+        {group.images?.map((img, i) => (
+          <Image
+            key={img.src}
+            src={img.src}
+            width={img.width}
+            height={img.height}
+            alt={EXAM.exerciseImage(i + 1)}
+            className="h-auto w-full max-w-5xl rounded-xl border border-[color:var(--line)]"
+          />
+        ))}
         {(group.examples || group.wordBox) && (
           <div className="grid gap-3 lg:grid-cols-2">
             {group.examples && (

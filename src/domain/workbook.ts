@@ -1,6 +1,6 @@
 import { toHiragana, toKana } from "wanakana";
 import { z } from "zod";
-import { PERCENT } from "@/constants/app";
+import { N4_FIRST_LESSON, N4_LAST_LESSON, N5_FIRST_LESSON, N5_LESSON_COUNT, PERCENT } from "@/constants/app";
 import type { ExamResult } from "./exams";
 
 /**
@@ -19,7 +19,8 @@ const JaText = z.string().min(1);
  * - exact: matches one of `keys` after width/romaji/katakana normalization.
  * - sentence: lenient: also ignores spaces and punctuation, and accepts kanji
  *   or kana for each word via `patterns` ("{お金|おかね}が{足|た}りない").
- * - contains: open answer; correct if it contains every `required` fragment.
+ * - contains: open answer; correct if it contains every `required` fragment
+ *   (no fragments: any non-empty answer counts, e.g. "answer about yourself").
  */
 export const BlankSchema = z.object({
   mode: z.enum(["exact", "sentence", "contains"]),
@@ -82,6 +83,16 @@ export const WorkbookGroupSchema = z.object({
   wordBox: z.array(z.object({ text: JaText, used: z.boolean() })).optional(),
   /** Column headers of a conjugation table. */
   columns: z.array(z.string()).optional(),
+  /** Textbook pictures for the exercise, served from /public. */
+  images: z
+    .array(
+      z.object({
+        src: z.string().startsWith("/"),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+      }),
+    )
+    .optional(),
   items: z.array(WorkbookItemSchema).min(1),
 });
 export type WorkbookGroup = z.infer<typeof WorkbookGroupSchema>;
@@ -406,7 +417,7 @@ export function validateWorkbook(wb: Workbook): string[] {
           problems.push(`${item.id} cells differ from columns`);
         }
         for (const b of itemBlanks(item)) {
-          if (b.mode === "contains" ? !b.required?.length : b.keys.length === 0) {
+          if (b.mode === "contains" ? !b.required?.length && !b.model : b.keys.length === 0) {
             problems.push(`${item.id} has a blank without keys`);
           }
         }
@@ -430,4 +441,16 @@ export function parseDraft(raw: string | null): Record<string, WorkbookAnswer> {
   } catch {
     return {};
   }
+}
+
+/** JLPT level groups for the homework list: N5 = Minna 1-25, N4 = 26-50. */
+export const JLPT_LEVELS = [
+  { level: "N5", first: N5_FIRST_LESSON, last: N5_LESSON_COUNT },
+  { level: "N4", first: N4_FIRST_LESSON, last: N4_LAST_LESSON },
+] as const;
+export type JlptLevel = (typeof JLPT_LEVELS)[number];
+
+/** Workbooks whose lesson falls in a level's range. */
+export function workbooksForLevel(workbooks: readonly Workbook[], level: JlptLevel): Workbook[] {
+  return workbooks.filter((w) => w.lesson >= level.first && w.lesson <= level.last);
 }
