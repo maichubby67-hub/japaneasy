@@ -89,12 +89,12 @@
   --pattern-size: 56px 56px;
   --pattern-position: 0 0;
 }
-/* Owner picture: pink cherry blossoms, lightened and mirrored into a tile. */
+/* Pastel pink with cherry blossom petals drifting down (see .hoa::after). */
 [data-theme="hoa-blossom"] {
-  --bg: #fdeef3;
-  --stripe: #fff6f9;
-  --primary: #f7c3d2;
-  --accent: #e3f1dc;
+  --bg: #fdf4f7;
+  --stripe: #fff9fb;
+  --primary: #f8d5df;
+  --accent: #eef6ea;
   --ink: #4a3a3f;
   --surface: #ffffff;
   /* Right / wrong after submitting: green and pink in every palette. */
@@ -105,16 +105,18 @@
   /* Selected answer before submitting: honey, never green, blue or red. */
   --pick: #ffe7a3;
   --pick-line: #c9952b;
-  --line: #f0cbd6;
-  --line-strong: #dca2b4;
+  --line: #f2d9e0;
+  --line-strong: #e0b6c3;
   --muted: #6f6065;
-  --mint: #fdeef3;
-  --mint-dot: #ef9fb6;
-  --sage: #9a4560;
-  --petal: #fdeaf0;
-  --pattern: url("/patterns/blossom.webp");
-  --pattern-size: 900px auto;
+  --mint: #fdf0f4;
+  --mint-dot: #efbccb;
+  --sage: #94506a;
+  --petal: #fdeff3;
+  --pattern: none;
+  --pattern-size: auto;
   --pattern-position: 0 0;
+  --petals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='255' height='255' viewBox='0 0 255 255'%3E%3Cpath transform='translate%2830 40%29 rotate%2820%29 scale%281.2%29' opacity='0.9' fill='%23f7cfdb' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%2830 40%29 rotate%2820%29 scale%281.2%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%28150 25%29 rotate%28-35%29 scale%281.0%29' opacity='0.95' fill='%23fbe0e8' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%28150 25%29 rotate%28-35%29 scale%281.0%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%2895 120%29 rotate%2865%29 scale%281.35%29' opacity='0.85' fill='%23f5c6d4' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%2895 120%29 rotate%2865%29 scale%281.35%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%28190 170%29 rotate%28140%29 scale%281.05%29' opacity='0.9' fill='%23f9d7e1' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%28190 170%29 rotate%28140%29 scale%281.05%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%2840 190%29 rotate%28-80%29 scale%280.9%29' opacity='0.95' fill='%23fbe0e8' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%2840 190%29 rotate%28-80%29 scale%280.9%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cpath transform='translate%2870 80%29 rotate%28-20%29 scale%281.4%29' opacity='0.7' fill='%23f6cad7' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%2870 80%29 rotate%28-20%29 scale%281.4%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%28260 150%29 rotate%28110%29 scale%281.2%29' opacity='0.75' fill='%23f9dbe4' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%28260 150%29 rotate%28110%29 scale%281.2%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3Cpath transform='translate%28160 280%29 rotate%2840%29 scale%281.5%29' opacity='0.6' fill='%23f5c3d1' d='M0 -5 L2.2 -10 C6 -9 9 -4 8 2 C7 7 3 11 0 11 C-3 11 -7 7 -8 2 C-9 -4 -6 -9 -2.2 -10 Z'/%3E%3Cpath transform='translate%28160 280%29 rotate%2840%29 scale%281.5%29' d='M0 9 L0 -3' stroke='%23ffffff' stroke-width='0.8' stroke-linecap='round' opacity='0.6'/%3E%3C/svg%3E");
 }
 /* Owner picture: green vines and small flowers (mirrored tile). */
 [data-theme="hoa-vine"] {

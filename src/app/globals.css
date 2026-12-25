@@ -296,6 +296,45 @@ ruby rt {
 .hoa .choice.bg-bad {
   border-color: var(--bad-line);
 }
+/*
+ * Falling cherry blossom petals, only for the blossom palette. The layer is
+ * one loop taller than the screen and slides down by exactly one loop
+ * (4 small tiles = 3 large tiles), so the repeat has no jump. Transform-only,
+ * so the browser does not repaint the page while it moves.
+ */
+.hoa[data-theme="hoa-blossom"]::after {
+  content: "";
+  position: fixed;
+  top: calc(-1 * var(--petal-loop));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--petals);
+  background-size: var(--petal-tile-small) var(--petal-tile-small), var(--petal-tile-large) var(--petal-tile-large);
+  animation: petal-fall var(--petal-fall-duration) linear infinite;
+  will-change: transform;
+}
+@keyframes petal-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--petal-loop), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoa[data-theme="hoa-blossom"]::after {
+    animation: none;
+  }
+}
+.hoa {
+  --petal-tile-small: 255px;
+  --petal-tile-large: 340px;
+  --petal-loop: 1020px;
+  --petal-fall-duration: 40s;
+}
 /* Palette picker swatch: that palette's background and two key colors. */
 .hoa .palette-swatch {
   width: 2rem;
