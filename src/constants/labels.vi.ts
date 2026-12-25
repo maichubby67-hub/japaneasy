@@ -304,7 +304,8 @@ export const EXAM = {
   paletteLabel: "Bảng màu",
   paletteNames: {
     sakura: "Hoa anh đào",
-    lace: "Nơ ren",
+    blossom: "Anh đào hồng",
+    gingham: "Ca-rô xanh",
     vine: "Dây leo",
     meadow: "Hoa nhí",
     dots: "Chấm bi",
