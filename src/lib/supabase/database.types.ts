@@ -5,24 +5,25 @@
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
+type UserRole = "admin" | "teacher" | "student";
+type QuestionKind = "choice" | "fill" | "blanks" | "table" | "order" | "match";
+type QuestionSource = "seed" | "pdf" | "manual" | "workbook";
+type ClassSessionStatus = "planned" | "taught" | "cancelled";
+type LiveSessionStatus = "waiting" | "active" | "paused" | "completed" | "closed";
+type LiveQuestionState = "pending" | "open" | "closed" | "revealed";
+type MaterialKind = "slide" | "document" | "link";
 type Skill = "grammar" | "kanji" | "vocab" | "reading" | "listening";
 
 export type Database = {
   __InternalSupabase: { PostgrestVersion: "13" };
   public: {
     Tables: {
-      classes: {
-        Row: { id: string; name: string; level: "N5" | "N4"; created_at: string };
-        Insert: { id?: string; name: string; level: "N5" | "N4"; created_at?: string };
-        Update: { id?: string; name?: string; level?: "N5" | "N4"; created_at?: string };
-        Relationships: [];
-      };
       profiles: {
         Row: {
           id: string;
           full_name: string;
           email: string;
-          role: "admin" | "student";
+          role: UserRole;
           class_id: string | null;
           theme: string;
           created_at: string;
@@ -31,7 +32,7 @@ export type Database = {
           id: string;
           full_name: string;
           email: string;
-          role?: "admin" | "student";
+          role?: UserRole;
           class_id?: string | null;
           theme?: string;
           created_at?: string;
@@ -40,7 +41,7 @@ export type Database = {
           id?: string;
           full_name?: string;
           email?: string;
-          role?: "admin" | "student";
+          role?: UserRole;
           class_id?: string | null;
           theme?: string;
           created_at?: string;
@@ -53,15 +54,20 @@ export type Database = {
           lesson: number;
           session: number;
           skill: Skill;
-          kind: "choice" | "fill";
+          kind: QuestionKind;
           prompt: string;
           passage: string | null;
           choices: string[] | null;
           correct_index: number | null;
           accepted_answers: string[] | null;
-          source: "seed" | "pdf" | "manual";
+          source: QuestionSource;
           source_ref: string | null;
           pdf_import_id: string | null;
+          exercise_id: string | null;
+          position: number;
+          content: Json | null;
+          max_score: number;
+          explanation_vi: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -70,15 +76,20 @@ export type Database = {
           lesson: number;
           session: number;
           skill: Skill;
-          kind: "choice" | "fill";
+          kind: QuestionKind;
           prompt: string;
           passage?: string | null;
           choices?: string[] | null;
           correct_index?: number | null;
           accepted_answers?: string[] | null;
-          source: "seed" | "pdf" | "manual";
+          source: QuestionSource;
           source_ref?: string | null;
           pdf_import_id?: string | null;
+          exercise_id?: string | null;
+          position?: number;
+          content?: Json | null;
+          max_score?: number;
+          explanation_vi?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -122,6 +133,7 @@ export type Database = {
           lesson: number;
           due_at: string;
           published_at: string | null;
+          class_session_id: string | null;
           created_at: string;
         };
         Insert: {
@@ -130,6 +142,7 @@ export type Database = {
           lesson: number;
           due_at: string;
           published_at?: string | null;
+          class_session_id?: string | null;
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["assignments"]["Insert"]>;
@@ -163,6 +176,8 @@ export type Database = {
           max_score: number;
           override_score: number | null;
           submitted_at: string;
+          completed_at: string | null;
+          active_seconds: number;
         };
         Insert: {
           id?: string;
@@ -174,6 +189,8 @@ export type Database = {
           max_score: number;
           override_score?: number | null;
           submitted_at?: string;
+          completed_at?: string | null;
+          active_seconds?: number;
         };
         Update: Partial<Database["public"]["Tables"]["attempts"]["Insert"]>;
         Relationships: [];
@@ -184,6 +201,294 @@ export type Database = {
         Update: { assignment_id?: string; student_id?: string; answers?: Json; updated_at?: string };
         Relationships: [];
       };
+      classes: {
+        Row: {
+          id: string;
+          name: string;
+          level: "N5" | "N4";
+          created_at: string;
+          teacher_id: string | null;
+          join_code: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          level: "N5" | "N4";
+          created_at?: string;
+          teacher_id?: string | null;
+          join_code?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["classes"]["Insert"]>;
+        Relationships: [];
+      };
+      lessons: {
+        Row: {
+          number: number;
+          level: "N5" | "N4";
+          title: string;
+        };
+        Insert: {
+          number: number;
+          level: "N5" | "N4";
+          title: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["lessons"]["Insert"]>;
+        Relationships: [];
+      };
+      class_enrollments: {
+        Row: {
+          class_id: string;
+          student_id: string;
+          joined_at: string;
+          left_at: string | null;
+          locked_at: string | null;
+        };
+        Insert: {
+          class_id: string;
+          student_id: string;
+          joined_at?: string;
+          left_at?: string | null;
+          locked_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["class_enrollments"]["Insert"]>;
+        Relationships: [];
+      };
+      student_devices: {
+        Row: {
+          id: string;
+          student_id: string;
+          class_id: string;
+          auth_session_id: string;
+          label: string;
+          signed_in_at: string;
+          last_seen_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          class_id: string;
+          auth_session_id: string;
+          label?: string;
+          signed_in_at?: string;
+          last_seen_at?: string;
+          revoked_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["student_devices"]["Insert"]>;
+        Relationships: [];
+      };
+      class_sessions: {
+        Row: {
+          id: string;
+          class_id: string;
+          lesson: number;
+          session_no: number;
+          teach_date: string;
+          content: string;
+          status: ClassSessionStatus;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          class_id: string;
+          lesson: number;
+          session_no: number;
+          teach_date: string;
+          content?: string;
+          status?: ClassSessionStatus;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["class_sessions"]["Insert"]>;
+        Relationships: [];
+      };
+      session_materials: {
+        Row: {
+          id: string;
+          class_session_id: string;
+          kind: MaterialKind;
+          title: string;
+          url: string;
+          position: number;
+        };
+        Insert: {
+          id?: string;
+          class_session_id: string;
+          kind: MaterialKind;
+          title: string;
+          url: string;
+          position?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["session_materials"]["Insert"]>;
+        Relationships: [];
+      };
+      exercises: {
+        Row: {
+          id: string;
+          lesson: number;
+          session_no: number;
+          part: string;
+          title: string;
+          instruction: string | null;
+          grammar_point: string | null;
+          layout: Json;
+          audio_url: string | null;
+          source_ref: string | null;
+          position: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          lesson: number;
+          session_no: number;
+          part: string;
+          title: string;
+          instruction?: string | null;
+          grammar_point?: string | null;
+          layout?: Json;
+          audio_url?: string | null;
+          source_ref?: string | null;
+          position?: number;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["exercises"]["Insert"]>;
+        Relationships: [];
+      };
+      assignment_reminders: {
+        Row: {
+          assignment_id: string;
+          student_id: string;
+          sent_on: string;
+          sent_at: string;
+        };
+        Insert: {
+          assignment_id: string;
+          student_id: string;
+          sent_on?: string;
+          sent_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["assignment_reminders"]["Insert"]>;
+        Relationships: [];
+      };
+      live_sessions: {
+        Row: {
+          id: string;
+          class_id: string;
+          class_session_id: string | null;
+          teacher_id: string;
+          code: string;
+          status: LiveSessionStatus;
+          current_question_id: string | null;
+          version: number;
+          created_at: string;
+          started_at: string | null;
+          ended_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          class_id: string;
+          class_session_id?: string | null;
+          teacher_id: string;
+          code: string;
+          status?: LiveSessionStatus;
+          current_question_id?: string | null;
+          version?: number;
+          created_at?: string;
+          started_at?: string | null;
+          ended_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["live_sessions"]["Insert"]>;
+        Relationships: [];
+      };
+      live_participants: {
+        Row: {
+          live_session_id: string;
+          student_id: string;
+          joined_at: string;
+          last_seen_at: string;
+        };
+        Insert: {
+          live_session_id: string;
+          student_id: string;
+          joined_at?: string;
+          last_seen_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["live_participants"]["Insert"]>;
+        Relationships: [];
+      };
+      live_questions: {
+        Row: {
+          id: string;
+          live_session_id: string;
+          question_id: string;
+          position: number;
+          snapshot: Json;
+          state: LiveQuestionState;
+          allow_resubmit: boolean;
+          opened_at: string | null;
+          closed_at: string | null;
+          revealed_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          live_session_id: string;
+          question_id: string;
+          position: number;
+          snapshot: Json;
+          state?: LiveQuestionState;
+          allow_resubmit?: boolean;
+          opened_at?: string | null;
+          closed_at?: string | null;
+          revealed_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["live_questions"]["Insert"]>;
+        Relationships: [];
+      };
+      student_answers: {
+        Row: {
+          id: string;
+          student_id: string;
+          question_id: string;
+          assignment_id: string | null;
+          live_question_id: string | null;
+          attempt_no: number;
+          answer: Json;
+          score: number;
+          max_score: number;
+          override_score: number | null;
+          duration_ms: number | null;
+          submitted_at: string;
+        };
+        Insert: {
+          id: string;
+          student_id: string;
+          question_id: string;
+          assignment_id?: string | null;
+          live_question_id?: string | null;
+          attempt_no?: number;
+          answer: Json;
+          score: number;
+          max_score: number;
+          override_score?: number | null;
+          duration_ms?: number | null;
+          submitted_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["student_answers"]["Insert"]>;
+        Relationships: [];
+      };
+      session_reports: {
+        Row: {
+          class_session_id: string;
+          results: Json;
+          frozen_at: string;
+        };
+        Insert: {
+          class_session_id: string;
+          results: Json;
+          frozen_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["session_reports"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -191,11 +496,15 @@ export type Database = {
       is_assigned_to_me: { Args: { p_assignment: string }; Returns: boolean };
     };
     Enums: {
-      user_role: "admin" | "student";
+      user_role: UserRole;
       jlpt_level: "N5" | "N4";
-      question_kind: "choice" | "fill";
+      question_kind: QuestionKind;
       skill: Skill;
-      question_source: "seed" | "pdf" | "manual";
+      question_source: QuestionSource;
+      class_session_status: ClassSessionStatus;
+      live_session_status: LiveSessionStatus;
+      live_question_state: LiveQuestionState;
+      material_kind: MaterialKind;
       import_status: "uploaded" | "extracting" | "draft" | "published" | "failed";
       extraction_method: "text" | "ai";
     };

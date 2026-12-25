@@ -2,7 +2,7 @@ import { Ribbon } from "@/components/Ribbon";
 import { inputClass } from "@/components/lms/fields";
 import { LMS } from "@/constants/labels.vi";
 import { requireAdmin } from "@/lib/auth";
-import { createClass, seedQuestionBank, setStudentClass } from "./actions";
+import { createClass, importWorkbooks, seedQuestionBank, setStudentClass } from "./actions";
 
 export default async function ClassesPage() {
   const { supabase } = await requireAdmin();
@@ -127,6 +127,14 @@ export default async function ClassesPage() {
             className="pill bg-accent"
           >
             {LMS.seedButton}
+          </button>
+        </form>
+        <form action={importWorkbooks}>
+          <button
+            type="submit"
+            className="pill bg-accent"
+          >
+            {LMS.importWorkbooksButton}
           </button>
         </form>
       </section>

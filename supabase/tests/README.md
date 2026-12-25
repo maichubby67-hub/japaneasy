@@ -1,0 +1,9 @@
+# Database tests
+
+Run the migrations and permission checks on a throwaway local Postgres, never on a Supabase project:
+
+1. `local_stubs.sql` on an empty database (stand-ins for the `auth` and `storage` schemas and the API roles)
+2. the migrations dated before `20261225000000`
+3. `portal_seed_before.sql` (data that must survive the migration)
+4. `20261225000000_portal_and_live_classroom.sql`
+5. `portal_rls.sql` (stops at the first failed check)

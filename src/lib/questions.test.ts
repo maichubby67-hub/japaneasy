@@ -40,6 +40,11 @@ describe("rowToQuestion", () => {
       source: "seed",
       source_ref: "l27-x",
       pdf_import_id: null,
+      exercise_id: null,
+      position: 0,
+      content: null,
+      max_score: 1,
+      explanation_vi: null,
       created_at: "",
       updated_at: "",
     });

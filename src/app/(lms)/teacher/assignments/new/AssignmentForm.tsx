@@ -9,6 +9,7 @@ import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { isFutureDate } from "@/domain/homework";
 import type { AssignmentTarget, Skill } from "@/domain/types";
+import type { Tables } from "@/lib/supabase/database.types";
 import { createAssignment } from "../actions";
 
 export interface BankQuestion {
@@ -16,7 +17,7 @@ export interface BankQuestion {
   lesson: number;
   session: number;
   skill: Skill;
-  kind: "choice" | "fill";
+  kind: Tables<"questions">["kind"];
   prompt: string;
 }
 

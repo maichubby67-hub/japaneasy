@@ -9,6 +9,8 @@ export default async function NewAssignmentPage() {
     supabase
       .from("questions")
       .select("id, lesson, session, skill, kind, prompt")
+      // Workbook exercises are assigned as whole exercises, not single questions.
+      .in("source", ["seed", "pdf", "manual"])
       .order("lesson")
       .order("session")
       .order("created_at"),

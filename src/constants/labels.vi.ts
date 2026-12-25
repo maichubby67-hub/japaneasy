@@ -171,7 +171,7 @@ export const LMS = {
     reading: "Đọc",
     listening: "Nghe",
   },
-  kinds: { choice: "Trắc nghiệm", fill: "Điền từ" },
+  kinds: { choice: "Trắc nghiệm", fill: "Điền từ", blanks: "Điền ô trống", table: "Bảng chia", order: "Sắp xếp câu", match: "Nối cặp" },
   // Teacher hub
   teacherHubTitle: "Bảng điều khiển giáo viên",
   teacherHubIntro: "Nhập câu hỏi từ PDF, giao bài và xem kết quả.",
@@ -190,6 +190,7 @@ export const LMS = {
   seedTitle: "Ngân hàng câu hỏi",
   seedIntro: (n: number) => `Hiện có ${n} câu hỏi trong ngân hàng.`,
   seedButton: "Nạp câu hỏi có sẵn (Bài 26-50)",
+  importWorkbooksButton: "Nạp bài tập về nhà vào ngân hàng",
   seedDone: (n: number) => `Đã nạp ${n} câu hỏi.`,
   // PDF import
   importsTitle: "Nhập câu hỏi từ PDF",

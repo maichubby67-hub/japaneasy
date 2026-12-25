@@ -25,6 +25,10 @@ export const DRAFT_AUTOSAVE_DELAY_MS = 1500;
 export const APP_LOCALE = "vi-VN";
 export const APP_TIME_ZONE = "Asia/Ho_Chi_Minh";
 
+/** Workbook parts practised after session 1 (grammar + kanji); the rest belong to session 2. */
+export const WORKBOOK_KANJI_PART = "kj";
+export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
+
 // PDF import
 export const PDF_MAX_MB = 30;
 export const BYTES_PER_MB = 1024 * 1024;
