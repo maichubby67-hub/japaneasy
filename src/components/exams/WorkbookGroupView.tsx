@@ -59,7 +59,6 @@ function BlankInput({
       autoComplete="off"
       value={value}
       disabled={locked}
-      placeholder={blank.mode === "exact" ? undefined : EXAM.typePlaceholder}
       aria-label={label}
       aria-invalid={locked && !correct ? true : undefined}
       data-state={locked ? (correct ? "good" : "bad") : undefined}

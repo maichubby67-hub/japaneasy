@@ -78,7 +78,6 @@ export function QuestionCard({
           lang="ja"
           disabled={locked}
           value={typeof answer === "string" ? answer : ""}
-          placeholder={L.fillPlaceholder}
           aria-label={L.fillPlaceholder}
           onChange={(e) => onAnswer(e.target.value)}
           className={`mt-4 w-full rounded-2xl border-[3px] border-ink bg-surface px-4 py-3 text-xl ${
