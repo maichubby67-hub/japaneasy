@@ -1,0 +1,104 @@
+/*
+ * Sylvanian friends on the teacher pages (components/lms/Friends.tsx).
+ * Transform-only motion, so the page behind is never repainted; everything
+ * stands still for people who prefer reduced motion.
+ */
+.friends {
+  --friend-height: clamp(68px, 7.4vw, 132px);
+  position: relative;
+  height: calc(var(--friend-height) * 1.45);
+  overflow: hidden;
+}
+/* Feet touch the card below: no gap between the strip and the card. */
+.friends[data-edge="top"] {
+  margin-block: -0.75rem 0;
+}
+.friend {
+  position: absolute;
+  bottom: 0;
+  left: var(--left);
+  height: calc(var(--friend-height) * var(--scale));
+}
+.friend img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: 4.5s ease-in-out calc(var(--order) * -1.3s) infinite;
+}
+.friend[data-motion="sway"] img {
+  animation-name: friend-sway;
+}
+.friend[data-motion="bob"] img {
+  animation-name: friend-bob;
+}
+.friend[data-motion="float"] {
+  bottom: calc(var(--friend-height) * 0.16);
+}
+.friend[data-motion="float"] img {
+  animation-name: friend-float;
+  animation-duration: 6s;
+}
+/* The strip itself slides across, so 100% is the full width of the scene. */
+.friend[data-motion="ride"] {
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  animation: friend-ride 70s linear -14s infinite;
+}
+.friend[data-motion="ride"] img {
+  animation-name: friend-bob;
+  animation-duration: 1.6s;
+}
+@keyframes friend-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+@keyframes friend-bob {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  68% {
+    transform: translateY(0) scale(1.025, 0.965);
+  }
+  80% {
+    transform: translateY(-5%) scale(0.99, 1.015);
+  }
+  92% {
+    transform: translateY(0) scale(1.015, 0.98);
+  }
+}
+@keyframes friend-float {
+  0%,
+  100% {
+    transform: translateY(3%) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(2deg);
+  }
+}
+/* The vehicles face left, so they travel right to left. */
+@keyframes friend-ride {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(calc(var(--friend-height) * -2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .friend,
+  .friend img {
+    animation: none;
+  }
+  .friend[data-motion="ride"] {
+    display: none;
+  }
+}
