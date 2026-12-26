@@ -65,6 +65,22 @@ export const PIN_WAIT_MINUTES = 15;
 /** localStorage key: the class and name this browser last entered with, to pick them again. */
 export const ENTERED_AS_STORAGE_KEY = "japaneasy.entered-as";
 
+// Homework files uploaded by the teacher (md, json or zip)
+export const WORKBOOK_FILE_ACCEPT = ".md,.markdown,.json,.zip";
+export const WORKBOOK_FILE_MAX_MB = 30;
+/** Public bucket; its name also starts the path of every uploaded picture. */
+export const WORKBOOK_IMAGE_BUCKET = "workbook-images";
+/** Picture types the bucket accepts, by file extension. */
+export const IMAGE_MIME_TYPES: Readonly<Record<string, string>> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+};
+/** Word dictionary of the tokenizer, copied into /public by scripts/copy-dictionary.mjs. */
+export const DICTIONARY_PATH = "/kuromoji/";
+
 // PDF import
 export const PDF_MAX_MB = 30;
 export const BYTES_PER_MB = 1024 * 1024;

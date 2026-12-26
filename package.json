@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^7.0.16",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.10",
+    "fflate": "^0.8.4",
     "lucide-react": "^1.91.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
