@@ -7,7 +7,7 @@ Run the migrations and permission checks on a throwaway local Postgres, never on
 3. `portal_seed_before.sql` (data that must survive the migration)
 4. `20261225000000_portal_and_live_classroom.sql`
 5. `portal_rls.sql` (stops at the first failed check)
-6. `20261227000000_streak_and_coins.sql`
-7. `rewards_rls.sql` (streak, coins and leaderboard permissions)
-8. `20261228000000_student_pins_and_avatars.sql`
+6. `20261228000000_student_pins_and_avatars.sql`
+7. `20261229000000_streak_and_coins.sql`
+8. `rewards_rls.sql` (streak, coins and leaderboard permissions; adds a student the next file counts)
 9. `pins_rls.sql` (private codes: who reads them, limit on wrong guesses, avatars)

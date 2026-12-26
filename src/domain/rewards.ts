@@ -7,6 +7,7 @@ import {
   STREAK_TIERS,
   type StreakTier,
 } from "@/constants/rewards";
+import { addDays, monthOf } from "./calendar";
 import type { CoinReward } from "./rewards-api";
 import type { IsoDate } from "./types";
 
@@ -28,26 +29,6 @@ export interface Restorable {
   missedDays: IsoDate[];
 }
 
-const ISO_MONTH_LENGTH = "YYYY-MM".length;
-
-/** Calendar date in a time zone, whatever the clock of the server. */
-export function isoDateIn(timeZone: string, at: Date): IsoDate {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(at);
-  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value;
-  return `${part("year")}-${part("month")}-${part("day")}`;
-}
-
-export function addDays(date: IsoDate, count: number): IsoDate {
-  const [year, month, day] = date.split("-").map(Number);
-  // UTC in and out, so daylight saving time cannot shift the date.
-  return new Date(Date.UTC(year, month - 1, day + count)).toISOString().slice(0, date.length);
-}
-
 /** The unbroken run that ends on `lastDay`; null if the app was not opened that day. */
 export function streakEndingOn(history: StudyDay[], lastDay: IsoDate): Streak | null {
   const byDay = new Map(history.map((d) => [d.day, d]));
@@ -64,8 +45,8 @@ export function streakEndingOn(history: StudyDay[], lastDay: IsoDate): Streak | 
 
 /** Chances left this calendar month; unused ones do not carry over. */
 export function restreaksLeft(history: StudyDay[], today: IsoDate): number {
-  const month = today.slice(0, ISO_MONTH_LENGTH);
-  const used = history.filter((d) => d.restoredOn?.startsWith(month)).length;
+  const month = monthOf(today);
+  const used = history.filter((d) => d.restoredOn && monthOf(d.restoredOn) === month).length;
   return Math.max(0, RESTREAKS_PER_MONTH - used);
 }
 
@@ -90,6 +71,28 @@ export function findRestorable(history: StudyDay[], today: IsoDate): Restorable 
 
 export function tierFor(streakDays: number): StreakTier {
   return STREAK_TIERS.findLast((t) => streakDays >= t.days) ?? STREAK_TIERS[0];
+}
+
+/** Petals of the streak flower: one for each tier reached. */
+export const PETALS = STREAK_TIERS.length;
+export function petalsFor(streakDays: number): number {
+  return STREAK_TIERS.indexOf(tierFor(streakDays)) + 1;
+}
+
+export type DayMark = "studied" | "missed" | "restored";
+
+/** How each day looks on the study calendar; null before the first visit and after today. */
+export function dayMarks(history: StudyDay[], today: IsoDate): (day: IsoDate) => DayMark | null {
+  const byDay = new Map(history.map((d) => [d.day, d]));
+  const first = history.reduce((min, d) => (d.day < min ? d.day : min), today);
+  return (day) => {
+    if (day < first || day > today) return null;
+    // Whoever looks at the calendar is here today, even before the day is stored.
+    if (day === today) return "studied";
+    const entry = byDay.get(day);
+    if (!entry) return "missed";
+    return entry.restoredOn === null ? "studied" : "restored";
+  };
 }
 
 /** Every milestone a streak has passed; the ledger pays each source key once. */
