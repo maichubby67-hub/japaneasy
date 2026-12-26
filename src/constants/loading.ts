@@ -1,6 +1,22 @@
 /** Bunny on a bicycle, made from the owner's pictures (see public/illustrations/README.md). */
 export const BIKE_BUNNY = { src: "/illustrations/loading/bike-bunny.webp", width: 224, height: 311 } as const;
 
+export interface GuestRider {
+  src: string;
+  width: number;
+  height: number;
+  /** Width compared with the bunny. */
+  scale: number;
+}
+
+/** Characters that take turns with the bunny, one per wait. */
+export const GUEST_RIDERS: readonly GuestRider[] = [
+  { src: "/illustrations/loading/unicorn-hamster.svg", width: 298, height: 345, scale: 1.12 },
+];
+
+/** Remembers in this browser whose turn is next. */
+export const RIDER_TURN_KEY = "japaneasy.v1.loading-rider";
+
 /** A loading screen that opens this soon after another one continues its ride. */
 export const LOADING_RESUME_MS = 1000;
 
