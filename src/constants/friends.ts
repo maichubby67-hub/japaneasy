@@ -10,6 +10,7 @@ export const FRIEND_SIZES = {
   "bag-bunny": [171, 260],
   "basket-bunny": [177, 260],
   "beret-dog": [170, 260],
+  "bunny-babies": [242, 218],
   "car-bunny": [222, 260],
   "car-pair": [372, 259],
   "chef-bunny": [162, 260],

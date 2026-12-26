@@ -14,6 +14,7 @@ house-on-the-meadow picture, with its grass continued downwards.
 | `bag-bunny.webp` | Exercise bank |
 | `basket-bunny.webp` | Classes |
 | `beret-dog.webp` | Exercise bank |
+| `bunny-babies.webp` | Overview, corner of the calendar |
 | `car-bunny.webp` | Assignments |
 | `car-pair.webp` | Classes |
 | `chef-bunny.webp` | Exercise bank |

@@ -50,6 +50,12 @@
   animation-name: friend-bob;
   animation-duration: 1.6s;
 }
+/* The bunny babies on the corner of the planner. */
+.friend-sway {
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: friend-sway 5s ease-in-out infinite;
+}
 @keyframes friend-sway {
   0%,
   100% {
@@ -95,7 +101,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .friend,
-  .friend img {
+  .friend img,
+  .friend-sway {
     animation: none;
   }
   .friend[data-motion="ride"] {

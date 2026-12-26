@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { FriendImage } from "@/components/lms/Friends";
 import { Loading } from "@/components/lms/Loading";
 import { AllStudentsPanel } from "@/components/portal/AllStudentsPanel";
 import { DeadlineList } from "@/components/portal/DeadlineList";
@@ -119,13 +120,9 @@ export default function TeacherHomePage() {
   return (
     <>
       <section className="planner space-y-4 p-4 md:p-6">
-        <span
-          aria-hidden
-          className="planner-sticker sticker-sakura -left-3 top-1 size-16"
-        />
-        <span
-          aria-hidden
-          className="planner-sticker sticker-mint left-11 top-0 size-9"
+        <FriendImage
+          name="bunny-babies"
+          className="friend-sway absolute -left-2 -top-1 w-20 md:-left-4 md:-top-3 md:w-28"
         />
         <div className="flex flex-wrap items-center gap-3 pl-16 md:pl-20">
           <h1 className="planner-title">
