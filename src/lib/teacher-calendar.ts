@@ -143,7 +143,12 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
       .select("assignment_id, class_id, student_id")
       .in("assignment_id", assignmentIds)
       .throwOnError(),
-    supabase.from("attempts").select("assignment_id, student_id").in("assignment_id", assignmentIds).throwOnError(),
+    supabase
+      .from("attempts")
+      .select("assignment_id, student_id")
+      .in("assignment_id", assignmentIds)
+      .not("completed_at", "is", null)
+      .throwOnError(),
   ]);
 
   const classById = new Map(classes.map((c) => [c.id, c]));
@@ -242,10 +247,10 @@ export interface HomeworkProgress {
 /** Progress of one homework only, never mixed with other work of the class. */
 export async function loadHomeworkProgress(homework: CalendarHomework): Promise<HomeworkProgress> {
   const supabase = getSupabase();
-  const [{ data: targets }, { data: attempts }, { data: drafts }, { data: students }, { count }, { data: session }] =
+  const [{ data: targets }, { data: attempts }, { data: drafts }, { data: students }, { data: questions }, { data: session }] =
     await Promise.all([
       supabase.from("assignment_targets").select("class_id, student_id").eq("assignment_id", homework.id).throwOnError(),
-      supabase.from("attempts").select("student_id, answers, score, override_score, submitted_at").eq("assignment_id", homework.id).throwOnError(),
+      supabase.from("attempts").select("student_id, score, max_score, override_score, completed_at").eq("assignment_id", homework.id).throwOnError(),
       supabase.from("attempt_drafts").select("student_id, answers").eq("assignment_id", homework.id).throwOnError(),
       supabase
         .from("profiles")
@@ -255,7 +260,8 @@ export async function loadHomeworkProgress(homework: CalendarHomework): Promise<
         .throwOnError(),
       supabase
         .from("assignment_questions")
-        .select("question_id", { count: "exact", head: true })
+        // A workbook question is worth one point per box; a single question has no points field.
+        .select("points:snapshot->points")
         .eq("assignment_id", homework.id)
         .throwOnError(),
       homework.classSessionId
@@ -269,20 +275,27 @@ export async function loadHomeworkProgress(homework: CalendarHomework): Promise<
     ]);
 
   const attemptOf = new Map(attempts.map((a) => [a.student_id, a]));
+  const total = questions.reduce((sum, q) => sum + (typeof q.points === "number" ? q.points : 1), 0);
   const draftOf = new Map(drafts.map((d) => [d.student_id, d]));
   return {
     linkedSession: session ? { lesson: session.lesson, sessionNo: session.session_no } : null,
     students: assignmentRecipients(targets, students).map((s) => {
       const attempt = attemptOf.get(s.id);
-      const answers = AnswersSchema.safeParse((attempt ?? draftOf.get(s.id))?.answers);
+      const draft = AnswersSchema.safeParse(draftOf.get(s.id)?.answers);
       return {
         id: s.id,
         name: s.full_name || s.email,
-        submittedAt: attempt?.submitted_at ?? null,
+        submittedAt: attempt?.completed_at ?? null,
         work: workProgress({
-          total: count ?? 0,
-          answers: answers.success ? answers.data : null,
-          score: attempt ? effectiveScore(attempt) : null,
+          total,
+          attempt: attempt
+            ? {
+                answered: attempt.max_score,
+                correct: effectiveScore(attempt),
+                completed: attempt.completed_at !== null,
+              }
+            : null,
+          draft: draft.success ? draft.data : null,
         }),
       };
     }),

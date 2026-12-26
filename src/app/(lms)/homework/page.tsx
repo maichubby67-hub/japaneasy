@@ -18,7 +18,12 @@ async function loadHomework(studentId: string) {
   // RLS returns only published assignments targeted at this student or their class.
   const [{ data: assignments }, { data: attempts }] = await Promise.all([
     supabase.from("assignments").select("id, title, lesson, due_at").order("due_at").throwOnError(),
-    supabase.from("attempts").select("assignment_id").eq("student_id", studentId).throwOnError(),
+    supabase
+      .from("attempts")
+      .select("assignment_id")
+      .eq("student_id", studentId)
+      .not("completed_at", "is", null)
+      .throwOnError(),
   ]);
   const done = new Set(attempts.map((a) => a.assignment_id));
   const now = new Date();

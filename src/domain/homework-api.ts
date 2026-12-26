@@ -1,22 +1,29 @@
 // Contract between the browser and the `homework` Edge Function.
 import { z } from "zod";
 import type { GradeResult } from "./grading";
-import { AnswersSchema } from "./schemas";
+import type { HomeworkExercise } from "./homework-exercises";
+import { SubmitAttemptSchema } from "./schemas";
 import type { PublicQuestion } from "./types";
 
 export const HomeworkRequestSchema = z.discriminatedUnion("action", [
-  /** Questions of an assignment, without their answers. */
+  /** Questions of an assignment, without the answers of what is not submitted yet. */
   z.object({ action: z.literal("load"), assignmentId: z.uuid() }),
-  /** Grade once, store the attempt, then return the correct answers. */
-  z.object({ action: z.literal("submit"), assignmentId: z.uuid(), answers: AnswersSchema }),
+  /** Grade one exercise (or the single questions) once, store it, then return the correct answers. */
+  SubmitAttemptSchema.extend({ action: z.literal("submit") }),
 ]);
-export type HomeworkRequest = z.infer<typeof HomeworkRequestSchema>;
+export type HomeworkRequest = z.input<typeof HomeworkRequestSchema>;
 
 export interface LoadHomeworkResponse {
+  /** Single questions, submitted together. */
   questions: PublicQuestion[];
+  /** Workbook exercises, submitted one by one. */
+  exercises: HomeworkExercise[];
 }
 export interface SubmitHomeworkResponse {
   result: GradeResult;
+}
+export interface SubmitExerciseResponse {
+  exercise: HomeworkExercise;
 }
 /** Sent with every non-2xx status. */
 export interface FunctionErrorResponse {

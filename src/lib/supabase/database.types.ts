@@ -556,6 +556,7 @@ export type Database = {
     Functions: {
       is_admin: { Args: never; Returns: boolean };
       is_assigned_to_me: { Args: { p_assignment: string }; Returns: boolean };
+      teaches_class: { Args: { p_class: string }; Returns: boolean };
       class_leaderboard: {
         Args: { p_class: string; p_period: "week" | "month" };
         Returns: { student_id: string; full_name: string; streak_days: number; coins: number; rank: number }[];

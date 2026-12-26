@@ -1,6 +1,6 @@
 import { z } from "zod";
+import { StudentNameSchema } from "@/domain/class-access-api";
 import { CreateClassSchema } from "@/domain/schemas";
-import { exerciseRows, workbookQuestionRows } from "@/lib/exercises";
 import { seedRows } from "@/lib/questions";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -30,6 +30,29 @@ export async function setStudentClass(formData: FormData): Promise<void> {
     .eq("role", "student");
 }
 
+const RenameSchema = z.object({ studentId: z.uuid(), name: StudentNameSchema });
+
+export async function renameStudent(studentId: string, name: string): Promise<boolean> {
+  const parsed = RenameSchema.safeParse({ studentId, name });
+  if (!parsed.success) return false;
+  const { error } = await getSupabase()
+    .from("profiles")
+    .update({ full_name: parsed.data.name })
+    .eq("id", parsed.data.studentId)
+    .eq("role", "student");
+  return !error;
+}
+
+/** The student keeps their work but no longer sees the class; the enrollment row stays as history. */
+export async function removeFromClass(studentId: string): Promise<boolean> {
+  const { error } = await getSupabase()
+    .from("profiles")
+    .update({ class_id: null })
+    .eq("id", studentId)
+    .eq("role", "student");
+  return !error;
+}
+
 /** Load the lesson content written in the repo into the question bank (idempotent). */
 export async function seedQuestionBank(): Promise<void> {
   const { LESSONS } = await import("@/data/lessons");
@@ -37,29 +60,4 @@ export async function seedQuestionBank(): Promise<void> {
   await supabase
     .from("questions")
     .upsert(seedRows(Object.values(LESSONS)), { onConflict: "source_ref" });
-}
-
-/**
- * Load the lesson homework (src/data/workbooks) into the shared exercise bank.
- * Rows are matched by source_ref, so running it again updates them in place and
- * never touches questions already frozen into an assignment or live session.
- */
-export async function importWorkbooks(): Promise<void> {
-  const { WORKBOOKS } = await import("@/data/workbooks");
-  const supabase = getSupabase();
-  const { data: exercises, error } = await supabase
-    .from("exercises")
-    .upsert(exerciseRows(WORKBOOKS), { onConflict: "source_ref" })
-    .select("id, source_ref");
-  if (error) {
-    console.error("importWorkbooks: exercises failed", { code: error.code, message: error.message });
-    return;
-  }
-  const idByRef = new Map(exercises.map((e) => [e.source_ref, e.id]));
-  const { error: questionError } = await supabase
-    .from("questions")
-    .upsert(workbookQuestionRows(WORKBOOKS, idByRef), { onConflict: "source_ref" });
-  if (questionError) {
-    console.error("importWorkbooks: questions failed", { code: questionError.code, message: questionError.message });
-  }
 }

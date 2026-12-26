@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { LOGIN_ERROR_PARAM, ROUTES } from "@/constants/routes";
+import { rememberedClassCode } from "@/lib/class-access";
 import { homeFor, viewerQuery, type ViewerState } from "@/lib/viewer";
 import { AppShell } from "./AppShell";
 import { Loading } from "./Loading";
@@ -12,6 +13,9 @@ type Area = "teacher" | "student";
 
 /** Where to send someone who does not belong in this area; null when they do. */
 function redirectFor(viewer: ViewerState, area: Area): string | null {
+  // Signed out, or the teacher removed this device: pick a name again.
+  const classCode = viewer.state !== "ok" && area === "student" ? rememberedClassCode() : null;
+  if (classCode) return ROUTES.classEntry(classCode);
   if (viewer.state === "signed_out") return ROUTES.login;
   if (viewer.state === "no_profile") return `${ROUTES.login}?${LOGIN_ERROR_PARAM}=no_profile`;
   const isTeacher = viewer.profile.role === "admin";

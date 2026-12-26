@@ -10,7 +10,7 @@ import { ROUTES } from "@/constants/routes";
 import { JLPT_LEVELS } from "@/domain/workbook";
 import { loadExerciseBank, type BankLesson } from "@/lib/exercise-bank";
 
-function PartCard({ part }: { part: BankLesson["parts"][number] }) {
+function PartCard({ lesson, part }: { lesson: number; part: BankLesson["parts"][number] }) {
   const questions = part.exercises.reduce((sum, e) => sum + e.questions, 0);
   return (
     <details className="group rounded-2xl border-[1.5px] border-[color:var(--line)] px-4 py-2 open:pb-3">
@@ -29,6 +29,12 @@ function PartCard({ part }: { part: BankLesson["parts"][number] }) {
           className="pill bg-surface text-sm"
         >
           {BANK.open}
+        </Link>
+        <Link
+          href={ROUTES.teacherNewAssignmentForPart(lesson, part.id)}
+          className="pill bg-primary text-sm"
+        >
+          {BANK.assign}
         </Link>
       </summary>
       <ul className="mt-2">
@@ -117,6 +123,7 @@ export default function ExerciseBankPage() {
         {current.parts.map((part) => (
           <PartCard
             key={part.id}
+            lesson={current.lesson}
             part={part}
           />
         ))}

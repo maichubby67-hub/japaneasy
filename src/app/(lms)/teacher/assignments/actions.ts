@@ -1,22 +1,29 @@
 import { createAssignmentSchema, OverrideScoreSchema, type CreateAssignmentInput } from "@/domain/schemas";
+import { freezeExercises } from "@/lib/exercise-bank";
 import { rowToQuestion } from "@/lib/questions";
 import { getSupabase } from "@/lib/supabase/client";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false };
 
 /**
- * Publish a homework: freeze the chosen bank questions (with answers) into
- * assignment_questions so later bank edits never change a graded attempt.
+ * Publish a homework: freeze the chosen exercises and questions (with answers)
+ * into assignment_questions so later bank edits never change a graded attempt.
  */
 export async function createAssignment(input: CreateAssignmentInput): Promise<Result<{ id: string }>> {
   const supabase = getSupabase();
   const parsed = createAssignmentSchema().safeParse(input);
   if (!parsed.success) return { ok: false };
-  const { title, lesson, dueAt, classSessionId, questionIds, targets } = parsed.data;
+  const { title, lesson, dueAt, classSessionId, questionIds, exerciseRefs, targets } = parsed.data;
 
   const { data: bank } = await supabase.from("questions").select("*").in("id", questionIds);
   const byId = new Map((bank ?? []).map((row) => [row.id, row]));
   if (byId.size !== new Set(questionIds).size) return { ok: false };
+  const workbookQuestions = await freezeExercises(exerciseRefs).catch((error: unknown) => {
+    console.error("freezeExercises failed", error);
+    return null;
+  });
+  if (!workbookQuestions) return { ok: false };
+  const snapshots = [...workbookQuestions, ...questionIds.map((qid) => rowToQuestion(byId.get(qid)!))];
 
   const { data: assignment, error } = await supabase
     .from("assignments")
@@ -31,11 +38,11 @@ export async function createAssignment(input: CreateAssignmentInput): Promise<Re
     .single();
   if (error || !assignment) return { ok: false };
 
-  const questionRows = questionIds.map((qid, position) => ({
+  const questionRows = snapshots.map((snapshot, position) => ({
     assignment_id: assignment.id,
     position,
-    question_id: qid,
-    snapshot: rowToQuestion(byId.get(qid)!),
+    question_id: snapshot.id,
+    snapshot,
   }));
   const targetRows = targets.map((t) =>
     t.kind === "class"

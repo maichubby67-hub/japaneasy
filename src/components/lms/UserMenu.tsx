@@ -6,13 +6,9 @@ import { useState } from "react";
 import { LMS } from "@/constants/labels.vi";
 import type { NavLink } from "@/lib/nav";
 import { PalettePicker } from "../exams/PalettePicker";
-import { getSupabase } from "@/lib/supabase/client";
+import { signOut } from "@/lib/class-access";
 
-/** RoleGate sends the user to the login page once the session is gone. */
-async function signOut() {
-  await getSupabase().auth.signOut();
-}
-
+/** RoleGate sends the user to the class link or the login page once the session is gone. */
 export function SignOutButton({ className = "" }: { className?: string }) {
   return (
     <form action={signOut}>

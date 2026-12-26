@@ -39,6 +39,15 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 export const WORKBOOK_KANJI_PART = "kj";
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
+// Entering a class by picking a name (no email)
+export const CLASS_CODE_LENGTH = 12;
+/** Students without an email get an address here that can never receive mail (RFC 2606). */
+export const STUDENT_EMAIL_DOMAIN = "hocvien.invalid";
+export const MAX_NAMES_PER_ADD = 40;
+export const DEVICE_LABEL_MAX_LENGTH = 60;
+/** localStorage key: class link this browser last entered with, to come back to it. */
+export const CLASS_CODE_STORAGE_KEY = "japaneasy.class-code";
+
 // PDF import
 export const PDF_MAX_MB = 30;
 export const BYTES_PER_MB = 1024 * 1024;

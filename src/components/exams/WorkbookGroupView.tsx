@@ -25,7 +25,11 @@ export interface GroupViewProps {
   locked: boolean;
   onAnswer: (itemId: string, answer: WorkbookAnswer) => void;
   onSubmit: () => void;
-  onRetake: () => void;
+  /** Left out when the first submission is the one that counts. */
+  onRetake?: () => void;
+  submitting?: boolean;
+  /** Why the last submission did not go through. */
+  problem?: string | null;
 }
 
 const FIELD = "field min-w-0 px-3 py-1.5 text-xl leading-normal disabled:opacity-100";
@@ -316,7 +320,7 @@ function ConjugationTable({ group, numberOf, answers, locked, onAnswer }: GroupV
 
 /** One exercise with its own submit: header, items, then submit or the result. */
 export function WorkbookGroupView(props: GroupViewProps) {
-  const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake } = props;
+  const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake, submitting = false, problem } = props;
   const isTable = group.items.every((i) => i.kind === "table");
   const answered = group.items.filter((item) => isItemAnswered(item, answers[item.id])).length;
   const total = group.items.length;
@@ -325,7 +329,7 @@ export function WorkbookGroupView(props: GroupViewProps) {
   return (
     <section
       id={group.id}
-      className="panel scroll-mt-4 overflow-hidden"
+      className="panel scroll-mt-24 overflow-hidden"
     >
       <header className="space-y-3 border-b border-[color:var(--line)] bg-[color:var(--petal)]/40 p-4 md:p-5">
         <h2 className="font-head text-fluid-h2">{group.title}</h2>
@@ -411,33 +415,36 @@ export function WorkbookGroupView(props: GroupViewProps) {
               )}
               {EXAM.exerciseScore(grade.score, grade.maxScore, percentScore(grade.score, grade.maxScore))}
             </span>
-            <button
-              type="button"
-              className="pill bg-surface"
-              onClick={onRetake}
-            >
-              <RotateCcw
-                aria-hidden
-                size={18}
-              />
-              {EXAM.retakeExercise}
-            </button>
+            {onRetake && (
+              <button
+                type="button"
+                className="pill bg-surface"
+                onClick={onRetake}
+              >
+                <RotateCcw
+                  aria-hidden
+                  size={18}
+                />
+                {EXAM.retakeExercise}
+              </button>
+            )}
           </>
         ) : (
           <>
             <button
               type="button"
               className="pill bg-primary"
-              disabled={answered < total}
+              disabled={answered < total || submitting}
               onClick={onSubmit}
             >
               <Send
                 aria-hidden
                 size={18}
               />
-              {EXAM.submitExercise}
+              {submitting ? EXAM.submitting : EXAM.submitExercise}
             </button>
             <span className="text-muted">{EXAM.answeredCount(answered, total)}</span>
+            {problem && <span role="alert">{problem}</span>}
           </>
         )}
       </footer>

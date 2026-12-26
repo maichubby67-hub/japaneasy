@@ -75,24 +75,35 @@ export function createAssignmentSchema(now: () => Date = () => new Date()) {
     }),
     /** Teaching session this homework belongs to, if any. */
     classSessionId: z.uuid().nullable().default(null),
-    questionIds: z.array(z.uuid()).min(1),
+    /** Single bank questions. */
+    questionIds: z.array(z.uuid()),
+    /** Whole workbook exercises by their source_ref, e.g. "bai-26/rb/26-RB1". */
+    exerciseRefs: z.array(NonEmpty).default([]),
     targets: z.array(AssignmentTargetSchema).min(1),
+  }).refine((a) => a.questionIds.length + a.exerciseRefs.length > 0, {
+    message: "nothing to assign",
+    path: ["questionIds"],
   });
 }
 export type CreateAssignmentInput = z.input<ReturnType<typeof createAssignmentSchema>>;
 
-/** Student answers keyed by question id: choice index, typed text, or blank. */
-export const AnswersSchema = z.record(z.string(), z.union([z.number().int(), z.string(), z.null()]));
+/** Student answers keyed by question id: choice index, typed text, one text per box, or blank. */
+export const AnswersSchema = z.record(
+  z.string(),
+  z.union([z.number().int(), z.string(), z.array(z.string()), z.null()]),
+);
 
 /** A student's homework submission; keys are question ids. */
 export const SubmitAttemptSchema = z.object({
   assignmentId: z.uuid(),
+  /** The workbook exercise being submitted; null = the single questions. */
+  exerciseId: z.uuid().nullable().default(null),
   answers: AnswersSchema,
 });
-export type SubmitAttemptInput = z.infer<typeof SubmitAttemptSchema>;
+export type SubmitAttemptInput = z.input<typeof SubmitAttemptSchema>;
 
-/** Autosaved, unsubmitted answers (same shape as a submission). */
-export const SaveDraftSchema = SubmitAttemptSchema;
+/** Autosaved, unsubmitted answers of the whole homework. */
+export const SaveDraftSchema = SubmitAttemptSchema.omit({ exerciseId: true });
 export type SaveDraftInput = z.infer<typeof SaveDraftSchema>;
 
 /** Magic-link sign-in form. Full name is only used on first sign-up. */
@@ -114,7 +125,7 @@ export type StartImportInput = z.infer<typeof StartImportSchema>;
 
 export const DraftListSchema = z.array(DraftQuestionSchema);
 
-/** A question frozen into an assignment (answers included; server-only). */
+/** A single question frozen into an assignment (answers included; server-only). */
 export const SnapshotQuestionSchema = z.discriminatedUnion("kind", [
   z.object({
     id: z.string(),

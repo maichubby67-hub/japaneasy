@@ -69,7 +69,10 @@ export function ShellHeader({ role, displayName }: Props) {
       <div className="flex items-center justify-self-end gap-3">
         <div className="hidden items-center gap-3 xl:flex">
           <PalettePicker />
-          <span className="hidden max-w-32 truncate rounded-full bg-surface/80 px-3 py-1 text-sm font-bold 2xl:inline">
+          {/* Students always see whose name this browser entered with. */}
+          <span
+            className={`max-w-40 truncate rounded-full bg-surface/80 px-3 py-1 text-sm font-bold ${role === "student" ? "" : "hidden 2xl:inline"}`}
+          >
             {displayName}
           </span>
           <SignOutButton />
