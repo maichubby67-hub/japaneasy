@@ -10,6 +10,7 @@ import { EXAM } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { UsernameSchema } from "@/domain/exams";
 import { signIn, signOut, useExamStore, type ExamStoreState } from "@/lib/exam-store";
+import { Loading } from "../lms/Loading";
 import { Mascot } from "../Mascot";
 import { PalettePicker } from "./PalettePicker";
 
@@ -86,16 +87,7 @@ export function ExamGate({
   children: (state: ExamStoreState & { username: string }) => React.ReactNode;
 }) {
   const state = useExamStore();
-  if (!state) {
-    return (
-      <p
-        role="status"
-        className="sticker p-6 font-bold"
-      >
-        {EXAM.loading}
-      </p>
-    );
-  }
+  if (!state) return <Loading />;
   if (!state.username) return <UsernameForm />;
 
   const { username } = state;

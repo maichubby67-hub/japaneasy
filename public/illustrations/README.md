@@ -32,3 +32,11 @@ house-on-the-meadow picture, with its grass continued downwards.
 | `train-cat.webp` | Assignments |
 | `unicorn.webp` | Bottom of every page |
 | `witch-cat.webp` | Assignments |
+
+| File (`loading/`) | Used on |
+| --- | --- |
+| `bike-bunny.webp` | Loading screen (`src/components/lms/Loading.tsx`) |
+
+`bike-bunny.webp` joins two of the owner's pictures: the white rabbit's head on
+the pink rider and tricycle of `scooter-cat`, mirrored to ride to the right. The
+wheels are cut out so that CSS can turn the spokes behind them.

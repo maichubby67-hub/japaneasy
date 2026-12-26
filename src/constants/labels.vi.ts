@@ -102,6 +102,7 @@ export const L = {
 /** Labels for the real (Supabase-backed) LMS pages. */
 export const LMS = {
   loading: "Đang tải…",
+  loadingTiles: ["あ", "字", "?"],
   notConfigured: "Chưa kết nối Supabase",
   notConfiguredBody:
     "Bản web này được tạo mà thiếu NEXT_PUBLIC_SUPABASE_URL hoặc NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (xem .github/workflows/deploy.yml).",
@@ -293,7 +294,6 @@ export const EXAM = {
   usernamePlaceholder: "Ví dụ: lan.nguyen",
   usernameLength: (min: number, max: number) => `Tên đăng nhập dài từ ${min} đến ${max} ký tự.`,
   enter: "Vào làm đề",
-  loading: "Đang tải…",
   signedInAs: (name: string) => `Đang đăng nhập: ${name}`,
   paletteLabel: "Bảng màu",
   paletteNames: {

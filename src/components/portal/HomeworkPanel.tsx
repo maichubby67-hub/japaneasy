@@ -25,7 +25,7 @@ export function HomeworkPanel({ homework, onShowAll }: { homework: CalendarHomew
     queryKey: ["calendar", "homework", homework.id],
     queryFn: () => loadHomeworkProgress(homework),
   });
-  if (!data) return <Loading />;
+  if (!data) return <Loading compact />;
 
   const { linkedSession, students } = data;
   const missing = students.filter((s) => s.work.status !== "submitted");

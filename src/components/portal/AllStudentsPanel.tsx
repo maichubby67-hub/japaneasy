@@ -17,7 +17,7 @@ export function AllStudentsPanel({ week }: { week: CalendarWeek }) {
     queryFn: () => loadAllStudents(classes, nearest),
     placeholderData: keepPreviousData,
   });
-  if (!students) return <Loading />;
+  if (!students) return <Loading compact />;
 
   const current = students.flatMap((s) => (s.current ? [s.current] : []));
   const missing = current.filter((c) => c.student.work.status !== "submitted");
