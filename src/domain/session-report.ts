@@ -7,7 +7,7 @@ import { correctAnswerText } from "./grading";
 import { sharePercent, type WorkProgress } from "./progress";
 import type { SnapshotQuestionSchema } from "./schemas";
 import type { WorkbookQuestion } from "./homework-exercises";
-import { blankKeyText, itemBlanks, type WorkbookAnswer, type WorkbookItem } from "./workbook";
+import { blankKeyText, isBlankCorrect, itemBlanks, type WorkbookAnswer, type WorkbookItem } from "./workbook";
 
 export type AssignedQuestion = z.infer<typeof SnapshotQuestionSchema> | WorkbookQuestion;
 
@@ -155,7 +155,7 @@ export function studentWorks(
 /** The questions most students got wrong, worst first. */
 export function hardQuestions(homework: readonly HomeworkReport[]) {
   return homework
-    .flatMap((h) => h.questions)
+    .flatMap((h) => h.questions.map((q) => ({ ...q, homeworkId: h.id })))
     .filter((q) => q.wrongStudents > 0)
     .sort((a, b) => b.wrongStudents - a.wrongStudents)
     .slice(0, HARD_QUESTIONS_SHOWN);
@@ -186,6 +186,13 @@ function itemTexts(item: WorkbookItem, answer: WorkbookAnswer): { given: string[
     };
   }
   return { given: Array.isArray(answer) ? answer : [], key: itemBlanks(item).map(blankKeyText) };
+}
+
+/** Which answer boxes are right, in the same order as `answerTexts`; null when the question is graded as a whole. */
+export function boxResults(question: AssignedQuestion, answer: WorkbookAnswer): boolean[] | null {
+  if (question.kind !== "workbook" || question.item.kind === "choice") return null;
+  const given = Array.isArray(answer) ? answer : [];
+  return itemBlanks(question.item).map((blank, i) => isBlankCorrect(blank, given[i]));
 }
 
 /** A submitted answer and its key as text, one entry per answer box. */

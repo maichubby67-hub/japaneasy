@@ -4,6 +4,7 @@ import { WorkbookQuestionSchema } from "@/domain/homework-exercises";
 import { AnswersSchema, SnapshotQuestionSchema } from "@/domain/schemas";
 import {
   answerTexts,
+  boxResults,
   buildHomeworkReport,
   canFreeze,
   isEnrolledAt,
@@ -338,4 +339,60 @@ export async function loadStudentAnswers(studentId: string, homeworkIds: string[
     if (!attempt || !old) return [];
     return row(AnswersSchema.safeParse(attempt.answers).data?.[question.id], old.correct, attempt.submitted_at);
   });
+}
+
+export interface WrongAnswer {
+  studentId: string;
+  /** One entry per answer box. */
+  boxes: { text: string; isRight: boolean }[];
+}
+
+/** Everyone who got one question wrong up to the cutoff, with what they wrote. */
+export async function loadWrongAnswers(
+  homeworkId: string,
+  questionId: string,
+  cutoff: number,
+): Promise<{ key: string[]; wrong: WrongAnswer[] }> {
+  const supabase = getSupabase();
+  const [{ data: assigned }, { data: answers }, { data: attempts }] = await Promise.all([
+    supabase
+      .from("assignment_questions")
+      .select("snapshot")
+      .eq("assignment_id", homeworkId)
+      .eq("snapshot->>id", questionId)
+      .single()
+      .throwOnError(),
+    supabase
+      .from("student_answers")
+      .select("student_id, answer, score, max_score, submitted_at")
+      .match({ assignment_id: homeworkId, question_id: questionId })
+      .throwOnError(),
+    supabase
+      .from("attempts")
+      .select("student_id, answers, results, submitted_at")
+      .eq("assignment_id", homeworkId)
+      .throwOnError(),
+  ]);
+  const question = AssignedQuestionSchema.parse(assigned.snapshot);
+  const stored = answers.map((a) => ({
+    studentId: a.student_id,
+    answer: a.answer as unknown,
+    isRight: a.score === a.max_score,
+    submittedAt: a.submitted_at,
+  }));
+  const old = attempts.flatMap((a) => {
+    const result = OldResultsSchema.parse(a.results).find((r) => r.id === questionId);
+    if (!result || stored.some((s) => s.studentId === a.student_id)) return [];
+    const answer: unknown = AnswersSchema.safeParse(a.answers).data?.[questionId];
+    return [{ studentId: a.student_id, answer, isRight: result.correct, submittedAt: a.submitted_at }];
+  });
+  const wrong = [...stored, ...old]
+    .filter((a) => !a.isRight && new Date(a.submittedAt).getTime() <= cutoff)
+    .map(({ studentId, answer }) => {
+      const parsed = AnswersSchema.safeParse({ [questionId]: answer }).data?.[questionId] ?? null;
+      const results = boxResults(question, parsed);
+      const { given } = answerTexts(question, parsed);
+      return { studentId, boxes: given.map((text, i) => ({ text, isRight: results?.[i] ?? false })) };
+    });
+  return { key: answerTexts(question, null).key, wrong };
 }
