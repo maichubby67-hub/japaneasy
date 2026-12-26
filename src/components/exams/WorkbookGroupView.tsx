@@ -158,8 +158,8 @@ export function ItemCard({
                 onClick={() => onAnswer(i)}
                 className={`choice text-lg leading-loose ${tone}`}
               >
-                {tally && <span className="float-right pl-3 font-bold">{tally[i]}</span>}
                 {String.fromCharCode(65 + i)}. <JaText text={c} />
+                {tally && <span className="ml-4 font-bold">{tally[i]}</span>}
               </button>
             );
           })}

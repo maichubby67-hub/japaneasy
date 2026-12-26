@@ -44,7 +44,7 @@ export function ClassPanel({ students, connected, answers, revealed }: Props) {
   const right = answers.filter(isRight).length;
 
   return (
-    <aside className="panel flex min-h-0 flex-col gap-3 p-4">
+    <aside className="panel flex max-h-full min-h-0 flex-col gap-3 p-4">
       <div className="flex items-baseline gap-3">
         <strong
           aria-live="polite"
@@ -67,7 +67,7 @@ export function ClassPanel({ students, connected, answers, revealed }: Props) {
       </div>
       <ul
         aria-label={LIVE.students}
-        className="group grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto data-[compact=true]:gap-1.5"
+        className="group grid min-h-0 auto-rows-min grid-cols-2 gap-2 overflow-y-auto data-[compact=true]:gap-1.5"
         data-compact={students.length >= LIVE_COMPACT_FROM}
       >
         {students.map(({ id, name }) => {

@@ -96,49 +96,49 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
       exitHref={ROUTES.teacher}
       fitScreen
       status={
-        <span className="flex shrink-0 items-center gap-2 text-lg">
-          {!isListening && (
-            <WifiOff
-              aria-label={LIVE.reconnecting}
+        <>
+          <span className="flex shrink-0 items-center gap-2 text-lg">
+            {!isListening && (
+              <WifiOff
+                aria-label={LIVE.reconnecting}
+                size={20}
+              />
+            )}
+            <Users
+              aria-hidden
               size={20}
             />
+            {LIVE.online(info.students.filter((s) => connected.includes(s.id)).length, info.students.length)}
+          </span>
+          <ol
+            ref={stripRef}
+            aria-label={LIVE.questionStrip}
+            className="flex min-w-0 max-w-full gap-1.5 overflow-x-auto p-1"
+          >
+            {questions.map((q, i) => (
+              <li key={q.id}>
+                <button
+                  type="button"
+                  aria-label={LIVE.jumpTo(i + 1)}
+                  aria-current={q.id === shownId ? "step" : undefined}
+                  disabled={q.state !== "pending" || room.status === "paused"}
+                  className={`grid size-9 place-items-center rounded-full border-[1.5px] font-bold disabled:text-muted ${STRIP_TONE[q.state]} ${q.id === shownId ? "border-[color:var(--pick-line)] ring-2 ring-[color:var(--pick-line)]" : "border-[color:var(--line-strong)]"}`}
+                  onClick={() => setPickedId(q.id)}
+                >
+                  {i + 1}
+                </button>
+              </li>
+            ))}
+          </ol>
+          {room.status === "paused" && (
+            <strong className="chip bg-[color:var(--pick)]">{LIVE.paused}</strong>
           )}
-          <Users
-            aria-hidden
-            size={20}
-          />
-          {LIVE.online(info.students.filter((s) => connected.includes(s.id)).length, info.students.length)}
-        </span>
+        </>
       }
     >
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24%)] lg:grid-rows-1">
-        <section className="panel flex min-h-0 flex-col gap-3 p-4 md:p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="mr-auto font-head text-2xl font-bold">
-              {room.status === "paused" ? LIVE.paused : LIVE.questionOf(position + 1, questions.length)}
-            </h2>
-            <ol
-              ref={stripRef}
-              aria-label={LIVE.questionStrip}
-              className="flex max-w-full gap-1.5 overflow-x-auto p-1"
-            >
-              {questions.map((q, i) => (
-                <li key={q.id}>
-                  <button
-                    type="button"
-                    aria-label={LIVE.jumpTo(i + 1)}
-                    aria-current={q.id === shownId ? "step" : undefined}
-                    disabled={q.state !== "pending" || room.status === "paused"}
-                    className={`grid size-9 place-items-center rounded-full border-[1.5px] font-bold disabled:text-muted ${STRIP_TONE[q.state]} ${q.id === shownId ? "border-[color:var(--pick-line)] ring-2 ring-[color:var(--pick-line)]" : "border-[color:var(--line-strong)]"}`}
-                    onClick={() => setPickedId(q.id)}
-                  >
-                    {i + 1}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto lg:[zoom:1.35] 2xl:[zoom:2.1]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 items-start gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24%)] lg:grid-rows-1">
+        <section className="panel flex max-h-full min-h-0 flex-col gap-3 p-4 md:p-5">
+          <div className="min-h-0 overflow-y-auto lg:[zoom:1.35] 2xl:[zoom:2.1]">
             {content && (
               <LiveQuestion
                 key={shownId}
@@ -209,7 +209,7 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
                 {canEnd && (
                   <button
                     type="button"
-                    className="pill ml-auto bg-surface"
+                    className="pill bg-surface"
                     onClick={() => setIsEnding(true)}
                   >
                     <Square

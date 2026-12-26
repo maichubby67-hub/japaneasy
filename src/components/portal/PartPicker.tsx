@@ -35,8 +35,8 @@ export function PartPicker({ part, picked, onChange }: Props) {
           className="size-5"
           onChange={(e) => toggle(ids, e.target.checked)}
         />
-        <span className="min-w-0 flex-1 font-bold">{part.title}</span>
-        <span className="text-sm text-muted">{BANK.pickedOf(own.length, ids.length)}</span>
+        <span className="min-w-0 font-bold">{part.title}</span>
+        <span className="shrink-0 text-sm text-muted">{BANK.pickedOf(own.length, ids.length)}</span>
       </summary>
       <ul className="pl-8">
         {part.exercises.map((e) => (
@@ -48,7 +48,7 @@ export function PartPicker({ part, picked, onChange }: Props) {
                 className="size-5"
                 onChange={(event) => toggle([e.id], event.target.checked)}
               />
-              <span className="min-w-0 flex-1">{e.title}</span>
+              <span className="min-w-0">{e.title}</span>
               <span className="shrink-0 text-sm text-muted">{BANK.questionCount(e.questions)}</span>
             </label>
           </li>
