@@ -1,45 +1,75 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Loading } from "@/components/lms/Loading";
-import { LMS } from "@/constants/labels.vi";
-import { LOGIN_ERROR_PARAM } from "@/constants/routes";
-import { describeLinkError } from "@/lib/auth-errors";
+import { TEACHER_ENTRY } from "@/constants/labels.vi";
+import { ROUTES } from "@/constants/routes";
+import { parseTeacherLink } from "@/domain/teacher-link";
+import { enterAsTeacher, type TeacherEntry } from "@/lib/teacher-access";
 import { homeFor, viewerQuery } from "@/lib/viewer";
-import { LoginForm } from "./LoginForm";
 
+type LinkState = "none" | "entering" | Exclude<TeacherEntry, "ok">;
+
+/**
+ * Signs the browser in when it is opened with the teacher's private link. The
+ * link may also be pasted while this page is open, which only changes the hash.
+ */
+function useTeacherLink(): LinkState {
+  const queryClient = useQueryClient();
+  const [state, setState] = useState<LinkState>("none");
+
+  useEffect(() => {
+    async function tryLink() {
+      const link = parseTeacherLink(window.location.hash);
+      if (!link) return;
+      // The address may be on a projector: take the key out of sight first.
+      window.history.replaceState(null, "", window.location.pathname);
+      setState("entering");
+      const result = await enterAsTeacher(link);
+      if (result === "ok") await queryClient.resetQueries();
+      setState(result === "ok" ? "none" : result);
+    }
+    void tryLink();
+    const onHashChange = () => void tryLink();
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [queryClient]);
+
+  return state;
+}
+
+/** The teacher's door. There is nothing to type: a known browser goes straight in, a new one needs the private link. */
 export default function LoginPage() {
   const router = useRouter();
-  const linkError = useSearchParams().get(LOGIN_ERROR_PARAM);
+  const link = useTeacherLink();
   const { data: viewer } = useQuery(viewerQuery);
-  const home = viewer?.state === "ok" ? homeFor(viewer.profile) : null;
+  const home = link !== "entering" && viewer?.state === "ok" ? homeFor(viewer.profile) : null;
 
   useEffect(() => {
     if (home) router.replace(home);
   }, [router, home]);
 
-  if (!viewer || home) return <Loading />;
-  const problem =
-    viewer.state === "no_profile"
-      ? `${LMS.authErrors.noProfile} (${viewer.detail})`
-      : linkError
-        ? describeLinkError(linkError)
-        : null;
+  if (!viewer || home || link === "entering") return <Loading />;
+  const message = viewer.state === "no_profile" ? TEACHER_ENTRY.noProfile(viewer.detail) : TEACHER_ENTRY[link];
 
   return (
-    <section className="sticker mx-auto max-w-md space-y-3 p-6">
-      <h1 className="font-head text-2xl font-bold">{LMS.loginTitle}</h1>
-      {problem && (
-        <p
-          role="alert"
-          className="break-words rounded-2xl border-[3px] border-ink bg-bad p-3"
-        >
-          {problem}
-        </p>
-      )}
-      <LoginForm />
+    <section className="panel mx-auto max-w-md space-y-4 p-5 md:p-7">
+      <h1 className="font-head text-2xl font-bold">{TEACHER_ENTRY.title}</h1>
+      <p
+        role={link === "none" ? undefined : "alert"}
+        className="break-words"
+      >
+        {message}
+      </p>
+      <Link
+        href={ROUTES.entry}
+        className="pill bg-primary"
+      >
+        {TEACHER_ENTRY.toStudents}
+      </Link>
     </section>
   );
 }

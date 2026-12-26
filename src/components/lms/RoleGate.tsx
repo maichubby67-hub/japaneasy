@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { LOGIN_ERROR_PARAM, ROUTES } from "@/constants/routes";
+import { ROUTES } from "@/constants/routes";
 import { homeFor, viewerQuery, type ViewerState } from "@/lib/viewer";
 import { AppShell } from "./AppShell";
 import { Loading } from "./Loading";
@@ -14,8 +14,7 @@ type Area = "teacher" | "student";
 function redirectFor(viewer: ViewerState, area: Area): string | null {
   // Signed out, or the teacher removed this device: pick a name again.
   if (viewer.state !== "ok" && area === "student") return ROUTES.entry;
-  if (viewer.state === "signed_out") return ROUTES.login;
-  if (viewer.state === "no_profile") return `${ROUTES.login}?${LOGIN_ERROR_PARAM}=no_profile`;
+  if (viewer.state !== "ok") return ROUTES.login;
   const isTeacher = viewer.profile.role === "admin";
   return isTeacher === (area === "teacher") ? null : homeFor(viewer.profile);
 }

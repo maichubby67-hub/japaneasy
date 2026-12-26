@@ -4,14 +4,11 @@
 import { z } from "zod";
 import {
   ASSIGNMENT_TITLE_MAX_LENGTH,
-  FULL_NAME_MAX_LENGTH,
   MATERIAL_KINDS,
   MATERIAL_TITLE_MAX_LENGTH,
   MAX_CHOICES,
   MIN_CHOICES,
   N4_LAST_LESSON,
-  OTP_MAX_DIGITS,
-  OTP_MIN_DIGITS,
   N5_FIRST_LESSON,
   SESSION_CONTENT_MAX_LENGTH,
   SESSION_NUMBERS,
@@ -106,13 +103,6 @@ export type SubmitAttemptInput = z.input<typeof SubmitAttemptSchema>;
 export const SaveDraftSchema = SubmitAttemptSchema.omit({ exerciseId: true });
 export type SaveDraftInput = z.infer<typeof SaveDraftSchema>;
 
-/** Magic-link sign-in form. Full name is only used on first sign-up. */
-export const LoginSchema = z.object({
-  email: z.email(),
-  fullName: z.string().trim().max(FULL_NAME_MAX_LENGTH).optional(),
-});
-export type LoginInput = z.infer<typeof LoginSchema>;
-
 /** Teacher's PDF upload: where the file landed in Storage plus defaults. */
 export const StartImportSchema = z.object({
   storagePath: z.string().min(1),
@@ -158,17 +148,6 @@ export const OverrideScoreSchema = z.object({
   attemptId: z.uuid(),
   score: z.number().int().nonnegative().nullable(),
 });
-
-/** Second login step: the numeric code from the sign-in email. */
-export const VerifyCodeSchema = z.object({
-  email: z.email(),
-  // Pasted codes may carry spaces, dashes or full-width digits: keep digits only.
-  code: z
-    .string()
-    .transform((v) => v.normalize("NFKC").replace(/\D/gu, ""))
-    .pipe(z.string().regex(new RegExp(`^\\d{${OTP_MIN_DIGITS},${OTP_MAX_DIGITS}}$`))),
-});
-export type VerifyCodeInput = z.infer<typeof VerifyCodeSchema>;
 
 /** Slide or document link shown on a teaching session. */
 export const SessionMaterialSchema = z.object({

@@ -106,38 +106,6 @@ export const LMS = {
   notConfigured: "Chưa kết nối Supabase",
   notConfiguredBody:
     "Bản web này được tạo mà thiếu NEXT_PUBLIC_SUPABASE_URL hoặc NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (xem .github/workflows/deploy.yml).",
-  loginTitle: "Đăng nhập",
-  emailLabel: "Email",
-  fullNameLabel: "Họ tên (chỉ cần lần đầu)",
-  sendLink: "Gửi link đăng nhập",
-  sending: "Đang gửi…",
-  linkSent:
-    "Đã gửi! Mở email (xem cả mục Spam): bấm vào link, hoặc nhập mã trong email vào ô dưới đây. Nếu bạn đang mở trang này trong Messenger hay Zalo, hãy nhập mã thay vì bấm link.",
-  codeLabel: "Mã đăng nhập trong email",
-  verifyCode: "Đăng nhập bằng mã",
-  verifying: "Đang kiểm tra…",
-  loginFailed: "Không gửi được link. Thử lại sau nhé.",
-  invalidEmail: "Email chưa đúng",
-  authErrors: {
-    rateLimit:
-      "Supabase đã chạm giới hạn gửi email miễn phí (vài email mỗi giờ). Đợi khoảng 1 tiếng rồi thử lại, hoặc nối dịch vụ gửi email riêng (SMTP).",
-    notAuthorized:
-      "Email mặc định của Supabase chỉ gửi được tới email của thành viên trong project Supabase. Cần nối dịch vụ gửi email riêng (SMTP) để gửi cho học viên.",
-    emailDisabled: "Đăng nhập bằng email đang bị tắt trong Supabase (Authentication → Sign In / Providers → Email).",
-    signupDisabled: "Supabase đang chặn tạo tài khoản mới (Authentication → Sign In / Providers → Allow new users to sign up).",
-    badKey: "Khoá Supabase của trang web không đúng. Kiểm tra lại NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY trong .github/workflows/deploy.yml.",
-    badUrl: "Không kết nối được Supabase. Kiểm tra mạng rồi thử lại; nếu vẫn lỗi, vào Supabase xem project có đang bị tạm dừng không.",
-    smtp: "Supabase không gửi được email. Kiểm tra cài đặt SMTP trong Supabase.",
-    linkInvalid:
-      "Link đăng nhập đã hết hạn hoặc đã được dùng rồi (mỗi link chỉ dùng được 1 lần). Hãy gửi link mới và bấm vào link trong email mới nhất.",
-    codeInvalid:
-      "Mã không đúng hoặc đã hết hạn. Dùng mã trong email mới nhất (đừng bấm link trong email đó, vì bấm link sẽ dùng mất mã), hoặc gửi lại.",
-    codeFormat: "Hãy nhập đúng dãy số trong email (6 số trở lên).",
-    noProfile:
-      "Bạn đã đăng nhập được, nhưng trang web chưa đọc được hồ sơ của bạn trong Supabase. Cần chạy file SQL cấp quyền (supabase/migrations/20261214010000_grant_api_access.sql).",
-    linkOtherBrowser:
-      "Link đã được mở ở trình duyệt khác với trình duyệt bạn bấm Gửi (ví dụ bấm Gửi trong Messenger nhưng mở link bằng Gmail). Hãy gửi lại rồi nhập mã trong email vào ô đăng nhập bằng mã.",
-  },
   signOut: "Đăng xuất",
   openMenu: "Mở menu",
   closeMenu: "Đóng menu",
@@ -597,6 +565,16 @@ export const ENTRY = {
   tooManyTries: (minutes: number) => `Sai nhiều lần. Đợi ${minutes} phút hoặc xin giáo viên mật mã mới.`,
   nameLocked: "Tên này đang bị khóa. Nhắn giáo viên nhé.",
   failed: "Chưa vào được lớp. Đợi một chút rồi thử lại nhé.",
+} as const;
+
+/** The teacher's door at /login. */
+export const TEACHER_ENTRY = {
+  title: "Trang giáo viên",
+  none: "Mở link riêng của giáo viên để vào.",
+  refused: "Link giáo viên này không còn dùng được.",
+  offline: "Chưa kết nối được. Kiểm tra mạng rồi mở lại link nhé.",
+  noProfile: (detail: string) => `Chưa đọc được hồ sơ giáo viên. Mở lại link riêng nhé. (${detail})`,
+  toStudents: "Vào lớp học",
 } as const;
 
 /** Class roster on the teacher's "Lớp & học viên" page. */

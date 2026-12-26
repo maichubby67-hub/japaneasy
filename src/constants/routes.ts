@@ -1,6 +1,3 @@
-/** Query parameter carrying why a magic link failed back to /login. */
-export const LOGIN_ERROR_PARAM = "error";
-
 /** Query parameter naming the row a detail page shows (static pages cannot have it in the path). */
 export const ID_PARAM = "id";
 
@@ -16,10 +13,8 @@ export const ROUTES = {
   prototype: "/prototype",
   /** Students enter here: class, name, private code. */
   entry: "/",
-  /** The teacher's sign-in, by email. */
+  /** The teacher's door: a known browser goes straight in, a new one needs the private link. */
   login: "/login",
-  authCallback: "/auth/callback",
-  authConfirm: "/auth/confirm",
   teacher: "/teacher",
   teacherClasses: "/teacher/classes",
   teacherExercises: "/teacher/exercises",

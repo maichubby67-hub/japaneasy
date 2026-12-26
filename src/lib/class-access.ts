@@ -51,11 +51,11 @@ export async function enterClass(
   return { ok: true };
 }
 
-/** Sign out. A student who entered by name leaves on this browser only, not on their other devices. */
+/** Sign out on this browser only; other devices stay signed in. */
 export async function signOut(): Promise<void> {
-  const byName = rememberedEntry() !== null;
-  if (byName) await call({ action: "leave" });
-  await getSupabase().auth.signOut({ scope: byName ? "local" : "global" });
+  // A student's device also leaves the teacher's list.
+  if (rememberedEntry()) await call({ action: "leave" });
+  await getSupabase().auth.signOut({ scope: "local" });
 }
 
 export const addStudents = (classId: string, names: string[]) =>
