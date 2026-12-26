@@ -43,7 +43,7 @@ export default function ImportReviewPage() {
       {imp.status === "published" && <p>{LMS.published}</p>}
       {imp.status === "draft" && (
         <>
-          <p>{list.length ? LMS.reviewIntro : LMS.noDrafts}</p>
+          {list.length === 0 && <p>{LMS.noDrafts}</p>}
           <ReviewEditor
             importId={imp.id}
             initialDrafts={list}

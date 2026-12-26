@@ -304,6 +304,17 @@ ruby rt {
   font-weight: 600;
   white-space: nowrap;
 }
+/* Top bar: one plain soft color taken from the palette. */
+.hoa .top-band {
+  background: var(--petal);
+}
+/* The dates of the week on screen, marked like with a highlighter pen. */
+.hoa .week-range {
+  padding: 0.05em 0.45em;
+  border-radius: 0.4em;
+  background: var(--pick);
+  white-space: nowrap;
+}
 /* Mint polka-dot band, like the left strip of the reference picture. */
 .hoa .mint-dots {
   background-color: var(--mint);

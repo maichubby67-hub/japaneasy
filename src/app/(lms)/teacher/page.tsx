@@ -38,7 +38,6 @@ export default function TeacherHomePage() {
   });
   if (!week) return <Loading />;
 
-  const isEmpty = week.sessions.length === 0 && week.homework.length === 0;
   const homework = [...week.homework, ...week.sessions.flatMap((s) => s.homework)];
 
   function showWeekOf(day: IsoDate) {
@@ -111,12 +110,12 @@ export default function TeacherHomePage() {
     <>
       <section className="panel space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="font-head text-fluid-h1">
-              {PORTAL.weekTitle(dayMonth(days[0]), dayMonth(days[DAYS_PER_WEEK - 1]))}
-            </h1>
-            <p className="text-sm text-muted">{isEmpty ? PORTAL.emptyWeek : PORTAL.weekHint}</p>
-          </div>
+          <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-head text-fluid-h1">
+            {PORTAL.weekTitle}
+            <span className="week-range">
+              {PORTAL.weekRange(dayMonth(days[0]), dayMonth(days[DAYS_PER_WEEK - 1]))}
+            </span>
+          </h1>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"

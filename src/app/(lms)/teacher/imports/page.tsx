@@ -35,7 +35,6 @@ export default function ImportsPage() {
     <>
       <section className="sticker space-y-4 p-6">
         <Ribbon n={1}>{LMS.importsTitle}</Ribbon>
-        <p>{LMS.importsIntro}</p>
         <UploadForm />
         <details>
           <summary className="cursor-pointer font-bold">{LMS.importTemplateTitle}</summary>

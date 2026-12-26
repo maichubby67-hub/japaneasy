@@ -106,14 +106,12 @@ export const LMS = {
   notConfiguredBody:
     "Bản web này được tạo mà thiếu NEXT_PUBLIC_SUPABASE_URL hoặc NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (xem .github/workflows/deploy.yml).",
   loginTitle: "Đăng nhập",
-  loginIntro: "Nhập email, hệ thống sẽ gửi cho bạn một đường link đăng nhập.",
   emailLabel: "Email",
   fullNameLabel: "Họ tên (chỉ cần lần đầu)",
   sendLink: "Gửi link đăng nhập",
   sending: "Đang gửi…",
   linkSent:
     "Đã gửi! Mở email (xem cả mục Spam): bấm vào link, hoặc nhập mã trong email vào ô dưới đây. Nếu bạn đang mở trang này trong Messenger hay Zalo, hãy nhập mã thay vì bấm link.",
-  sameEmailHint: "Luôn dùng đúng một email để bài làm và tiến trình của bạn không bị mất.",
   codeLabel: "Mã đăng nhập trong email",
   verifyCode: "Đăng nhập bằng mã",
   verifying: "Đang kiểm tra…",
@@ -192,8 +190,6 @@ export const LMS = {
   seedDone: (n: number) => `Đã nạp ${n} câu hỏi.`,
   // PDF import
   importsTitle: "Nhập câu hỏi từ PDF",
-  importsIntro:
-    "Tải PDF bài tập của bạn lên. File đánh máy theo mẫu sẽ được đọc miễn phí; bản scan sẽ nhờ Claude AI đọc.",
   importTemplateTitle: "Mẫu PDF đánh máy",
   pdfFile: "File PDF",
   importLesson: "Bài số",
@@ -213,7 +209,6 @@ export const LMS = {
   },
   importMethod: { text: "Đọc chữ", ai: "Claude AI" },
   reviewTitle: "Duyệt câu hỏi nháp",
-  reviewIntro: "Sửa, xoá hoặc thêm câu hỏi rồi bấm Xuất bản để đưa vào ngân hàng.",
   reviewCount: (n: number) => `${n} câu hỏi`,
   prompt: "Câu hỏi",
   passage: "Đoạn văn (nếu có)",
@@ -376,8 +371,8 @@ export const EXAM = {
 
 /** Teacher portal: weekly calendar and its detail panels. */
 export const PORTAL = {
-  weekTitle: (from: string, to: string) => `Lịch dạy tuần ${from} – ${to}`,
-  weekHint: "Bấm vào buổi dạy hoặc hạn nộp để xem chi tiết",
+  weekTitle: "Lịch dạy tuần",
+  weekRange: (from: string, to: string) => `${from} – ${to}`,
   previousWeek: "Tuần trước",
   thisWeek: "Tuần này",
   nextWeek: "Tuần sau",
@@ -386,7 +381,6 @@ export const PORTAL = {
   legend: { teaching: "Buổi dạy", due: "Hạn nộp", complete: "Cả lớp đã nộp", overdue: "Quá hạn, còn thiếu" },
   addSession: "Thêm buổi dạy",
   addSessionOn: (day: string) => `Thêm buổi dạy ngày ${day}`,
-  emptyWeek: "Tuần này chưa có buổi dạy hay hạn nộp nào.",
   needClass: "Tạo lớp trước rồi mới thêm được buổi dạy.",
   toClasses: "Tới Lớp & học viên",
   classLesson: (cls: string, lesson: number) => `${cls} · Bài ${lesson}`,
@@ -436,7 +430,6 @@ export const PORTAL = {
   linkedTo: (lesson: number, session: number) => `Gắn với Bài ${lesson}, Buổi ${session}`,
   openAssignment: "Chấm lại và xem bài",
   remind: (n: number) => `Nhắc ${n} học viên`,
-  remindTitle: "Tin nhắn nhắc bài, chép rồi dán vào Messenger hoặc Zalo",
   remindMessage: (names: string, title: string, due: string) =>
     `Chào ${names}! Bạn chưa nộp "${title}", hạn nộp là ${due}. Bạn tranh thủ làm và nộp nhé!`,
   copy: "Chép tin nhắn",

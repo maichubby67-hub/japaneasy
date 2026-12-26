@@ -34,7 +34,6 @@ function ReminderMessage({ homework, missing }: { homework: CalendarHomework; mi
   );
   return (
     <div className="space-y-2 rounded-2xl bg-stripe p-4">
-      <p className="font-bold">{PORTAL.remindTitle}</p>
       <p className="select-all">{message}</p>
       <button
         type="button"

@@ -101,7 +101,7 @@ export function ExamGate({
   const { username } = state;
   return (
     <>
-      <header className="sticker mint-dots flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticker top-band flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link
           href={ROUTES.exams}
           className="flex items-center gap-2 font-head text-xl font-bold"

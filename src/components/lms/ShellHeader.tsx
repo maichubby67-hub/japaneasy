@@ -16,7 +16,7 @@ interface Props {
 /**
  * Phone (< md): back or logo · page title · menu.
  * iPad portrait (md): logo · nav pills · menu.
- * Laptop (xl): logo · nav pills · palettes + sign out, on the mint-dot band of /de-thi.
+ * Laptop (xl): logo · nav pills · palettes + sign out, on the same plain band as /de-thi.
  */
 export function ShellHeader({ role, displayName }: Props) {
   const pathname = usePathname();
@@ -24,7 +24,7 @@ export function ShellHeader({ role, displayName }: Props) {
   const { active, backHref } = navState(links, pathname);
 
   return (
-    <header className="sticker mint-dots sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-5 md:py-3">
+    <header className="sticker top-band sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-5 md:py-3">
       <div className="justify-self-start">
         {backHref ? (
           <Link

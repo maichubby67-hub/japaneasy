@@ -140,7 +140,7 @@ Human-in-the-loop: present the plan or diff first, offer clickable approval opti
 
 ## Design System (Cute Sticker Aesthetic)
 
-Owner decision (2026-12-26): the signed-in pages (teacher portal, homework, login) use the same look as `/de-thi`: `PaletteRoot` with the `hoa-*` palettes, soft thin frames, the mint-dot header band and the palette picker. Calendar and progress colors (`--event-*`, `--bar-*`) mean the same in every palette. The thick-outline sticker rules below now apply only to `/prototype`.
+Owner decision (2026-12-26): the signed-in pages (teacher portal, homework, login) use the same look as `/de-thi`: `PaletteRoot` with the `hoa-*` palettes, soft thin frames, a plain header band (`.top-band`, no dots) and the palette picker. Keep on-screen text minimal: no how-to sentences on teacher or live-class screens. Calendar and progress colors (`--event-*`, `--bar-*`) mean the same in every palette. The thick-outline sticker rules below now apply only to `/prototype`.
 
 The look follows my Canva class slides: cute Japanese sticker style, beige-pink striped backgrounds, rounded hand-drawn frames with thick dark-brown outlines, rounded fonts, and a bunny mascot.
 
