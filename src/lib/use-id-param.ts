@@ -2,7 +2,7 @@
 
 import { notFound, useSearchParams } from "next/navigation";
 import { z } from "zod";
-import { ID_PARAM, LESSON_PARAM } from "@/constants/routes";
+import { ID_PARAM, LESSON_PARAM, PART_PARAM } from "@/constants/routes";
 import { LessonSchema } from "@/domain/schemas";
 
 /** The row a detail page shows, from its URL; anything but a valid id is "not found". */
@@ -22,4 +22,9 @@ export function useOptionalIdParam(): string | null {
 export function useOptionalLessonParam(): number | null {
   const lesson = z.coerce.number().pipe(LessonSchema).safeParse(useSearchParams().get(LESSON_PARAM));
   return lesson.success ? lesson.data : null;
+}
+
+/** The workbook part a homework form was opened with, e.g. "bai-26/rb". */
+export function useOptionalPartParam(): string | null {
+  return useSearchParams().get(PART_PARAM);
 }

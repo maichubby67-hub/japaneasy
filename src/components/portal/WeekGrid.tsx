@@ -24,12 +24,12 @@ const LEGEND = [
 
 /** Decorations only: the same facts are in the text and the accessible name. */
 const TONE_STICKER: Record<DeadlineTone, string> = {
-  due: "sticker-sun",
+  due: "sticker-lavender",
   complete: "sticker-star",
-  overdue: "sticker-sun",
+  overdue: "sticker-lavender",
 };
 function sessionSticker({ level, sessionNo }: CalendarSession) {
-  if (sessionNo !== 1) return "sticker-lemon";
+  if (sessionNo !== 1) return "sticker-blueberry";
   return level === "N4" ? "sticker-sakura" : "sticker-mint";
 }
 

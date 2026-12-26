@@ -12,7 +12,7 @@ import { UsernameSchema } from "@/domain/exams";
 import { signIn, signOut, useExamStore, type ExamStoreState } from "@/lib/exam-store";
 import { Loading } from "../lms/Loading";
 import { Mascot } from "../Mascot";
-import { PalettePicker } from "./PalettePicker";
+import { PaletteButton } from "./PaletteButton";
 
 const LoginFormSchema = z.object({ username: UsernameSchema });
 type LoginFormInput = z.input<typeof LoginFormSchema>;
@@ -93,7 +93,7 @@ export function ExamGate({
   const { username } = state;
   return (
     <>
-      <header className="sticker top-band flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticker top-band flex items-center justify-between gap-3 px-4 py-3">
         <Link
           href={ROUTES.exams}
           className="flex items-center gap-2 font-head text-xl font-bold"
@@ -101,23 +101,24 @@ export function ExamGate({
           <GraduationCap aria-hidden />
           {EXAM.appName}
         </Link>
-        <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <PalettePicker showLabel />
-          <span className="truncate rounded-full bg-surface/80 px-3 py-1 font-bold">{EXAM.signedInAs(username)}</span>
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="truncate font-head text-fluid-h2 font-bold">{username}</span>
           <button
             type="button"
-            className="pill bg-surface text-sm whitespace-nowrap"
+            aria-label={EXAM.signOut}
+            title={EXAM.signOut}
+            className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface"
             onClick={signOut}
           >
             <LogOut
               aria-hidden
               size={18}
             />
-            {EXAM.signOut}
           </button>
         </div>
       </header>
       {children({ ...state, username })}
+      <PaletteButton />
     </>
   );
 }

@@ -18,7 +18,12 @@ async function loadHomework(studentId: string) {
   // RLS returns only published assignments targeted at this student or their class.
   const [{ data: assignments }, { data: attempts }] = await Promise.all([
     supabase.from("assignments").select("id, title, lesson, due_at").order("due_at").throwOnError(),
-    supabase.from("attempts").select("assignment_id").eq("student_id", studentId).throwOnError(),
+    supabase
+      .from("attempts")
+      .select("assignment_id")
+      .eq("student_id", studentId)
+      .not("completed_at", "is", null)
+      .throwOnError(),
   ]);
   const done = new Set(attempts.map((a) => a.assignment_id));
   const now = new Date();
@@ -37,7 +42,7 @@ export default function HomeworkListPage() {
     <section className="sticker space-y-4 p-6">
       <h1 className="font-head text-2xl font-bold">{LMS.homeworkTitle}</h1>
       {items.length === 0 && <p>{LMS.homeworkEmpty}</p>}
-      <ul className="space-y-3">
+      <ul className="grid gap-3 xl:grid-cols-2">
         {items.map((a) => (
           <li key={a.id}>
             <Link
@@ -48,7 +53,11 @@ export default function HomeworkListPage() {
                 {LMS.lessonLabel(a.lesson)}
               </span>
               <span className="font-bold">{a.title}</span>
-              <span className="ml-auto text-sm">{LMS.due(formatDateTime(a.due_at))}</span>
+              <span
+                className={`chip ml-auto ${a.status === "overdue" ? "bg-[color:var(--event-overdue)]" : "bg-[color:var(--event-due)]"}`}
+              >
+                {LMS.due(formatDateTime(a.due_at))}
+              </span>
               <span className={`rounded-full border-[3px] border-ink px-3 text-sm ${STATUS_STYLE[a.status]}`}>
                 {STATUS_LABEL[a.status]}
               </span>

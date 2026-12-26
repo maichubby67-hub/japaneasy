@@ -45,6 +45,7 @@ export default function AssignmentDetailPage() {
   if (data === null) notFound();
   const { assignment, targets, attempts, students } = data;
   const byStudent = new Map(attempts.map((a) => [a.student_id, a]));
+  const submittedCount = attempts.filter((a) => a.completed_at !== null).length;
   const recipients = assignmentRecipients(targets, students);
 
   return (
@@ -60,7 +61,7 @@ export default function AssignmentDetailPage() {
         </Link>
       </div>
       <p className="font-bold">
-        {`${LMS.lessonLabel(assignment.lesson)} · ${LMS.due(formatDateTime(assignment.due_at))} · ${LMS.colSubmitted}: ${LMS.submittedCount(byStudent.size, recipients.length)}`}
+        {`${LMS.lessonLabel(assignment.lesson)} · ${LMS.due(formatDateTime(assignment.due_at))} · ${LMS.colSubmitted}: ${LMS.submittedCount(submittedCount, recipients.length)}`}
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
@@ -81,8 +82,8 @@ export default function AssignmentDetailPage() {
                   className="border-t-2 border-ink"
                 >
                   <td className="py-2 font-bold">{s.full_name || s.email}</td>
-                  <td className="py-2">{attempt ? formatDateTime(attempt.submitted_at) : LMS.notSubmitted}</td>
-                  <td className="py-2">{attempt ? LMS.score(attempt.score, attempt.max_score) : "–"}</td>
+                  <td className="py-2">{attempt?.completed_at ? formatDateTime(attempt.completed_at) : LMS.notSubmitted}</td>
+                  <td className="py-2">{attempt ? LMS.questionsRight(attempt.score, attempt.max_score) : "–"}</td>
                   <td className="py-2">
                     {attempt && (
                       <form

@@ -44,17 +44,20 @@ function Runner({ exam, username }: { exam: Exam; username: string }) {
   return (
     <div className="space-y-5">
       <h1 className="font-head text-fluid-h1 font-bold">{exam.title}</h1>
-      {exam.questions.map((q, i) => (
-        <QuestionCard
-          key={q.id}
-          question={toPublicQuestion(q)}
-          index={i}
-          total={total}
-          answer={answers[q.id] ?? null}
-          onAnswer={(a) => setAnswers((prev) => ({ ...prev, [q.id]: a }))}
-        />
-      ))}
-      <div className="sticker sticky bottom-2 flex flex-wrap items-center gap-3 p-3">
+      <div className="grid gap-4 xl:grid-cols-2">
+        {exam.questions.map((q, i) => (
+          <QuestionCard
+            key={q.id}
+            question={toPublicQuestion(q)}
+            index={i}
+            total={total}
+            answer={answers[q.id] ?? null}
+            onAnswer={(a) => setAnswers((prev) => ({ ...prev, [q.id]: a }))}
+          />
+        ))}
+      </div>
+      {/* Room on the left for the palette button, which floats in that corner. */}
+      <div className="sticker sticky bottom-2 flex flex-wrap items-center gap-3 py-3 pr-3 pl-14">
         <button
           type="button"
           className="pill bg-primary text-lg"

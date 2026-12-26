@@ -1,33 +1,66 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ribbon } from "@/components/Ribbon";
 import { inputClass } from "@/components/lms/fields";
 import { Loading } from "@/components/lms/Loading";
-import { LMS } from "@/constants/labels.vi";
+import { LMS, ROSTER } from "@/constants/labels.vi";
+import { visibleEmail } from "@/domain/class-access";
+import { JLPT_LEVELS, mainClasses } from "@/domain/workbook";
 import { getSupabase } from "@/lib/supabase/client";
-import { createClass, importWorkbooks, seedQuestionBank, setStudentClass } from "./actions";
+import { createClass, seedQuestionBank, setStudentClass } from "./actions";
+import { ClassRoster, type RosterStudent } from "./ClassRoster";
 
 async function loadClassesPage() {
   const supabase = getSupabase();
-  const [{ data: classes }, { data: students }, { count }] = await Promise.all([
-    supabase.from("classes").select("id, name, level").order("created_at").throwOnError(),
+  const [{ data: allClasses }, { data: students }, { data: enrollments }, { data: devices }, { data: pins }, { count }] = await Promise.all([
+    supabase.from("classes").select("id, level").order("created_at").throwOnError(),
     supabase
       .from("profiles")
       .select("id, full_name, email, class_id")
       .eq("role", "student")
       .order("full_name")
       .throwOnError(),
+    supabase.from("class_enrollments").select("class_id, student_id, locked_at").is("left_at", null).throwOnError(),
+    supabase
+      .from("student_devices")
+      .select("class_id, student_id, label, last_seen_at")
+      .is("revoked_at", null)
+      .order("last_seen_at", { ascending: false })
+      .throwOnError(),
+    supabase.from("student_pins").select("student_id, pin").throwOnError(),
     supabase.from("questions").select("id", { count: "exact", head: true }).throwOnError(),
   ]);
-  return { classes, students, questionCount: count ?? 0 };
+  const classes = mainClasses(allClasses);
+  const shownIds = new Set(classes.map((c) => c.id));
+  return {
+    classes: classes.map((c) => ({
+      ...c,
+      students: students.flatMap((s): RosterStudent[] => {
+        const enrollment = enrollments.find((e) => e.class_id === c.id && e.student_id === s.id);
+        if (!enrollment) return [];
+        const own = devices.filter((d) => d.class_id === c.id && d.student_id === s.id);
+        return [
+          {
+            id: s.id,
+            name: s.full_name || s.email,
+            pin: pins.find((p) => p.student_id === s.id)?.pin ?? null,
+            locked: enrollment.locked_at !== null,
+            devices: own.map((d) => d.label || ROSTER.unknownDevice),
+            lastSeen: own[0]?.last_seen_at ?? null,
+          },
+        ];
+      }),
+    })),
+    unassigned: students.filter((s) => s.class_id === null || !shownIds.has(s.class_id)),
+    questionCount: count ?? 0,
+  };
 }
 
 export default function ClassesPage() {
   const queryClient = useQueryClient();
   const { data } = useQuery({ queryKey: ["classes"], queryFn: loadClassesPage });
   if (!data) return <Loading />;
-  const { classes, students, questionCount } = data;
+  const { classes, unassigned, questionCount } = data;
 
   /** Run a write, then show the page with what is now in the database. */
   const withReload = (action: (formData: FormData) => Promise<void>) => async (formData: FormData) => {
@@ -37,129 +70,94 @@ export default function ClassesPage() {
 
   return (
     <>
-      <section className="sticker space-y-4 p-6">
-        <Ribbon n={1}>{LMS.classesTitle}</Ribbon>
-        <ul className="flex flex-wrap gap-2">
-          {classes.map((c) => (
-            <li
-              key={c.id}
-              className="rounded-full border-[3px] border-ink bg-accent px-4 py-1 font-bold"
-            >
-              {`${c.name} · ${c.level}`}
-            </li>
-          ))}
-        </ul>
-        <form
-          action={withReload(createClass)}
-          className="flex flex-wrap items-end gap-3"
-        >
-          <label className="space-y-1">
-            <span className="font-bold">{LMS.className}</span>
-            <input
-              name="name"
-              required
-              className={inputClass}
+      <div className="grid items-start gap-5 xl:grid-cols-2">
+        {JLPT_LEVELS.map(({ level }) => {
+          const cls = classes.find((c) => c.level === level);
+          return cls ? (
+            <ClassRoster
+              key={level}
+              cls={cls}
+              onChanged={() => void queryClient.invalidateQueries()}
             />
-          </label>
-          <label className="space-y-1">
-            <span className="font-bold">{LMS.classLevel}</span>
-            <select
-              name="level"
-              className={inputClass}
+          ) : (
+            <form
+              key={level}
+              action={withReload(createClass)}
+              className="panel p-5"
             >
-              <option value="N5">N5</option>
-              <option value="N4">N4</option>
-            </select>
-          </label>
-          <button
-            type="submit"
-            className="pill bg-primary"
-          >
-            {LMS.addClass}
-          </button>
-        </form>
-      </section>
-
-      <section className="sticker space-y-4 p-6">
-        <Ribbon n={2}>{LMS.studentsTitle}</Ribbon>
-        {students.length === 0 && <p>{LMS.noStudents}</p>}
-        <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left">
-          <thead>
-            <tr>
-              <th className="py-2">{LMS.colName}</th>
-              <th className="py-2">{LMS.colEmail}</th>
-              <th className="py-2">{LMS.colClass}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {students.map((s) => (
-              <tr
-                key={s.id}
-                className="border-t-2 border-ink"
+              <input
+                type="hidden"
+                name="level"
+                value={level}
+              />
+              <button
+                type="submit"
+                className="pill bg-primary"
               >
-                <td className="py-2 font-bold">{s.full_name}</td>
-                <td className="py-2">{s.email}</td>
-                <td className="py-2">
-                  <form
-                    action={withReload(setStudentClass)}
-                    className="flex gap-2"
-                  >
-                    <input
-                      type="hidden"
-                      name="studentId"
-                      value={s.id}
-                    />
-                    <select
-                      // React resets the form after saving but keeps a select's first default; remount it.
-                      key={s.class_id}
-                      name="classId"
-                      defaultValue={s.class_id ?? ""}
-                      aria-label={LMS.colClass}
-                      className={inputClass}
-                    >
-                      <option value="">{LMS.noClass}</option>
-                      {classes.map((c) => (
-                        <option
-                          key={c.id}
-                          value={c.id}
-                        >
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="submit"
-                      className="pill bg-surface text-sm"
-                    >
-                      {LMS.save}
-                    </button>
-                  </form>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        </div>
-      </section>
+                {ROSTER.createClass(level)}
+              </button>
+            </form>
+          );
+        })}
+      </div>
 
-      <section className="sticker space-y-3 p-6">
-        <Ribbon n={3}>{LMS.seedTitle}</Ribbon>
-        <p>{LMS.seedIntro(questionCount)}</p>
+      {unassigned.length > 0 && (
+        <section className="panel space-y-3 p-5">
+          <h2 className="font-head text-fluid-h2">{ROSTER.unassigned}</h2>
+          <ul>
+            {unassigned.map((s) => (
+              <li
+                key={s.id}
+                className="flex flex-wrap items-center gap-3 border-t border-[color:var(--line)] py-2"
+              >
+                <span className="min-w-0 flex-1">
+                  <strong>{s.full_name || s.email}</strong>{" "}
+                  <span className="text-sm text-muted">{visibleEmail(s.email)}</span>
+                </span>
+                <form
+                  action={withReload(setStudentClass)}
+                  className="flex gap-2"
+                >
+                  <input
+                    type="hidden"
+                    name="studentId"
+                    value={s.id}
+                  />
+                  <select
+                    name="classId"
+                    aria-label={LMS.colClass}
+                    className={inputClass}
+                  >
+                    {classes.map((c) => (
+                      <option
+                        key={c.id}
+                        value={c.id}
+                      >
+                        {LMS.classOf(c.level)}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="submit"
+                    className="pill bg-surface text-sm"
+                  >
+                    {LMS.save}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="panel flex flex-wrap items-center justify-between gap-3 p-5">
+        <h2 className="font-bold">{LMS.seedIntro(questionCount)}</h2>
         <form action={withReload(seedQuestionBank)}>
           <button
             type="submit"
-            className="pill bg-accent"
+            className="pill bg-surface text-sm"
           >
             {LMS.seedButton}
-          </button>
-        </form>
-        <form action={withReload(importWorkbooks)}>
-          <button
-            type="submit"
-            className="pill bg-accent"
-          >
-            {LMS.importWorkbooksButton}
           </button>
         </form>
       </section>

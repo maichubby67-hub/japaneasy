@@ -7,16 +7,23 @@ export const ID_PARAM = "id";
 /** Query parameter naming the lesson a page opens on. */
 export const LESSON_PARAM = "bai";
 
+/** Query parameter naming the workbook part a homework form starts with, e.g. "bai-26/rb". */
+export const PART_PARAM = "phan";
+
 const withId = (path: string, id: string) => `${path}?${ID_PARAM}=${encodeURIComponent(id)}`;
 
 export const ROUTES = {
   prototype: "/prototype",
+  /** Students enter here: class, name, private code. */
+  entry: "/",
+  /** The teacher's sign-in, by email. */
   login: "/login",
   authCallback: "/auth/callback",
   authConfirm: "/auth/confirm",
   teacher: "/teacher",
   teacherClasses: "/teacher/classes",
   teacherExercises: "/teacher/exercises",
+  teacherExercisesOf: (lesson: number) => `/teacher/exercises?${LESSON_PARAM}=${lesson}`,
   teacherImports: "/teacher/imports",
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
   teacherAssignments: "/teacher/assignments",
@@ -25,6 +32,8 @@ export const ROUTES = {
   teacherNewAssignmentFor: (sessionId: string) => withId("/teacher/assignments/new", sessionId),
   /** Homework form opened from the exercise bank, on that lesson. */
   teacherNewAssignmentForLesson: (lesson: number) => `/teacher/assignments/new?${LESSON_PARAM}=${lesson}`,
+  teacherNewAssignmentForPart: (lesson: number, partRef: string) =>
+    `/teacher/assignments/new?${LESSON_PARAM}=${lesson}&${PART_PARAM}=${encodeURIComponent(partRef)}`,
   teacherAssignment: (id: string) => withId("/teacher/assignments/detail", id),
   teacherAssignmentPreview: (id: string) => withId("/teacher/assignments/detail/preview", id),
   homework: "/homework",

@@ -7,7 +7,8 @@ import {
   SESSIONS_PER_LESSON,
 } from "@/constants/app";
 import { isAnswered } from "./exams";
-import type { Answer, Attempt, ClassSession, Homework, IsoDate } from "./types";
+import type { Attempt, ClassSession, Homework, IsoDate } from "./types";
+import type { WorkbookAnswer } from "./workbook";
 
 export type Level = "N5" | "N4";
 
@@ -93,25 +94,35 @@ export type WorkStatus = "submitted" | "working" | "not_started";
 /** One student's work on one homework. */
 export interface WorkProgress {
   status: WorkStatus;
-  /** Questions assigned. */
+  /** Answer boxes assigned (a single question is one box). */
   total: number;
-  /** Questions answered so far. */
+  /** Boxes answered so far. */
   answered: number;
-  /** Null until the work is submitted: drafts are not graded. */
+  /** Null until something is submitted: drafts are not graded. */
   correct: number | null;
+}
+
+/** Boxes with something in them: one per question, or one per text of a workbook question. */
+function countAnswered(answers: Record<string, WorkbookAnswer>): number {
+  return Object.values(answers)
+    .flat()
+    .filter(isAnswered).length;
 }
 
 export function workProgress(input: {
   total: number;
-  answers: Record<string, Answer> | null;
-  /** Correct answers of the submission; null while nothing is submitted. */
-  score: number | null;
+  /** What was submitted so far; a homework is submitted exercise by exercise. */
+  attempt: { answered: number; correct: number; completed: boolean } | null;
+  /** Autosaved answers, counted only while nothing is submitted. */
+  draft: Record<string, WorkbookAnswer> | null;
 }): WorkProgress {
-  const answered = Object.values(input.answers ?? {}).filter(isAnswered).length;
-  if (input.score !== null) {
-    return { status: "submitted", total: input.total, answered, correct: input.score };
+  const { total, attempt } = input;
+  if (attempt) {
+    const { answered, correct, completed } = attempt;
+    return { status: completed ? "submitted" : "working", total, answered, correct };
   }
-  return { status: answered > 0 ? "working" : "not_started", total: input.total, answered, correct: null };
+  const answered = countAnswered(input.draft ?? {});
+  return { status: answered > 0 ? "working" : "not_started", total, answered, correct: null };
 }
 
 /** Completion = answered / assigned. */

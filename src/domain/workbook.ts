@@ -450,6 +450,14 @@ export const JLPT_LEVELS = [
 ] as const;
 export type JlptLevel = (typeof JLPT_LEVELS)[number];
 
+/**
+ * The teacher has one class per level. Should the database hold more, the
+ * oldest is the one in use everywhere; the others stay stored but hidden.
+ */
+export function mainClasses<T extends { level: string }>(oldestFirst: readonly T[]): T[] {
+  return JLPT_LEVELS.flatMap(({ level }) => oldestFirst.find((c) => c.level === level) ?? []);
+}
+
 /** Workbooks whose lesson falls in a level's range. */
 export function workbooksForLevel(workbooks: readonly Workbook[], level: JlptLevel): Workbook[] {
   return workbooks.filter((w) => w.lesson >= level.first && w.lesson <= level.last);

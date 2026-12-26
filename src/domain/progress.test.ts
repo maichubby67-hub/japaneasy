@@ -93,9 +93,9 @@ describe("toIsoDate", () => {
 });
 
 describe("one homework", () => {
-  const submitted = workProgress({ total: 4, answers: { a: 0, b: "x", c: 1, d: 2 }, score: 3 });
-  const working = workProgress({ total: 4, answers: { a: 0, b: "", c: null }, score: null });
-  const idle = workProgress({ total: 4, answers: null, score: null });
+  const submitted = workProgress({ total: 4, attempt: { answered: 4, correct: 3, completed: true }, draft: null });
+  const working = workProgress({ total: 4, attempt: null, draft: { a: 0, b: "", c: null } });
+  const idle = workProgress({ total: 4, attempt: null, draft: null });
 
   it("counts choice index 0 as answered and blanks as not", () => {
     expect([submitted.status, working.status, idle.status]).toEqual(["submitted", "working", "not_started"]);
@@ -103,6 +103,14 @@ describe("one homework", () => {
   });
   it("shows no accuracy before anything is graded", () => {
     expect([submitted, working, idle].map(workAccuracyPercent)).toEqual([75, null, null]);
+  });
+  it("counts every filled box of a workbook question", () => {
+    expect(workProgress({ total: 6, attempt: null, draft: { a: ["x", "", "y"], b: ["", ""] } }).answered).toBe(2);
+  });
+  it("is still being worked on, with a score, after only some exercises are submitted", () => {
+    const partial = workProgress({ total: 10, attempt: { answered: 4, correct: 3, completed: false }, draft: { z: 1 } });
+    expect(partial).toEqual({ status: "working", total: 10, answered: 4, correct: 3 });
+    expect([completionPercent(partial), workAccuracyPercent(partial)]).toEqual([40, 75]);
   });
   it("divides accuracy by answered questions only", () => {
     expect(workAccuracyPercent({ answered: 2, correct: 1 })).toBe(50);

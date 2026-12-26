@@ -14,7 +14,10 @@ export const TEACHER_LINKS: readonly NavLink[] = [
   { href: ROUTES.teacherExercises, label: LMS.nav.exercises, also: [ROUTES.teacherImports] },
   { href: ROUTES.teacherAssignments, label: LMS.nav.assignments },
 ];
-export const STUDENT_LINKS: readonly NavLink[] = [{ href: ROUTES.homework, label: LMS.nav.homework }];
+export const STUDENT_LINKS: readonly NavLink[] = [
+  { href: ROUTES.homework, label: LMS.nav.homework },
+  { href: ROUTES.exams, label: LMS.nav.exams },
+];
 
 function isUnder(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);

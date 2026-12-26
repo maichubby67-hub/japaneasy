@@ -12,6 +12,7 @@ import { isFutureDate } from "@/domain/homework";
 import type { AssignmentTarget, Skill } from "@/domain/types";
 import type { Tables } from "@/lib/supabase/database.types";
 import { createAssignment } from "../actions";
+import { PartPicker } from "./PartPicker";
 
 export interface BankQuestion {
   id: string;
@@ -31,7 +32,16 @@ export interface TeachingSessionOption {
   teachDate: string;
 }
 
+export interface ExercisePart {
+  /** "bai-26/rb" */
+  id: string;
+  lesson: number;
+  title: string;
+  exercises: { id: string; title: string; questions: number }[];
+}
+
 interface Props {
+  parts: ExercisePart[];
   questions: BankQuestion[];
   classes: { id: string; name: string }[];
   students: { id: string; name: string }[];
@@ -40,6 +50,8 @@ interface Props {
   initialSessionId: string | null;
   /** Lesson picked in the exercise bank. */
   initialLesson: number | null;
+  /** Workbook part picked in the exercise bank. */
+  initialPart: string | null;
 }
 
 interface FormValues {
@@ -47,12 +59,28 @@ interface FormValues {
   lesson: number;
   dueAt: string; // datetime-local, in the browser's (Vietnam) time zone
   classSessionId: string;
+  exerciseRefs: string[];
   questionIds: string[];
   classIds: string[];
   studentIds: string[];
 }
 
-export function AssignmentForm({ questions, classes, students, sessions, initialSessionId, initialLesson }: Props) {
+/** "Bài 26 – Renshuu B, Mondai", from the exercises picked so far. */
+function suggestedTitle(parts: ExercisePart[], refs: readonly string[]): string {
+  const used = parts.filter((p) => p.exercises.some((e) => refs.includes(e.id)));
+  return used.length > 0 ? LMS.partTitle(used[0].lesson, used.map((p) => p.title).join(", ")) : "";
+}
+
+export function AssignmentForm({
+  parts,
+  questions,
+  classes,
+  students,
+  sessions,
+  initialSessionId,
+  initialLesson,
+  initialPart,
+}: Props) {
   const router = useRouter();
   const initialSession = sessions.find((s) => s.id === initialSessionId);
   /** Homework of a session is due at that class's next session, when it is known. */
@@ -62,12 +90,14 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
     return due && isFutureDate(new Date(due)) ? due : "";
   }
   const [error, setError] = useState<string | null>(null);
+  const initialRefs = parts.find((p) => p.id === initialPart)?.exercises.map((e) => e.id) ?? [];
   const { register, handleSubmit, control, setValue, formState } = useForm<FormValues>({
     defaultValues: {
-      title: "",
+      title: suggestedTitle(parts, initialRefs),
       lesson: initialSession?.lesson ?? initialLesson ?? N4_FIRST_LESSON,
       dueAt: suggestedDue(initialSession),
       classSessionId: initialSession?.id ?? "",
+      exerciseRefs: initialRefs,
       questionIds: [],
       classIds: initialSession ? [initialSession.classId] : [],
       studentIds: [],
@@ -75,12 +105,20 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
   });
   const lesson = Number(useWatch({ control, name: "lesson" }));
   const picked = useWatch({ control, name: "questionIds" });
+  const pickedRefs = useWatch({ control, name: "exerciseRefs" });
   const lessonSessions = sessions.filter((s) => s.lesson === lesson);
   const forLesson = questions.filter((q) => q.lesson === lesson);
+  const partsForLesson = parts.filter((p) => p.lesson === lesson);
+
+  /** The title follows the exercises until the teacher writes their own. */
+  function pickExercises(refs: string[]) {
+    setValue("exerciseRefs", refs);
+    if (!formState.dirtyFields.title) setValue("title", suggestedTitle(parts, refs));
+  }
 
   async function onSubmit(values: FormValues) {
     setError(null);
-    if (values.questionIds.length === 0) return setError(LMS.needQuestions);
+    if (values.questionIds.length + values.exerciseRefs.length === 0) return setError(LMS.needQuestions);
     const targets: AssignmentTarget[] = [
       ...values.classIds.map((classId) => ({ kind: "class" as const, classId })),
       ...values.studentIds.map((studentId) => ({ kind: "student" as const, studentId })),
@@ -94,6 +132,7 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
       lesson: Number(values.lesson),
       dueAt,
       classSessionId: values.classSessionId || null,
+      exerciseRefs: values.exerciseRefs,
       questionIds: values.questionIds,
       targets,
     });
@@ -122,6 +161,7 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
             {...register("lesson", {
               valueAsNumber: true,
               onChange: () => {
+                pickExercises([]);
                 setValue("questionIds", []);
                 setValue("classSessionId", "");
               },
@@ -170,12 +210,25 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
         </label>
       </div>
 
-      <fieldset className="space-y-2">
-        <legend className="font-bold">{`${LMS.pickQuestions} · ${LMS.pickedCount(picked.length)}`}</legend>
-        {forLesson.length === 0 ? (
-          <p>{LMS.noQuestionsForLesson}</p>
-        ) : (
-          <>
+      {partsForLesson.length > 0 && (
+        <fieldset className="space-y-2">
+          <legend className="font-bold">{`${LMS.pickExercises} · ${LMS.pickedExercises(pickedRefs.length)}`}</legend>
+          {partsForLesson.map((part) => (
+            <PartPicker
+              key={part.id}
+              part={part}
+              picked={pickedRefs}
+              onChange={pickExercises}
+            />
+          ))}
+        </fieldset>
+      )}
+
+      {partsForLesson.length === 0 && forLesson.length === 0 && <p>{LMS.noQuestionsForLesson}</p>}
+      {forLesson.length > 0 && (
+        <details open={partsForLesson.length === 0}>
+          <summary className="cursor-pointer font-bold">{`${LMS.pickQuestions} · ${LMS.pickedCount(picked.length)}`}</summary>
+          <div className="mt-2 space-y-2">
             <button
               type="button"
               className="pill bg-surface text-sm"
@@ -206,9 +259,9 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
                 </li>
               ))}
             </ul>
-          </>
-        )}
-      </fieldset>
+          </div>
+        </details>
+      )}
 
       <fieldset className="space-y-2">
         <legend className="font-bold">{LMS.targets}</legend>

@@ -10,6 +10,7 @@ import {
   isBlankCorrect,
   isItemAnswered,
   lessonScore,
+  mainClasses,
   matchesPattern,
   normalizeTyped,
   percentScore,
@@ -157,5 +158,17 @@ describe("per-exercise submit and progress", () => {
     expect(lessonProgress(wb, latestOne).score).toBeNull();
     const both = { ...one, [groupResultId(wb, part, part.groups[1])]: { score: 0, maxScore: 1 } };
     expect(lessonProgress(wb, (id) => both[id])).toEqual({ submitted: 2, total: 2, score: 50 });
+  });
+});
+
+describe("mainClasses", () => {
+  it("keeps the oldest class of each level, N5 first", () => {
+    const classes = [
+      { id: "a", level: "N4" },
+      { id: "b", level: "N5" },
+      { id: "c", level: "N5" },
+    ];
+    expect(mainClasses(classes).map((c) => c.id)).toEqual(["b", "a"]);
+    expect(mainClasses([])).toEqual([]);
   });
 });

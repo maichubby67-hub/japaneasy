@@ -5,13 +5,16 @@ import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { SINGLE_QUESTION_SOURCES } from "@/constants/app";
 import { LMS } from "@/constants/labels.vi";
+import { mainClasses } from "@/domain/workbook";
 import { getSupabase } from "@/lib/supabase/client";
-import { useOptionalIdParam, useOptionalLessonParam } from "@/lib/use-id-param";
+import { groupBank } from "@/lib/exercise-bank";
+import { useOptionalIdParam, useOptionalLessonParam, useOptionalPartParam } from "@/lib/use-id-param";
 import { AssignmentForm } from "./AssignmentForm";
 
 async function loadFormOptions() {
   const supabase = getSupabase();
-  const [{ data: questions }, { data: classes }, { data: students }, { data: sessions }] = await Promise.all([
+  const [{ WORKBOOKS }, { data: questions }, { data: allClasses }, { data: students }, { data: sessions }] = await Promise.all([
+    import("@/data/workbooks"),
     supabase
       .from("questions")
       .select("id, lesson, session, skill, kind, prompt")
@@ -21,7 +24,7 @@ async function loadFormOptions() {
       .order("session")
       .order("created_at")
       .throwOnError(),
-    supabase.from("classes").select("id, name").order("created_at").throwOnError(),
+    supabase.from("classes").select("id, level").order("created_at").throwOnError(),
     supabase.from("profiles").select("id, full_name, email").eq("role", "student").order("full_name").throwOnError(),
     supabase
       .from("class_sessions")
@@ -30,8 +33,10 @@ async function loadFormOptions() {
       .order("teach_date", { ascending: false })
       .throwOnError(),
   ]);
+  const classes = mainClasses(allClasses).map((c) => ({ id: c.id, name: LMS.classOf(c.level) }));
   const classNames = new Map(classes.map((c) => [c.id, c.name]));
   return {
+    parts: groupBank(WORKBOOKS, []).flatMap(({ lesson, parts }) => parts.map((p) => ({ ...p, lesson }))),
     questions,
     classes,
     students: students.map((s) => ({ id: s.id, name: s.full_name || s.email })),
@@ -49,6 +54,7 @@ async function loadFormOptions() {
 export default function NewAssignmentPage() {
   const sessionId = useOptionalIdParam();
   const lesson = useOptionalLessonParam();
+  const part = useOptionalPartParam();
   const { data } = useQuery({ queryKey: ["assignments", "new"], queryFn: loadFormOptions });
   if (!data) return <Loading />;
 
@@ -56,12 +62,14 @@ export default function NewAssignmentPage() {
     <section className="sticker space-y-4 p-6">
       <Ribbon n={1}>{LMS.newAssignment}</Ribbon>
       <AssignmentForm
+        parts={data.parts}
         questions={data.questions}
         classes={data.classes}
         students={data.students}
         sessions={data.sessions}
         initialSessionId={sessionId}
         initialLesson={lesson}
+        initialPart={part}
       />
     </section>
   );

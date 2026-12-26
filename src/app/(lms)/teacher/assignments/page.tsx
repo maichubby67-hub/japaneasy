@@ -15,7 +15,7 @@ async function loadAssignments() {
   const [{ data: assignments }, { data: targets }, { data: attempts }, { data: students }] = await Promise.all([
     supabase.from("assignments").select("id, title, lesson, due_at").order("due_at", { ascending: false }).throwOnError(),
     supabase.from("assignment_targets").select("assignment_id, class_id, student_id").throwOnError(),
-    supabase.from("attempts").select("assignment_id").throwOnError(),
+    supabase.from("attempts").select("assignment_id").not("completed_at", "is", null).throwOnError(),
     supabase.from("profiles").select("id, class_id").eq("role", "student").throwOnError(),
   ]);
 

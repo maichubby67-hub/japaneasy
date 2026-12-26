@@ -27,6 +27,7 @@ export type Database = {
           role: UserRole;
           class_id: string | null;
           theme: string;
+          avatar: string | null;
           created_at: string;
         };
         Insert: {
@@ -36,6 +37,7 @@ export type Database = {
           role?: UserRole;
           class_id?: string | null;
           theme?: string;
+          avatar?: string | null;
           created_at?: string;
         };
         Update: {
@@ -45,8 +47,15 @@ export type Database = {
           role?: UserRole;
           class_id?: string | null;
           theme?: string;
+          avatar?: string | null;
           created_at?: string;
         };
+        Relationships: [];
+      };
+      student_pins: {
+        Row: { student_id: string; pin: string; failed_count: number; locked_until: string | null };
+        Insert: { student_id: string; pin?: string; failed_count?: number; locked_until?: string | null };
+        Update: Partial<Database["public"]["Tables"]["student_pins"]["Insert"]>;
         Relationships: [];
       };
       questions: {
@@ -556,6 +565,12 @@ export type Database = {
     Functions: {
       is_admin: { Args: never; Returns: boolean };
       is_assigned_to_me: { Args: { p_assignment: string }; Returns: boolean };
+      check_student_pin: {
+        Args: { p_student: string; p_pin: string; p_free_tries: number; p_wait: string };
+        Returns: "ok" | "wrong" | "locked";
+      };
+      renew_student_pin: { Args: { p_student: string }; Returns: undefined };
+      teaches_class: { Args: { p_class: string }; Returns: boolean };
       class_leaderboard: {
         Args: { p_class: string; p_period: "week" | "month" };
         Returns: { student_id: string; full_name: string; streak_days: number; coins: number; rank: number }[];

@@ -30,6 +30,12 @@ export const FRIEND_SIZES = {
   "witch-cat": [195, 260],
 } as const satisfies Record<string, readonly [width: number, height: number]>;
 export type FriendName = keyof typeof FRIEND_SIZES;
+export const FRIEND_NAMES = Object.keys(FRIEND_SIZES) as FriendName[];
+
+/** Whether a stored avatar is a picture this version has. */
+export function isFriendName(name: string | null): name is FriendName {
+  return name !== null && Object.hasOwn(FRIEND_SIZES, name);
+}
 
 /** sway: rocks on its feet; bob: small hops; float: hovers in the air; ride: crosses the whole scene. */
 export type FriendMotion = "sway" | "bob" | "float" | "ride";
@@ -69,7 +75,7 @@ const HOME_SCENE: FriendScene = {
   ],
 };
 
-/** The friends of each teacher section, by the href of its tab. */
+/** The friends of each section, by the href of its tab. */
 export const FRIEND_SCENES: Readonly<Record<string, FriendScene>> = {
   [ROUTES.teacher]: HOME_SCENE,
   [ROUTES.teacherClasses]: {
@@ -89,6 +95,17 @@ export const FRIEND_SCENES: Readonly<Record<string, FriendScene>> = {
       { name: "bag-bunny", left: 38, motion: "bob" },
       { name: "cloud-fairy", left: 52, motion: "float", wideOnly: true },
       { name: "snail", left: 0, motion: "ride", scale: 0.7 },
+    ],
+    bottom: HOME_SCENE.bottom,
+  },
+  [ROUTES.homework]: {
+    top: [
+      { name: "backpack-cat", left: 6, motion: "bob" },
+      { name: "school-pair", left: 22, motion: "sway", wideOnly: true },
+      { name: "strawberry-cat", left: 42, motion: "sway" },
+      { name: "cloud-fairy", left: 54, motion: "float", wideOnly: true },
+      { name: "tophat-bunny", left: 88, motion: "bob", wideOnly: true },
+      { name: "scooter-cat", left: 0, motion: "ride", scale: 0.8 },
     ],
     bottom: HOME_SCENE.bottom,
   },

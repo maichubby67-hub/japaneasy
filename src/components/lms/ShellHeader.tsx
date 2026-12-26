@@ -5,23 +5,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EXAM, LMS } from "@/constants/labels.vi";
 import { navState, STUDENT_LINKS, TEACHER_LINKS } from "@/lib/nav";
-import { PalettePicker } from "../exams/PalettePicker";
+import type { Profile } from "@/lib/viewer";
+import { AvatarPicker } from "./AvatarPicker";
 import { SignOutButton, UserMenu } from "./UserMenu";
 
-interface Props {
-  role: "admin" | "student";
-  displayName: string;
-}
 
 /**
  * Phone (< md): back or logo · page title · menu.
  * iPad portrait (md): logo · nav pills · menu.
- * Laptop (xl): logo · nav pills · palettes + sign out, on the same plain band as /de-thi.
+ * Laptop (xl): logo · nav pills · name + sign out, on the same plain band as /de-thi.
  */
-export function ShellHeader({ role, displayName }: Props) {
+export function ShellHeader({ profile }: { profile: Profile }) {
+  const isTeacher = profile.role === "admin";
+  const displayName = profile.full_name || profile.email;
   const pathname = usePathname();
-  const links = role === "admin" ? TEACHER_LINKS : STUDENT_LINKS;
+  const links = isTeacher ? TEACHER_LINKS : STUDENT_LINKS;
   const { active, backHref } = navState(links, pathname);
+
+  const logo = isTeacher ? <GraduationCap aria-hidden /> : <AvatarPicker profile={profile} />;
 
   return (
     <header className="sticker top-band sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-5 md:py-3">
@@ -36,13 +37,10 @@ export function ShellHeader({ role, displayName }: Props) {
             <ArrowLeft aria-hidden />
           </Link>
         ) : (
-          <GraduationCap
-            aria-hidden
-            className="md:hidden"
-          />
+          <span className="md:hidden">{logo}</span>
         )}
         <span className="hidden items-center gap-2 font-head text-fluid-h2 font-bold md:flex">
-          <GraduationCap aria-hidden />
+          {logo}
           {EXAM.appName}
         </span>
       </div>
@@ -68,10 +66,8 @@ export function ShellHeader({ role, displayName }: Props) {
 
       <div className="flex items-center justify-self-end gap-3">
         <div className="hidden items-center gap-3 xl:flex">
-          <PalettePicker />
-          <span className="hidden max-w-32 truncate rounded-full bg-surface/80 px-3 py-1 text-sm font-bold 2xl:inline">
-            {displayName}
-          </span>
+          {/* Students always see whose name this browser entered with. */}
+          {!isTeacher && <span className="max-w-72 truncate font-head text-fluid-h2 font-bold">{displayName}</span>}
           <SignOutButton />
         </div>
         <div className="xl:hidden">
