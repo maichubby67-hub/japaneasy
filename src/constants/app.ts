@@ -73,6 +73,8 @@ export const LIVE_TEACHER_POLL_MS = 5_000;
 export const LIVE_FALLBACK_POLL_MS = 2_000;
 /** A student not heard from for this long counts as disconnected (two missed reports). */
 export const LIVE_PRESENT_WITHIN = "25 seconds";
+/** From this many students on, the name boxes get smaller so the whole class stays on screen. */
+export const LIVE_COMPACT_FROM = 18;
 /** How often a student's other pages look for a class that has started. */
 export const LIVE_LOOKUP_MS = 15_000;
 /** An answer that could not be sent is tried again this many times; the server stores it once. */

@@ -84,21 +84,23 @@ export function LiveSetup() {
             </button>
           ))}
           {!cls.openId && lessons.length > 0 && (
-            <select
-              aria-label={LMS.importLesson}
-              className={`${inputClass} w-auto`}
-              value={lesson}
-              onChange={(e) => setPickedLesson(Number(e.target.value))}
-            >
-              {lessons.map((n) => (
-                <option
-                  key={n}
-                  value={n}
-                >
-                  {LMS.lessonLabel(n)}
-                </option>
-              ))}
-            </select>
+            <div className="w-32">
+              <select
+                aria-label={LMS.importLesson}
+                className={inputClass}
+                value={lesson}
+                onChange={(e) => setPickedLesson(Number(e.target.value))}
+              >
+                {lessons.map((n) => (
+                  <option
+                    key={n}
+                    value={n}
+                  >
+                    {LMS.lessonLabel(n)}
+                  </option>
+                ))}
+              </select>
+            </div>
           )}
         </div>
         {cls.openId ? (

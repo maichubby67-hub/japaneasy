@@ -136,14 +136,16 @@ function StudentQuestion({ room, question, submitted, isSending, hasFailed, onSu
   };
 
   return (
-    <section className="panel mx-auto flex w-full max-w-5xl flex-col gap-4 p-4 md:p-6">
-      <LiveQuestion
-        content={question.content}
-        number={question.position}
-        answer={shown}
-        revealed={revealed}
-        onAnswer={canAnswer ? (a) => typeof a !== "string" && setDraft(a) : undefined}
-      />
+    <section className="panel mx-auto flex w-full max-w-6xl flex-col gap-4 p-4 md:p-6">
+      <div className="lg:[zoom:1.4]">
+        <LiveQuestion
+          content={question.content}
+          number={question.position}
+          answer={shown}
+          revealed={revealed}
+          onAnswer={canAnswer ? (a) => typeof a !== "string" && setDraft(a) : undefined}
+        />
+      </div>
       <div
         aria-live="polite"
         className="sticky bottom-0 flex min-h-14 flex-wrap items-center gap-3 border-t border-[color:var(--line)] bg-surface pt-3"

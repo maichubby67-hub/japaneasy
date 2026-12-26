@@ -9,6 +9,7 @@ import { averageScore, completionPercent, summarizeWork, workAccuracyPercent } f
 import { topicsToReview } from "@/domain/session-report";
 import type { SessionProgress, SessionStudent } from "@/lib/session-reports";
 import { HardQuestions } from "./HardQuestions";
+import { LiveResults } from "./LiveResults";
 import { percentOrNA, ProgressPair, ProgressPairLegend } from "./ProgressPair";
 import { StudentAnswers } from "./StudentAnswers";
 import { StatGrid, STATUS_CHIP } from "./StudentWork";
@@ -68,6 +69,7 @@ export function SessionResults({ session }: { session: SessionProgress }) {
           />
         </>
       )}
+      <LiveResults classSessionId={session.id} />
     </section>
   );
 }

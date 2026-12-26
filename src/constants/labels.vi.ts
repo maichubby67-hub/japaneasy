@@ -549,6 +549,7 @@ export const SESSION_PROGRESS = {
   hard: "Câu hay sai",
   wrongStudents: (n: number) => `${n} bạn sai`,
   review: "Cần ôn lại",
+  live: (questions: number) => `Trên lớp · ${questions} câu`,
   wrongBox: "Sai:",
   students: "Danh sách chi tiết",
   columns: {

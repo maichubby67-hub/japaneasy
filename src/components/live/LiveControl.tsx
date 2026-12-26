@@ -2,7 +2,7 @@
 
 import { Pause, RotateCcw, Square, Users, WifiOff } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loading } from "@/components/lms/Loading";
 import { LIVE } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
@@ -26,6 +26,14 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [isEnding, setIsEnding] = useState(false);
   const live = state.data;
+  const stripRef = useRef<HTMLOListElement>(null);
+  const currentId = live?.room.question?.id;
+  // A long class does not fit in the strip: keep the current number in view.
+  useEffect(() => {
+    stripRef.current
+      ?.querySelector('[aria-current="step"]')
+      ?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [currentId]);
   if (!info || !live) return <Loading />;
 
   const { room, questions, connected, answers } = live;
@@ -42,12 +50,15 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
         <section className="panel m-auto space-y-5 p-8 text-center">
           <h2 className="font-head text-3xl font-bold">{LIVE.ended}</h2>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              href={ROUTES.teacherProgress}
-              className="pill bg-primary text-lg"
-            >
-              {LIVE.toProgress}
-            </Link>
+            {/* Only a class held in a session of the calendar has a place in the progress tab. */}
+            {info.planned && (
+              <Link
+                href={ROUTES.teacherProgress}
+                className="pill bg-primary text-lg"
+              >
+                {LIVE.toProgress}
+              </Link>
+            )}
             <Link
               href={ROUTES.teacher}
               className="pill bg-surface text-lg"
@@ -100,13 +111,14 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
         </span>
       }
     >
-      <div className="grid min-h-0 flex-1 gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24%)] lg:grid-rows-1">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,24%)] lg:grid-rows-1">
         <section className="panel flex min-h-0 flex-col gap-3 p-4 md:p-5">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="mr-auto font-head text-2xl font-bold">
               {room.status === "paused" ? LIVE.paused : LIVE.questionOf(position + 1, questions.length)}
             </h2>
             <ol
+              ref={stripRef}
               aria-label={LIVE.questionStrip}
               className="flex max-w-full gap-1.5 overflow-x-auto p-1"
             >
@@ -126,7 +138,7 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
               ))}
             </ol>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto lg:[zoom:1.35] 2xl:[zoom:1.8]">
+          <div className="min-h-0 flex-1 overflow-y-auto lg:[zoom:1.35] 2xl:[zoom:2.1]">
             {content && (
               <LiveQuestion
                 key={shownId}

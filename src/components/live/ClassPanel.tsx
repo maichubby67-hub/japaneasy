@@ -3,7 +3,7 @@
 import { Check, Eye, EyeOff, X } from "lucide-react";
 import { useState } from "react";
 import { JaText } from "@/components/exams/JaText";
-import { PERCENT } from "@/constants/app";
+import { LIVE_COMPACT_FROM, PERCENT } from "@/constants/app";
 import { LIVE } from "@/constants/labels.vi";
 import type { LiveAnswerRow, LiveAnswerValue } from "@/domain/live-class";
 
@@ -16,6 +16,17 @@ function answerLabel(answer: LiveAnswerValue): string {
 
 function isRight(row: LiveAnswerRow) {
   return row.score === row.maxScore;
+}
+
+function Mark({ isRight }: { isRight: boolean }) {
+  const Icon = isRight ? Check : X;
+  return (
+    <Icon
+      aria-label={isRight ? LIVE.right : LIVE.wrong}
+      size={18}
+      className="shrink-0"
+    />
+  );
 }
 
 interface Props {
@@ -56,7 +67,8 @@ export function ClassPanel({ students, connected, answers, revealed }: Props) {
       </div>
       <ul
         aria-label={LIVE.students}
-        className="grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto"
+        className="group grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-2 overflow-y-auto data-[compact=true]:gap-1.5"
+        data-compact={students.length >= LIVE_COMPACT_FROM}
       >
         {students.map(({ id, name }) => {
           const row = answerOf.get(id);
@@ -73,12 +85,12 @@ export function ClassPanel({ students, connected, answers, revealed }: Props) {
               key={id}
               data-answered={row !== undefined}
               title={isOnline ? undefined : LIVE.offline}
-              className={`rounded-xl border-[1.5px] px-3 py-1.5 text-lg 2xl:text-2xl ${tone} ${isOnline ? "" : "border-dashed opacity-60"}`}
+              className={`rounded-xl border-[1.5px] px-3 py-1.5 text-lg group-data-[compact=true]:px-2 group-data-[compact=true]:py-0.5 group-data-[compact=true]:text-base 2xl:text-2xl 2xl:group-data-[compact=true]:text-xl ${tone} ${isOnline ? "" : "border-dashed opacity-60"}`}
             >
               <span className="flex items-center gap-1">
-                <span className="min-w-0 flex-1 truncate">{name}</span>
+                <span className="min-w-0 flex-1 break-words">{name}</span>
                 {!isOnline && <span className="sr-only">{LIVE.offline}</span>}
-                {row && revealed && (isRight(row) ? <Check aria-label={LIVE.right} /> : <X aria-label={LIVE.wrong} />)}
+                {row && revealed && <Mark isRight={isRight(row)} />}
               </span>
               {row && showAnswers && (
                 <JaText
