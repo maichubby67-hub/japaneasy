@@ -297,6 +297,7 @@ export const EXAM = {
   signedInAs: (name: string) => `Đang đăng nhập: ${name}`,
   paletteLabel: "Bảng màu",
   paletteNames: {
+    cottage: "Ngôi nhà đồng cỏ",
     sakura: "Hoa anh đào",
     blossom: "Anh đào hồng",
     gingham: "Ca-rô xanh",

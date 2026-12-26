@@ -55,6 +55,34 @@
   --dot-session: #ee93a6;
   --dot-deadline: #e0a02c;
 }
+/* Teacher pages only. Owner picture: a pink house on a flower meadow. */
+[data-theme="hoa-cottage"] {
+  --bg: #c9dda0;
+  --stripe: #eef5e0;
+  --primary: #f8cfd2;
+  --accent: #eef5e0;
+  --ink: #463c36;
+  --surface: #ffffff;
+  /* Right / wrong after submitting: green and pink in every palette. */
+  --good: #d3ebcb;
+  --good-line: #8fbf84;
+  --bad: #f9d3d9;
+  --bad-line: #e09aa7;
+  /* Selected answer before submitting: honey, never green, blue or red. */
+  --pick: #ffe7a3;
+  --pick-line: #c9952b;
+  --line: #e6dcc6;
+  --line-strong: #cdbf9d;
+  --muted: #6b6158;
+  --mint: #eef5e0;
+  --mint-dot: #a5c880;
+  --sage: #55714e;
+  --petal: #fff6ea;
+  --pattern: url("./patterns/cottage.webp");
+  /* Square picture: covers the screen with the house always near the top. */
+  --pattern-size: max(100vw, 100vh) auto;
+  --pattern-position: 74% 0;
+}
 /* Owner picture: white sakura and lace on pink. */
 [data-theme="hoa-sakura"] {
   --bg: #f9d9de;

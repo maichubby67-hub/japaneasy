@@ -1,11 +1,12 @@
 "use client";
 
-import { EXAM_PALETTES, EXAM_THEME_PREFIX } from "@/constants/app";
+import { EXAM_THEME_PREFIX } from "@/constants/app";
 import { EXAM } from "@/constants/labels.vi";
-import { setPalette, usePalette } from "@/lib/palette-store";
+import { PALETTE_AREAS, setPalette, usePalette, usePaletteArea } from "@/lib/palette-store";
 
 /** Row of round swatches; the choice is kept in this browser. */
 export function PalettePicker({ showLabel = false }: { showLabel?: boolean }) {
+  const area = usePaletteArea();
   const current = usePalette();
   return (
     <div
@@ -14,7 +15,7 @@ export function PalettePicker({ showLabel = false }: { showLabel?: boolean }) {
       className="flex items-center gap-2"
     >
       {showLabel && <span className="hidden text-sm font-bold sm:inline">{EXAM.paletteLabel}</span>}
-      {EXAM_PALETTES.map((p) => (
+      {PALETTE_AREAS[area].palettes.map((p) => (
         <button
           key={p}
           type="button"
@@ -23,7 +24,7 @@ export function PalettePicker({ showLabel = false }: { showLabel?: boolean }) {
           aria-pressed={p === current}
           aria-label={EXAM.paletteNames[p]}
           title={EXAM.paletteNames[p]}
-          onClick={() => setPalette(p)}
+          onClick={() => setPalette(area, p)}
         />
       ))}
     </div>

@@ -1,4 +1,5 @@
 import type { Profile } from "@/lib/viewer";
+import { Friends } from "./Friends";
 import { ShellHeader } from "./ShellHeader";
 
 /**
@@ -6,13 +7,16 @@ import { ShellHeader } from "./ShellHeader";
  * (logo · navigation · user) above the page content.
  */
 export function AppShell({ profile, children }: { profile: Profile; children: React.ReactNode }) {
+  const isTeacher = profile.role === "admin";
   return (
     <>
       <ShellHeader
-        role={profile.role === "admin" ? "admin" : "student"}
+        role={isTeacher ? "admin" : "student"}
         displayName={profile.full_name || profile.email}
       />
+      {isTeacher && <Friends edge="top" />}
       {children}
+      {isTeacher && <Friends edge="bottom" />}
     </>
   );
 }

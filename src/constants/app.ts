@@ -76,11 +76,17 @@ export const EXAM_STORAGE_KEYS = {
   draftPrefix: "japaneasy.v1.draft:",
   /** Palette the student picked on this device (one of EXAM_PALETTES). */
   palette: "japaneasy.v1.palette",
+  /** Palette of the teacher pages on this device (one of TEACHER_PALETTES). */
+  teacherPalette: "japaneasy.v1.palette.teacher",
 } as const;
 /** Student-selectable palettes for /de-thi; CSS lives under data-theme="hoa-<id>". */
 export const EXAM_PALETTES = ["sakura", "blossom", "gingham", "vine", "meadow", "dots", "slate", "mono"] as const;
 export type ExamPalette = (typeof EXAM_PALETTES)[number];
 export const DEFAULT_EXAM_PALETTE: ExamPalette = "sakura";
+/** Teacher pages add the house on the meadow, which is also their default. */
+export const TEACHER_PALETTES = ["cottage", ...EXAM_PALETTES] as const;
+export type TeacherPalette = (typeof TEACHER_PALETTES)[number];
+export const DEFAULT_TEACHER_PALETTE: TeacherPalette = "cottage";
 export const EXAM_THEME_PREFIX = "hoa-";
 
 // Google Calendar (read by the `calendar-sync` Edge Function)
