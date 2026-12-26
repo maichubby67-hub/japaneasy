@@ -1,43 +1,11 @@
 "use client";
 
-import { Snowflake } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LMS } from "@/constants/labels.vi";
-import { BIKE_BUNNY, SNOWFLAKES } from "@/constants/loading";
+import { BIKE_BUNNY, FLOATING_CHARS, TILE_EMOJI, TILE_EMOJI_SIZE } from "@/constants/loading";
 import { withBasePath } from "@/lib/base-path";
 import { loadingElapsed, markLoadingEnd } from "@/lib/loading-clock";
-
-function SantaHat() {
-  return (
-    <svg
-      viewBox="0 0 80 62"
-      className="loading-hat"
-      stroke="var(--ink)"
-      strokeWidth="3.5"
-      strokeLinejoin="round"
-    >
-      <path
-        d="M10 46C8 16 24 3 40 4c17 1 26 14 31 29l-13-7 8 20Z"
-        fill="var(--santa)"
-      />
-      <rect
-        x="3"
-        y="42"
-        width="68"
-        height="16"
-        rx="8"
-        fill="var(--snow)"
-      />
-      <circle
-        cx="70"
-        cy="33"
-        r="8"
-        fill="var(--snow)"
-      />
-    </svg>
-  );
-}
 
 /** Loading screen: a bunny cycles along the progress bar. `compact` leaves out the tiles, for part of a page. */
 export function Loading({ compact = false }: { compact?: boolean }) {
@@ -51,14 +19,18 @@ export function Loading({ compact = false }: { compact?: boolean }) {
       data-compact={compact || undefined}
       style={{ "--elapsed": elapsed } as CSSProperties}
     >
-      {SNOWFLAKES.map(({ left, fall, phase, size }) => (
-        <Snowflake
-          key={left}
+      {FLOATING_CHARS.map(({ char, left, fall, phase, size }) => (
+        <span
+          key={char}
           aria-hidden
-          size={size}
-          className="loading-snow"
-          style={{ "--left": `${left}%`, "--fall": `${fall}s`, "--phase": phase } as CSSProperties}
-        />
+          lang="ja"
+          className="loading-char"
+          style={
+            { "--left": `${left}%`, "--fall": `${fall}s`, "--phase": phase, "--size": `${size}px` } as CSSProperties
+          }
+        >
+          {char}
+        </span>
       ))}
       {!compact && (
         <div
@@ -72,7 +44,14 @@ export function Loading({ compact = false }: { compact?: boolean }) {
               className="loading-tile"
               style={{ "--order": i } as CSSProperties}
             >
-              <SantaHat />
+              <Image
+                src={withBasePath(TILE_EMOJI[i])}
+                alt=""
+                width={TILE_EMOJI_SIZE}
+                height={TILE_EMOJI_SIZE}
+                loading="eager"
+                className="loading-emoji"
+              />
               <span className="loading-tile-face">{char}</span>
             </span>
           ))}

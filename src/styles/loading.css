@@ -1,5 +1,5 @@
 /*
- * Loading screen (components/lms/Loading.tsx): hopping tiles, snow and a bunny
+ * Loading screen (components/lms/Loading.tsx): hopping tiles, drifting characters and a bunny
  * cycling along the progress bar. Transform and opacity only, so it stays
  * smooth while the page behind it is still starting.
  */
@@ -15,6 +15,8 @@
   align-items: center;
   justify-content: center;
   gap: clamp(1rem, 2vw, 1.75rem);
+  width: min(100%, clamp(21rem, 27vw, 30rem));
+  margin-inline: auto;
   padding: 2.5rem 1.5rem;
   /* A page that loads at once never flashes this screen. */
   animation: loading-in 0.25s ease-out calc(150ms - var(--elapsed) * 1ms) both;
@@ -22,17 +24,20 @@
 .hoa .loading.sticker {
   background: var(--mint);
 }
+/* An upright card in the middle of the screen. */
 .loading:not([data-compact]) {
-  min-height: min(68dvh, 640px);
+  --card-height: clamp(29rem, 36vw, 40rem);
+  min-height: var(--card-height);
+  margin-top: max(0px, (100dvh - var(--card-height)) / 2 - 2.25rem);
 }
 
 .loading-tiles {
   display: flex;
-  gap: clamp(0.9rem, 2vw, 1.6rem);
+  gap: clamp(0.9rem, 1.2vw, 1.4rem);
   padding-top: 1.75rem;
 }
 .loading-tile {
-  --size: clamp(76px, 7.4vw, 124px);
+  --size: clamp(76px, 6.2vw, 110px);
   position: relative;
   width: var(--size);
   height: calc(var(--size) * 1.18);
@@ -66,20 +71,13 @@
   --tile: var(--tile-3);
   --tile-ink: var(--tile-3-ink);
 }
-/* Snow lying on the tile. */
-.loading-tile-face::before {
-  content: "";
+/* Emoji sticker peeking over the corner of the tile. */
+.loading-emoji {
   position: absolute;
-  inset: 0 0 auto;
-  height: 20%;
-  background: radial-gradient(circle at 50% 0, var(--snow) 68%, transparent 70%) 0 0 / 25% 100%;
-}
-.loading-hat {
-  position: absolute;
-  top: -27%;
-  left: -9%;
+  top: -24%;
+  left: -14%;
   z-index: 1;
-  width: 72%;
+  width: 58%;
   height: auto;
   transform: rotate(-12deg);
 }
@@ -89,9 +87,9 @@
 }
 
 .loading-road {
-  --rider: clamp(92px, 8.4vw, 136px);
+  --rider: clamp(92px, 7.4vw, 128px);
   position: relative;
-  width: min(100% - var(--rider), 34rem);
+  width: calc(100% - var(--rider) * 0.8);
   padding-top: calc(var(--rider) * 1.36);
 }
 .loading-bar {
@@ -104,11 +102,7 @@
 .loading-fill {
   height: 100%;
   border-right: var(--outline);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--santa) 0 0.7rem,
-    var(--snow) 0.7rem 1.1rem
-  );
+  background: var(--wheel);
   animation: loading-fill var(--ride);
 }
 /* As wide as the bar, so a % shift is a % of the bar; the bunny sits on its left edge. */
@@ -158,12 +152,15 @@
   animation: loading-spin 1.1s linear infinite;
 }
 
-.loading-snow {
+.loading-char {
   position: absolute;
-  top: -1.5rem;
+  top: -2.5rem;
   left: var(--left);
-  color: var(--snowflake);
-  animation: loading-snow var(--fall) linear calc(var(--fall) * var(--phase) * -1) infinite;
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--floating-char);
+  animation: loading-drift var(--fall) linear calc(var(--fall) * var(--phase) * -1) infinite;
 }
 
 @keyframes loading-in {
@@ -208,9 +205,9 @@
     transform: rotate(1turn);
   }
 }
-@keyframes loading-snow {
+@keyframes loading-drift {
   to {
-    transform: translateY(740px) rotate(180deg);
+    transform: translateY(740px) rotate(50deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -225,7 +222,7 @@
   .loading-fill {
     transform: translateX(-50%);
   }
-  .loading-snow {
+  .loading-char {
     top: var(--left);
   }
 }

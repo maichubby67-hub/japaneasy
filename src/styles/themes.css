@@ -320,17 +320,15 @@
   --pattern-size: 36px 36px;
   --pattern-position: 0 0;
 }
-/* Loading screen: the same Christmas tiles, hats and bicycle in every palette. */
+/* Loading screen: the same tiles and bicycle in every palette. */
 [data-theme^="hoa-"] {
   --tile-1: #2c8a63;
   --tile-1-ink: #ffffff;
   --tile-2: #f6bfcb;
   --tile-2-ink: #3b2b2e;
-  --tile-3: #d63f46;
+  --tile-3: #d95c8f;
   --tile-3-ink: #ffffff;
-  --santa: #d63f46;
-  --snow: #ffffff;
-  --snowflake: #a9cfe0;
+  --floating-char: color-mix(in srgb, var(--ink) 20%, transparent);
   --wheel: #e0709f;
   --wheel-spoke: #fbc4da;
 }
@@ -339,6 +337,4 @@
   --tile-2: #e6e6e6;
   --tile-2-ink: #111111;
   --tile-3: #111111;
-  --santa: #5a5a5a;
-  --snowflake: #bdbdbd;
 }

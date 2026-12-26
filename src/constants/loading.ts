@@ -4,13 +4,17 @@ export const BIKE_BUNNY = { src: "/illustrations/loading/bike-bunny.webp", width
 /** A loading screen that opens this soon after another one continues its ride. */
 export const LOADING_RESUME_MS = 1000;
 
-/** Snow: position in % of the width, seconds to fall, how far it has fallen at the start (0-1). */
-export const SNOWFLAKES = [
-  { left: 7, fall: 13, phase: 0.2, size: 16 },
-  { left: 19, fall: 17, phase: 0.75, size: 12 },
-  { left: 31, fall: 15, phase: 0.05, size: 14 },
-  { left: 46, fall: 19, phase: 0.55, size: 12 },
-  { left: 63, fall: 14, phase: 0.9, size: 16 },
-  { left: 76, fall: 18, phase: 0.35, size: 12 },
-  { left: 90, fall: 15, phase: 0.6, size: 16 },
+/** Noto emoji on the tiles, in the order of LMS.loadingTiles. */
+export const TILE_EMOJI = ["onigiri", "blossom", "dango"].map((name) => `/illustrations/loading/${name}.svg`);
+export const TILE_EMOJI_SIZE = 128;
+
+/** Characters drifting down: position in % of the width, seconds to fall, how far fallen at the start (0-1), size in px. */
+export const FLOATING_CHARS = [
+  { char: "い", left: 5, fall: 17, phase: 0.2, size: 18 },
+  { char: "日", left: 16, fall: 21, phase: 0.72, size: 16 },
+  { char: "う", left: 33, fall: 19, phase: 0.02, size: 16 },
+  { char: "本", left: 52, fall: 23, phase: 0.62, size: 18 },
+  { char: "え", left: 68, fall: 18, phase: 0.88, size: 16 },
+  { char: "語", left: 80, fall: 22, phase: 0.42, size: 18 },
+  { char: "お", left: 90, fall: 19, phase: 0.12, size: 16 },
 ] as const;
