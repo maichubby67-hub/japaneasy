@@ -28,7 +28,7 @@ export function ProgressPair({ work }: { work: WorkProgress }) {
 /** How much of a class has submitted, with the count beside the bar. */
 export function SubmittedBar({ percent, text }: { percent: number; text: string }) {
   return (
-    <span className="mt-1.5 flex items-center gap-2">
+    <span className="flex items-center gap-2">
       <span
         aria-hidden
         className="planner-track relative h-2 min-w-0 flex-1 overflow-hidden rounded"

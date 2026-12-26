@@ -1,9 +1,7 @@
 import { PORTAL } from "@/constants/labels.vi";
 import { dayOf, deadlineTone, type DeadlineTone } from "@/domain/calendar";
-import { sharePercent } from "@/domain/progress";
 import type { IsoDate } from "@/domain/types";
 import type { CalendarHomework, CalendarSession, CalendarWeek } from "@/lib/teacher-calendar";
-import { SubmittedBar } from "./ProgressPair";
 
 /** What is open in the panel below the calendar. */
 export type Selection = { kind: "session"; id: string } | { kind: "homework"; id: string };
@@ -144,24 +142,24 @@ export function WeekGrid({ days, today, week, selection, onSelect }: Props) {
       <span className="block">{PORTAL.sessionTopic(s.sessionNo, s.content)}</span>
     </EventCard>
   );
+  // Smaller than a teaching session, right below it.
   const homeworkCard = (h: CalendarHomework) => {
     const tone = deadlineTone(h, now);
     return (
-      <EventCard
+      <button
         key={h.id}
-        box={TONE_BOX[tone]}
-        sticker={TONE_STICKER[tone]}
-        title={h.title}
-        label={PORTAL.deadlineCard(h.title, h.submitted, h.recipients, PORTAL.legend[tone])}
-        selected={isSelected("homework", h.id)}
-        onSelect={() => onSelect({ kind: "homework", id: h.id })}
+        type="button"
+        aria-pressed={isSelected("homework", h.id)}
+        aria-label={PORTAL.deadlineCard(h.title, h.submitted, h.recipients, PORTAL.legend[tone])}
+        className={`event planner-hand w-full px-2 py-1 text-left text-xs leading-snug ${TONE_BOX[tone]}`}
+        onClick={() => onSelect({ kind: "homework", id: h.id })}
       >
-        <span className="block">{h.levels || h.audience}</span>
-        <SubmittedBar
-          percent={sharePercent(h.submitted, h.recipients) ?? 0}
-          text={PORTAL.submittedOf(h.submitted, h.recipients)}
-        />
-      </EventCard>
+        <span className="block break-words">{h.title}</span>
+        <span className="flex justify-between gap-2 font-bold">
+          <span className="min-w-0 truncate">{h.levels || h.audience}</span>
+          <span>{PORTAL.submittedOf(h.submitted, h.recipients)}</span>
+        </span>
+      </button>
     );
   };
 
