@@ -12,6 +12,7 @@ type ClassSessionStatus = "planned" | "taught" | "cancelled";
 type LiveSessionStatus = "waiting" | "active" | "paused" | "completed" | "closed";
 type LiveQuestionState = "pending" | "open" | "closed" | "revealed";
 type MaterialKind = "slide" | "document" | "link";
+export type CoinReason = "submission" | "milestone";
 type Skill = "grammar" | "kanji" | "vocab" | "reading" | "listening";
 
 export type Database = {
@@ -489,11 +490,77 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["session_reports"]["Insert"]>;
         Relationships: [];
       };
+      study_days: {
+        Row: {
+          student_id: string;
+          day: string;
+          restored_on: string | null;
+          created_at: string;
+        };
+        Insert: {
+          student_id: string;
+          day: string;
+          restored_on?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["study_days"]["Insert"]>;
+        Relationships: [];
+      };
+      student_streaks: {
+        Row: {
+          student_id: string;
+          days: number;
+          started_on: string;
+          last_day: string;
+        };
+        Insert: {
+          student_id: string;
+          days: number;
+          started_on: string;
+          last_day: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["student_streaks"]["Insert"]>;
+        Relationships: [];
+      };
+      coin_entries: {
+        Row: {
+          id: string;
+          student_id: string;
+          class_id: string | null;
+          reason: CoinReason;
+          source_key: string;
+          base_amount: number;
+          multiplier: number;
+          bonus: number;
+          amount: number;
+          earned_on: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          student_id: string;
+          class_id?: string | null;
+          reason: CoinReason;
+          source_key: string;
+          base_amount: number;
+          multiplier?: number;
+          bonus?: number;
+          earned_on: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["coin_entries"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
       is_admin: { Args: never; Returns: boolean };
       is_assigned_to_me: { Args: { p_assignment: string }; Returns: boolean };
+      class_leaderboard: {
+        Args: { p_class: string; p_period: "week" | "month" };
+        Returns: { student_id: string; full_name: string; streak_days: number; coins: number; rank: number }[];
+      };
+      coin_balance: { Args: { p_student: string }; Returns: number };
     };
     Enums: {
       user_role: UserRole;
@@ -505,6 +572,7 @@ export type Database = {
       live_session_status: LiveSessionStatus;
       live_question_state: LiveQuestionState;
       material_kind: MaterialKind;
+      coin_reason: CoinReason;
       import_status: "uploaded" | "extracting" | "draft" | "published" | "failed";
       extraction_method: "text" | "ai";
     };
