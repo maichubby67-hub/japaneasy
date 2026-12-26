@@ -11,3 +11,5 @@ Run the migrations and permission checks on a throwaway local Postgres, never on
 7. `20261229000000_streak_and_coins.sql`
 8. `rewards_rls.sql` (streak, coins and leaderboard permissions; adds a student the next file counts)
 9. `pins_rls.sql` (private codes: who reads them, limit on wrong guesses, avatars)
+10. `20261230000000_live_classroom_realtime.sql`
+11. `live_rls.sql` (live class: who runs it, listens and answers; repeated and late requests)
