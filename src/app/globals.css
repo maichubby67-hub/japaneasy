@@ -298,6 +298,18 @@ ruby rt {
   font-weight: 600;
   white-space: nowrap;
 }
+/* How many students got something wrong. */
+.hoa .count-badge {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--count-bad);
+  color: var(--count-bad-ink);
+  font-weight: 700;
+}
 /* Top bar: one plain soft color taken from the palette. */
 .hoa .top-band {
   background: var(--petal);

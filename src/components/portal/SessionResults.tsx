@@ -6,8 +6,9 @@ import { JaText } from "@/components/exams/JaText";
 import { PORTAL, SESSION_PROGRESS } from "@/constants/labels.vi";
 import { dayMonth } from "@/domain/calendar";
 import { averageScore, completionPercent, summarizeWork, workAccuracyPercent } from "@/domain/progress";
-import { hardQuestions, topicsToReview } from "@/domain/session-report";
+import { topicsToReview } from "@/domain/session-report";
 import type { SessionProgress, SessionStudent } from "@/lib/session-reports";
+import { HardQuestions } from "./HardQuestions";
 import { percentOrNA, ProgressPair, ProgressPairLegend } from "./ProgressPair";
 import { StudentAnswers } from "./StudentAnswers";
 import { StatGrid, STATUS_CHIP } from "./StudentWork";
@@ -25,12 +26,9 @@ export function SessionResults({ session }: { session: SessionProgress }) {
       className="panel space-y-4 p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="font-head text-fluid-h2">
-            {SESSION_PROGRESS.sessionTitle(session.level, session.lesson, session.sessionNo)}
-          </h2>
-          <p className="text-muted">{session.content}</p>
-        </div>
+        <h2 className="font-head text-fluid-h2">
+          {SESSION_PROGRESS.sessionTitle(session.level, session.lesson, session.sessionNo)}
+        </h2>
         {homework.length > 0 && (
           <span
             className={`chip ${isFinal ? "bg-[color:var(--event-complete)]" : "bg-[color:var(--event-due)]"}`}
@@ -54,14 +52,7 @@ export function SessionResults({ session }: { session: SessionProgress }) {
             ]}
           />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(18rem,100%),1fr))] items-start gap-4">
-            <ReviewList
-              title={SESSION_PROGRESS.hard}
-              rows={hardQuestions(homework).map((q) => ({
-                id: q.id,
-                text: q.label,
-                value: SESSION_PROGRESS.wrongStudents(q.wrongStudents),
-              }))}
-            />
+            <HardQuestions homework={homework} />
             <ReviewList
               title={SESSION_PROGRESS.review}
               rows={topicsToReview(homework).map((t) => ({

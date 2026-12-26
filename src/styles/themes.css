@@ -40,6 +40,8 @@
  */
 [data-theme^="hoa-"] {
   --event-teaching: #fadbe3;
+  --count-bad: #c93a45;
+  --count-bad-ink: #ffffff;
   --event-due: #d5e4f8;
   --event-complete: #d3ebcb;
   --event-overdue: #f8c0b4;

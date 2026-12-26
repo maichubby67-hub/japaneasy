@@ -533,7 +533,7 @@ export const SESSION_PROGRESS = {
   allLevels: "Tất cả",
   empty: "Chưa có buổi dạy nào.",
   more: "Xem buổi cũ hơn",
-  sessionTitle: (level: string, lesson: number, session: number) => `${level} · Bài ${lesson} · Buổi ${session}`,
+  sessionTitle: (level: string, lesson: number, session: number) => `${level} - Bài ${lesson}(${session})`,
   finished: (done: number, all: number) => `${done}/${all}`,
   noHomework: "Chưa giao bài",
   frozen: "Đã chốt",
@@ -550,7 +550,8 @@ export const SESSION_PROGRESS = {
   hard: "Câu hay sai",
   wrongStudents: (n: number) => `${n} bạn sai`,
   review: "Cần ôn lại",
-  students: "Từng học viên",
+  wrongBox: "Sai:",
+  students: "Danh sách chi tiết",
   columns: {
     student: "Học viên",
     progress: "Tiến độ",

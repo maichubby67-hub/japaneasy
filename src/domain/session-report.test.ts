@@ -5,6 +5,7 @@ import {
   answerTexts,
   buildHomeworkReport,
   canFreeze,
+  boxResults,
   hardQuestions,
   isEnrolledAt,
   sessionCutoff,
@@ -95,6 +96,19 @@ describe("session results", () => {
   it("finds hard questions and weak topics", () => {
     expect(hardQuestions([h]).map((q) => [q.id, q.wrongStudents])).toEqual([["q1", 2]]);
     expect(topicsToReview([h])).toEqual([{ topic: "～です", accuracy: 25 }]);
+  });
+
+  it("tells which answer box is wrong", () => {
+    const exact = (key: string) => ({ mode: "exact" as const, keys: [key] });
+    const question: AssignedQuestion = {
+      id: "w",
+      kind: "workbook",
+      exerciseId: "e",
+      points: 2,
+      item: { id: "w", kind: "blanks", prompt: "（　）（　）", inline: true, blanks: [exact("は"), exact("が")] },
+    };
+    expect(boxResults(question, ["は", "を"])).toEqual([true, false]);
+    expect(boxResults(question, null)).toEqual([false, false]);
   });
 
   it("survives storage unchanged", () => {
