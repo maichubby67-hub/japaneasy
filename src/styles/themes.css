@@ -329,6 +329,7 @@
   --tile-3: #d95c8f;
   --tile-3-ink: #ffffff;
   --floating-char: color-mix(in srgb, var(--ink) 20%, transparent);
+  --cloud-line: #a9c7ec;
   --wheel: #e0709f;
   --wheel-spoke: #fbc4da;
 }

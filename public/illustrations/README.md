@@ -38,7 +38,7 @@ house-on-the-meadow picture, with its grass continued downwards.
 | --- | --- |
 | `bike-bunny.webp` | Loading screen (`src/components/lms/Loading.tsx`) |
 | `unicorn-hamster.svg` | Loading screen; the owner's picture cut into parts that move |
-| `cloud-flyer.svg`, `onigiri-walker.svg` | Loading screen; original characters drawn for this site |
+| `flying-still.webp`, `swim-ring-still.webp` | Loading screen; cut out of the owner's pictures, shown as still pictures |
 | `onigiri.svg`, `blossom.svg`, `dango.svg` | Its three tiles; Noto Emoji by Google, Apache License 2.0 |
 
 `bike-bunny.webp` joins two of the owner's pictures: the white rabbit's head on

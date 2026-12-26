@@ -1,9 +1,21 @@
 "use client";
 
+import { Cloud, Sparkle } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LMS } from "@/constants/labels.vi";
-import { BIKE_BUNNY, FLOATING_CHARS, GUEST_RIDERS, TILE_EMOJI, TILE_EMOJI_SIZE } from "@/constants/loading";
+import {
+  BIKE_BUNNY,
+  FLOATING_CHARS,
+  GUEST_RIDERS,
+  PETAL_SRC,
+  SCENE_CLOUDS,
+  SCENE_PETALS,
+  SCENE_SPARKLES,
+  TILE_EMOJI,
+  TILE_EMOJI_SIZE,
+  type GuestRider,
+} from "@/constants/loading";
 import { withBasePath } from "@/lib/base-path";
 import { currentRide, markLoadingEnd } from "@/lib/loading-clock";
 
@@ -31,11 +43,11 @@ function BikeBunny() {
   );
 }
 
-function GuestRider({ rider }: { rider: (typeof GUEST_RIDERS)[number] }) {
+function Guest({ rider }: { rider: GuestRider }) {
   return (
     <div
       className="loading-guest"
-      style={{ "--scale": rider.scale, "--lift": `${rider.lift}%` } as CSSProperties}
+      style={{ "--scale": rider.scale } as CSSProperties}
     >
       <Image
         src={withBasePath(rider.src)}
@@ -49,9 +61,46 @@ function GuestRider({ rider }: { rider: (typeof GUEST_RIDERS)[number] }) {
   );
 }
 
-/** Loading screen: a character travels along the progress bar. `compact` leaves out the tiles, for part of a page. */
+/** Clouds, petals and sparkles moving around a picture that itself stays still. */
+function Scenery() {
+  return (
+    <div className="loading-scene">
+      {SCENE_CLOUDS.map(({ top, size, delay }) => (
+        <span
+          key={top}
+          className="loading-cloud"
+          style={{ top: `${top}%`, "--delay": `${delay}s` } as CSSProperties}
+        >
+          <Cloud size={size} />
+        </span>
+      ))}
+      {SCENE_PETALS.map(({ left, size, delay }) => (
+        <Image
+          key={left}
+          src={withBasePath(PETAL_SRC)}
+          alt=""
+          width={size}
+          height={size}
+          className="loading-petal"
+          style={{ left: `${left}%`, "--delay": `${delay}s` } as CSSProperties}
+        />
+      ))}
+      {SCENE_SPARKLES.map(({ left, top, size, delay }) => (
+        <Sparkle
+          key={left}
+          size={size}
+          className="loading-sparkle"
+          style={{ left: `${left}%`, top: `${top}%`, "--delay": `${delay}s` } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Loading screen: a character on the progress bar. `compact` leaves out the tiles, for part of a page. */
 export function Loading({ compact = false }: { compact?: boolean }) {
   const [{ elapsed, guest }] = useState(currentRide);
+  const isStill = guest !== null && GUEST_RIDERS[guest].still;
   useEffect(() => markLoadingEnd, []);
 
   return (
@@ -104,11 +153,15 @@ export function Loading({ compact = false }: { compact?: boolean }) {
         aria-hidden
         className="loading-road"
       >
+        {isStill && <Scenery />}
         <div className="loading-bar">
           <div className="loading-fill" />
         </div>
-        <div className="loading-ride">
-          {guest === null ? <BikeBunny /> : <GuestRider rider={GUEST_RIDERS[guest]} />}
+        <div
+          className="loading-ride"
+          data-still={isStill || undefined}
+        >
+          {guest === null ? <BikeBunny /> : <Guest rider={GUEST_RIDERS[guest]} />}
         </div>
       </div>
     </div>

@@ -125,7 +125,43 @@
   width: 100%;
   height: auto;
 }
-/* The other characters move inside their own files. */
+/* Still pictures stay in the middle; only the bar moves. */
+.loading-ride[data-still] {
+  animation: none;
+  transform: translateX(50%);
+}
+.loading-ride[data-still] .loading-guest {
+  left: calc(var(--width) * -0.5);
+}
+/* Our own decoration behind a still picture, fading out at both sides. */
+.loading-scene {
+  position: absolute;
+  inset: 0 -1.75rem 1.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent);
+}
+.loading-cloud {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: var(--cloud-line);
+  animation: loading-cloud 7s linear calc(var(--delay) * -1) infinite;
+}
+.loading-cloud svg {
+  fill: var(--surface);
+}
+.loading-petal {
+  position: absolute;
+  top: -1.5rem;
+  animation: loading-petal 3.4s linear calc(var(--delay) * -1) infinite;
+}
+.loading-sparkle {
+  position: absolute;
+  color: var(--wheel);
+  fill: var(--wheel-spoke);
+  animation: loading-twinkle 1.5s ease-in-out calc(var(--delay) * -1) infinite;
+}
+/* The unicorn moves inside its own file. */
 .loading-guest {
   --width: calc(var(--rider) * var(--scale));
   position: absolute;
@@ -137,7 +173,6 @@
   display: block;
   width: 100%;
   height: auto;
-  transform: translateY(calc(var(--lift) * -1));
 }
 /* Spokes turn behind the holes of the picture; the outer box keeps them oval. */
 .loading-wheel {
@@ -222,6 +257,33 @@
 @keyframes loading-drift {
   to {
     transform: translateY(740px) rotate(50deg);
+  }
+}
+@keyframes loading-cloud {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-4rem);
+  }
+}
+@keyframes loading-petal {
+  50% {
+    transform: translate(10px, 90px) rotate(110deg);
+  }
+  to {
+    transform: translate(-4px, 200px) rotate(230deg);
+  }
+}
+@keyframes loading-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
   }
 }
 @media (prefers-reduced-motion: reduce) {
