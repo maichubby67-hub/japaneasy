@@ -1,11 +1,18 @@
 # Japaneasy (Vibecode LMS)
 
-Private LMS for JLPT N5/N4 Japanese classes. Rules for all coding agents: see `INSTRUCTIONS.md`.
+LMS for JLPT N5/N4 Japanese classes. Rules for all coding agents: see `INSTRUCTIONS.md`.
 
-Current state: clickable prototype with mock Lesson 1 data (no backend yet).
+- **Site**: Next.js static export on GitHub Pages. `.github/workflows/deploy.yml` checks and publishes every push to `main`.
+- **Data, sign-in, permissions**: Supabase. Schema in `supabase/migrations/`; Row Level Security decides who can read and write what.
+- **Server code**: Supabase Edge Functions in `supabase/functions/`. `homework` serves questions without answers and grades submissions; `extract-pdf` reads scanned PDFs with Claude (needs the project secret `ANTHROPIC_API_KEY`).
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm test           # Vitest domain tests
+npm run dev              # http://localhost:3000 (needs .env.local, see below)
+npm test                 # Vitest tests
+npm run build            # static site in out/
+npm run build:functions  # one deployable file per Edge Function in supabase/functions/dist/
 ```
+
+`.env.local` needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (both public; the values are in the workflow).
+Edge Functions are deployed separately from the site: build them, then deploy each `dist/<name>/index.js` as `index.js`.

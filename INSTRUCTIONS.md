@@ -6,7 +6,7 @@ Single Source of Truth: `INSTRUCTIONS.md` is the shared instruction file for all
 
 - Private, free, internal LMS for my own Japanese classes (JLPT N5 and N4, textbook: Minna no Nihongo).
 - Roles: `admin` (the teacher, me) and `student`. All students are adults (18+). Students mainly use laptops.
-- Stack: Next.js (App Router, TypeScript) + Tailwind + shadcn/ui, Supabase (Postgres, Auth, RLS, Realtime, Storage), Vercel (Hobby), Resend (email).
+- Stack: Next.js (App Router, TypeScript) + Tailwind + shadcn/ui, Supabase (Postgres, Auth, RLS, Realtime, Storage, Edge Functions), GitHub Pages (static export), Resend (email).
 - UI language: Vietnamese, with Japanese learning content. Code language: English only (see Code & Language Style).
 
 ## Domain Rules (Single Source of Truth for Business Logic)
@@ -28,7 +28,7 @@ Single Source of Truth: `INSTRUCTIONS.md` is the shared instruction file for all
 - Do not merge branches unless I explicitly ask.
 - Do not rename branches or change remote settings.
 - Do not run GitHub PR workflows.
-- Pushing to `main` deploys to production on Vercel immediately. Students may be in class. Never push while I say a class is running, and never push a change that has not passed `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.
+- Pushing to `main` deploys to production on GitHub Pages (`.github/workflows/deploy.yml`) within a few minutes. Students may be in class. Never push while I say a class is running, and never push a change that has not passed `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.
 
 ## Commit & Push Rules
 
@@ -99,7 +99,7 @@ Human-in-the-loop: present the plan or diff first, offer clickable approval opti
 
 - Every table has RLS enabled in the same migration that creates it. Students can only read and write their own rows; only `admin` can read all students.
 - All schema changes are SQL files in `supabase/migrations/`. Never change the schema through the dashboard.
-- Never expose the `service_role` key to the browser. Server-only code lives in Server Actions, Route Handlers or Edge Functions.
+- Never expose the `service_role` key to the browser. The site is static files, so all server-only code lives in Supabase Edge Functions (`supabase/functions/`).
 - Correct answers are never sent to the client before the student submits. Grading runs on the server.
 - Live quiz uses Supabase Realtime channels per session; answer submission is still written to the `attempts` table on the server.
 - Collect only name, email and class. No birth date, phone number or address.
@@ -127,7 +127,7 @@ Human-in-the-loop: present the plan or diff first, offer clickable approval opti
 - No magic numbers: timeouts, quiz timers, score weights, pass thresholds, pagination sizes are exported named constants in `src/constants/`.
 - All user-facing strings, `title`, `aria-label` and tooltips come from a central labels module (e.g. `src/constants/labels.vi.ts`), never loose literals in components.
 - Multi-attribute JSX: one attribute per line.
-- Prefer modern declarative patterns: Server Components by default, Client Components only for interactivity; no manual DOM manipulation.
+- Prefer modern declarative patterns: Server Components (rendered at build time) by default, Client Components for interactivity and for anything that reads Supabase; no manual DOM manipulation.
 - Weigh long-term maintainability over quick hacks.
 
 ## Modern Tooling & Anti-Reinvention Rules
