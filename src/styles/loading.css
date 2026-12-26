@@ -28,7 +28,7 @@
 .loading:not([data-compact]) {
   --card-height: clamp(29rem, 36vw, 40rem);
   min-height: var(--card-height);
-  margin-top: max(0px, (100dvh - var(--card-height)) / 2 - 2.25rem);
+  margin-top: max(0px, (100dvh - var(--card-height)) / 2 - 4.5rem);
 }
 
 .loading-tiles {

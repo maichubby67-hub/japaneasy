@@ -148,13 +148,19 @@ export default function EntryPage() {
   }, [router, home]);
 
   function content() {
+    // The loading screen is a card of its own, so it stays outside the panel.
     if (!viewer || !loaded || home) return <Loading />;
-    if (!loaded.ok) return <p role="alert">{ENTRY.failed}</p>;
     return (
-      <EntryForm
-        classes={loaded.data.classes}
-        removed={viewer.state === "no_profile"}
-      />
+      <div className="panel mx-auto max-w-xl p-5 md:p-7">
+        {loaded.ok ? (
+          <EntryForm
+            classes={loaded.data.classes}
+            removed={viewer.state === "no_profile"}
+          />
+        ) : (
+          <p role="alert">{ENTRY.failed}</p>
+        )}
+      </div>
     );
   }
 
@@ -172,7 +178,7 @@ export default function EntryPage() {
           {ENTRY.exams}
         </Link>
       </header>
-      <main className="panel mx-auto max-w-xl p-5 md:p-7">{content()}</main>
+      <main>{content()}</main>
       <PaletteButton />
     </>
   );
