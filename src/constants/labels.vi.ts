@@ -437,7 +437,6 @@ export const PORTAL = {
   submittedOf: (a: number, n: number) => `${a}/${n}`,
   deadlines: "Hạn nộp",
   noDeadlines: "Chưa có bài nào.",
-  levelTitle: (level: string, title: string) => `${level} · ${title}`,
   weekdayDate: (weekday: string, date: string) => `${weekday} ${date}`,
   // Google Calendar status
   google: {
