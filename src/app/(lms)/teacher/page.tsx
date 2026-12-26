@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { requireAdmin } from "@/lib/auth";
 
 const CARDS = [
   { href: ROUTES.teacherClasses, label: LMS.nav.classes },
@@ -9,8 +8,7 @@ const CARDS = [
   { href: ROUTES.teacherAssignments, label: LMS.nav.assignments },
 ];
 
-export default async function TeacherHubPage() {
-  await requireAdmin();
+export default function TeacherHubPage() {
   return (
     <section className="sticker space-y-4 p-6">
       <h1 className="font-head text-2xl font-bold">{LMS.teacherHubTitle}</h1>

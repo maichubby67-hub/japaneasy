@@ -1,4 +1,4 @@
-// Supabase settings come from Vercel environment variables. Until they are
+// Public Supabase settings, inlined at build time (see .github/workflows). Until they are
 // set, the real (non-prototype) pages show a "not configured" notice.
 
 export interface SupabasePublicConfig {

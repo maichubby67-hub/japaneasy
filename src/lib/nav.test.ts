@@ -21,6 +21,12 @@ describe("navState", () => {
     expect(s.backHref).toBe(ROUTES.homework);
   });
 
+  it("treats a trailing slash as the same page", () => {
+    const s = navState(TEACHER_LINKS, `${ROUTES.teacherClasses}/`);
+    expect(s.active?.href).toBe(ROUTES.teacherClasses);
+    expect(s.backHref).toBeNull();
+  });
+
   it("does not match a path that only shares a text prefix", () => {
     const s = navState(STUDENT_LINKS, "/homeworkx");
     expect(s.active).toBeNull();

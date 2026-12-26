@@ -35,7 +35,8 @@ export const BYTES_PER_MB = 1024 * 1024;
 export const PDF_BUCKET = "pdf-imports";
 /** Below this many text characters per page, a PDF is treated as a scan. */
 export const MIN_TEXT_CHARS_PER_PAGE = 40;
-export const PDF_IMPORT_MAX_DURATION_SECONDS = 300;
+/** How long the AI service may use the signed link to the uploaded PDF. */
+export const PDF_SIGNED_URL_SECONDS = 300;
 export const AI_EXTRACTION_MODEL = "claude-opus-5-5";
 export const AI_EXTRACTION_MAX_TOKENS = 32000;
 /** Supabase email OTP codes are 6 digits by default (configurable up to 10). */

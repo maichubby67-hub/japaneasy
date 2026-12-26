@@ -14,6 +14,7 @@ import {
   type WorkbookGroup,
   type WorkbookItem,
 } from "@/domain/workbook";
+import { withBasePath } from "@/lib/base-path";
 import { JaText } from "./JaText";
 
 export interface GroupViewProps {
@@ -332,7 +333,7 @@ export function WorkbookGroupView(props: GroupViewProps) {
         {group.images?.map((img, i) => (
           <Image
             key={img.src}
-            src={img.src}
+            src={withBasePath(img.src)}
             width={img.width}
             height={img.height}
             alt={EXAM.exerciseImage(i + 1)}

@@ -4,15 +4,17 @@ import { CircleUserRound, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { LMS } from "@/constants/labels.vi";
-import { ROUTES } from "@/constants/routes";
 import type { NavLink } from "@/lib/nav";
+import { getSupabase } from "@/lib/supabase/client";
+
+/** RoleGate sends the user to the login page once the session is gone. */
+async function signOut() {
+  await getSupabase().auth.signOut();
+}
 
 export function SignOutButton({ className = "" }: { className?: string }) {
   return (
-    <form
-      action={ROUTES.signOut}
-      method="post"
-    >
+    <form action={signOut}>
       <button
         type="submit"
         className={`pill whitespace-nowrap bg-accent text-sm ${className}`}

@@ -1,8 +1,10 @@
 "use client";
 
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { LMS } from "@/constants/labels.vi";
 
-export default function LmsError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function LmsError({ error, reset }: { error: Error; reset: () => void }) {
+  const { reset: clearFailedQueries } = useQueryErrorResetBoundary();
   return (
     <section
       role="alert"
@@ -10,11 +12,14 @@ export default function LmsError({ error, reset }: { error: Error & { digest?: s
     >
       <h1 className="font-head text-2xl font-bold">{LMS.errorTitle}</h1>
       <p>{LMS.errorBody}</p>
-      {error.digest && <p className="font-mono text-sm">{error.digest}</p>}
+      <p className="break-words font-mono text-sm">{error.message}</p>
       <button
         type="button"
         className="pill bg-primary"
-        onClick={reset}
+        onClick={() => {
+          clearFailedQueries();
+          reset();
+        }}
       >
         {LMS.errorRetry}
       </button>

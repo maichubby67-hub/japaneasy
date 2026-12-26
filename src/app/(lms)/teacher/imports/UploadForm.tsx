@@ -8,7 +8,7 @@ import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import type { Skill } from "@/domain/types";
 import { inputClass, LESSON_OPTIONS, SESSION_NUMBERS, SKILLS } from "@/components/lms/fields";
-import { createBrowserSupabase } from "@/lib/supabase/browser";
+import { getSupabase } from "@/lib/supabase/client";
 import { startImport } from "./actions";
 
 interface FormValues {
@@ -20,7 +20,7 @@ interface FormValues {
 
 const PDF_MIME = "application/pdf";
 
-export function UploadForm({ url, publishableKey }: { url: string; publishableKey: string }) {
+export function UploadForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const {
@@ -37,14 +37,13 @@ export function UploadForm({ url, publishableKey }: { url: string; publishableKe
     if (!file || file.type !== PDF_MIME) return setError(LMS.fileNotPdf);
     if (file.size > PDF_MAX_MB * BYTES_PER_MB) return setError(LMS.fileTooBig(PDF_MAX_MB));
 
-    const supabase = createBrowserSupabase(url, publishableKey);
     const storagePath = `${crypto.randomUUID()}.pdf`;
-    const { error: uploadError } = await supabase.storage
+    const { error: uploadError } = await getSupabase().storage
       .from(PDF_BUCKET)
       .upload(storagePath, file, { contentType: PDF_MIME });
     if (uploadError) return setError(LMS.errorGeneric);
 
-    const result = await startImport({
+    const result = await startImport(file, {
       storagePath,
       fileName: file.name,
       lesson: Number(values.lesson),

@@ -1,16 +1,32 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
+import { Loading } from "@/components/lms/Loading";
+import { Ribbon } from "@/components/Ribbon";
 import { N4_FIRST_LESSON } from "@/constants/app";
 import { LMS } from "@/constants/labels.vi";
-import { Ribbon } from "@/components/Ribbon";
 import { DraftListSchema } from "@/domain/schemas";
-import { requireAdmin } from "@/lib/auth";
+import { getSupabase } from "@/lib/supabase/client";
+import { useIdParam } from "@/lib/use-id-param";
 import { ReviewEditor } from "./ReviewEditor";
 
-export default async function ImportReviewPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const { supabase } = await requireAdmin();
-  const { data: imp } = await supabase.from("pdf_imports").select("*").eq("id", id).maybeSingle();
-  if (!imp) notFound();
+async function loadImport(id: string) {
+  const { data } = await getSupabase().from("pdf_imports").select("*").eq("id", id).maybeSingle().throwOnError();
+  return data;
+}
+
+export default function ImportReviewPage() {
+  const id = useIdParam();
+  const { data: imp } = useQuery({
+    queryKey: ["imports", id],
+    queryFn: () => loadImport(id),
+    // The editor starts from these drafts: always open the latest, never swap them mid-edit.
+    gcTime: 0,
+    staleTime: Infinity,
+  });
+  if (imp === undefined) return <Loading />;
+  if (imp === null) notFound();
 
   const drafts = DraftListSchema.safeParse(imp.drafts);
   const list = drafts.success ? drafts.data : [];

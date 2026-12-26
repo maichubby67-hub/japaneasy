@@ -1,4 +1,4 @@
-import type { Profile } from "@/lib/auth";
+import type { Profile } from "@/lib/viewer";
 import { ShellHeader } from "./ShellHeader";
 
 /**

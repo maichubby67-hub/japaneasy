@@ -1,22 +1,18 @@
-"use server";
-
-import { headers } from "next/headers";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { LoginSchema, VerifyCodeSchema, type LoginInput, type VerifyCodeInput } from "@/domain/schemas";
-import { homeFor, loadViewer } from "@/lib/auth";
 import { describeAuthError } from "@/lib/auth-errors";
-import { createClient } from "@/lib/supabase/server";
+import { withBasePath } from "@/lib/base-path";
+import { getSupabase } from "@/lib/supabase/client";
+import { homeFor, loadViewer } from "@/lib/viewer";
 
 export async function sendMagicLink(input: LoginInput): Promise<{ ok: true } | { ok: false; error: string }> {
   const parsed = LoginSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: LMS.invalidEmail };
-  const origin = (await headers()).get("origin") ?? "";
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({
+  const { error } = await getSupabase().auth.signInWithOtp({
     email: parsed.data.email,
     options: {
-      emailRedirectTo: `${origin}${ROUTES.authCallback}`,
+      emailRedirectTo: `${window.location.origin}${withBasePath(ROUTES.authCallback)}/`,
       data: parsed.data.fullName ? { full_name: parsed.data.fullName } : undefined,
     },
   });
@@ -33,7 +29,7 @@ export async function verifyLoginCode(
 ): Promise<{ ok: true; next: string } | { ok: false; error: string }> {
   const parsed = VerifyCodeSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: LMS.authErrors.codeFormat };
-  const supabase = await createClient();
+  const supabase = getSupabase();
   // "email" covers both sign-in and first sign-up codes on current Supabase;
   // older projects issue first sign-up codes as "signup", so try that next.
   let error = null;

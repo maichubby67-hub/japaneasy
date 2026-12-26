@@ -1,4 +1,3 @@
-import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
@@ -27,7 +26,8 @@ Return every exercise question in reading order.
 - Put a reading passage that several questions share in "passage" of each of those questions; otherwise null.
 - Skip instructions, headings, page numbers and anything that is not a question.`;
 
-export async function extractWithAi(pdf: Uint8Array, defaults: DraftDefaults): Promise<DraftQuestion[]> {
+/** `pdfUrl` is a short-lived signed link, so the file never passes through this function. */
+export async function extractWithAi(pdfUrl: string, defaults: DraftDefaults): Promise<DraftQuestion[]> {
   const client = new Anthropic();
   const response = await client.beta.messages.parse({
     model: AI_EXTRACTION_MODEL,
@@ -42,11 +42,7 @@ export async function extractWithAi(pdf: Uint8Array, defaults: DraftDefaults): P
         content: [
           {
             type: "document",
-            source: {
-              type: "base64",
-              media_type: "application/pdf",
-              data: Buffer.from(pdf).toString("base64"),
-            },
+            source: { type: "url", url: pdfUrl },
           },
           { type: "text", text: "Extract the exercise questions from this worksheet." },
         ],

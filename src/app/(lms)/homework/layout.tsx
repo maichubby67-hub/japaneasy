@@ -1,9 +1,5 @@
-import { AppShell } from "@/components/lms/AppShell";
-import { requireStudent } from "@/lib/auth";
+import { RoleGate } from "@/components/lms/RoleGate";
 
-export default async function HomeworkLayout({ children }: { children: React.ReactNode }) {
-  const { profile } = await requireStudent();
-  return (
-    <AppShell profile={profile}>{children}</AppShell>
-  );
+export default function HomeworkLayout({ children }: { children: React.ReactNode }) {
+  return <RoleGate area="student">{children}</RoleGate>;
 }

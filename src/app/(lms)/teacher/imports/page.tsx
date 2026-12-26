@@ -1,14 +1,14 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
+import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
-import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
-import { getSupabaseConfig } from "@/lib/supabase/config";
+import { getSupabase } from "@/lib/supabase/client";
 import { UploadForm } from "./UploadForm";
-
-// Must be a literal: Next.js reads segment config statically (= PDF_IMPORT_MAX_DURATION_SECONDS).
-export const maxDuration = 300;
 
 const TEMPLATE_EXAMPLE = `Bài 27
 1. 日本語が＿＿＿。
@@ -18,23 +18,25 @@ B. はなします
 2. わたしは ピアノが ＿＿＿。
 Đáp án: ひけます / 弾けます`;
 
-export default async function ImportsPage() {
-  const { supabase } = await requireAdmin();
-  const config = getSupabaseConfig()!;
-  const { data: imports } = await supabase
+async function loadImports() {
+  const { data } = await getSupabase()
     .from("pdf_imports")
     .select("id, file_name, lesson, status, method, created_at")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .throwOnError();
+  return data;
+}
+
+export default function ImportsPage() {
+  const { data: imports } = useQuery({ queryKey: ["imports"], queryFn: loadImports });
+  if (!imports) return <Loading />;
 
   return (
     <>
       <section className="sticker space-y-4 p-6">
         <Ribbon n={1}>{LMS.importsTitle}</Ribbon>
         <p>{LMS.importsIntro}</p>
-        <UploadForm
-          url={config.url}
-          publishableKey={config.publishableKey}
-        />
+        <UploadForm />
         <details>
           <summary className="cursor-pointer font-bold">{LMS.importTemplateTitle}</summary>
           <pre className="mt-2 whitespace-pre-wrap rounded-2xl border-[3px] border-ink bg-bg p-4 font-body">
@@ -44,9 +46,9 @@ export default async function ImportsPage() {
       </section>
       <section className="sticker space-y-3 p-6">
         <Ribbon n={2}>{LMS.reviewTitle}</Ribbon>
-        {!imports?.length && <p>{LMS.importsEmpty}</p>}
+        {imports.length === 0 && <p>{LMS.importsEmpty}</p>}
         <ul className="space-y-2">
-          {imports?.map((imp) => (
+          {imports.map((imp) => (
             <li key={imp.id}>
               <Link
                 href={ROUTES.teacherImport(imp.id)}

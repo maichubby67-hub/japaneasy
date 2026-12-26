@@ -101,9 +101,10 @@ export const L = {
 
 /** Labels for the real (Supabase-backed) LMS pages. */
 export const LMS = {
+  loading: "Đang tải…",
   notConfigured: "Chưa kết nối Supabase",
   notConfiguredBody:
-    "Cô cần thêm NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY vào Vercel rồi deploy lại.",
+    "Bản web này được tạo mà thiếu NEXT_PUBLIC_SUPABASE_URL hoặc NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (xem .github/workflows/deploy.yml).",
   loginTitle: "Đăng nhập",
   loginIntro: "Nhập email, hệ thống sẽ gửi cho bạn một đường link đăng nhập.",
   emailLabel: "Email",
@@ -125,8 +126,8 @@ export const LMS = {
       "Email mặc định của Supabase chỉ gửi được tới email của thành viên trong project Supabase. Cần nối dịch vụ gửi email riêng (SMTP) để gửi cho học viên.",
     emailDisabled: "Đăng nhập bằng email đang bị tắt trong Supabase (Authentication → Sign In / Providers → Email).",
     signupDisabled: "Supabase đang chặn tạo tài khoản mới (Authentication → Sign In / Providers → Allow new users to sign up).",
-    badKey: "Khoá Supabase trên Vercel không đúng. Kiểm tra lại NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
-    badUrl: "Không kết nối được Supabase. Kiểm tra lại NEXT_PUBLIC_SUPABASE_URL trên Vercel.",
+    badKey: "Khoá Supabase của trang web không đúng. Kiểm tra lại NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY trong .github/workflows/deploy.yml.",
+    badUrl: "Không kết nối được Supabase. Kiểm tra mạng rồi thử lại; nếu vẫn lỗi, vào Supabase xem project có đang bị tạm dừng không.",
     smtp: "Supabase không gửi được email. Kiểm tra cài đặt SMTP trong Supabase.",
     linkInvalid:
       "Link đăng nhập đã hết hạn hoặc đã được dùng rồi (mỗi link chỉ dùng được 1 lần). Hãy gửi link mới và bấm vào link trong email mới nhất.",
@@ -282,9 +283,9 @@ export const LMS = {
   tryAgain: "Làm lại",
   loadProblemTitle: "Chưa mở được bài tập",
   loadProblemBody:
-    "Máy chủ không đọc được câu hỏi. Thường là do thiếu SUPABASE_SERVICE_ROLE_KEY trên Vercel (hoặc khoá sai). Chi tiết:",
+    "Máy chủ không đọc được câu hỏi. Tải lại trang để thử lại. Chi tiết:",
   errorTitle: "Ối, có lỗi rồi",
-  errorBody: "Trang này gặp lỗi trên máy chủ. Bấm thử lại; nếu vẫn lỗi, gửi mã dưới đây cho người làm web.",
+  errorBody: "Trang này gặp lỗi khi tải dữ liệu. Kiểm tra mạng rồi bấm thử lại; nếu vẫn lỗi, gửi dòng dưới đây cho người làm web.",
   errorRetry: "Thử lại",
   previewAsStudent: "Xem như học viên",
   previewBanner: "Bạn đang xem bài này như học viên. Bài làm thử sẽ được chấm nhưng không lưu.",

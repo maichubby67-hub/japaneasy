@@ -15,9 +15,9 @@ import {
   SKILLS,
 } from "@/constants/app";
 
-const LessonSchema = z.number().int().min(N5_FIRST_LESSON).max(N4_LAST_LESSON);
-const SessionSchema = z.union(SESSION_NUMBERS.map((n) => z.literal(n)));
-const SkillSchema = z.enum(SKILLS);
+export const LessonSchema = z.number().int().min(N5_FIRST_LESSON).max(N4_LAST_LESSON);
+export const SessionSchema = z.union(SESSION_NUMBERS.map((n) => z.literal(n)));
+export const SkillSchema = z.enum(SKILLS);
 const NonEmpty = z.string().trim().min(1);
 
 const DraftBase = {

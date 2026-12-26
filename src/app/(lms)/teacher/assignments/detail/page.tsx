@@ -1,28 +1,51 @@
+"use client";
+
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { inputClass } from "@/components/lms/fields";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { assignmentRecipients } from "@/domain/homework";
-import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
+import { getSupabase } from "@/lib/supabase/client";
+import { useIdParam } from "@/lib/use-id-param";
 import { overrideScore } from "../actions";
 
-export default async function AssignmentDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const { supabase } = await requireAdmin();
-  const { data: assignment } = await supabase.from("assignments").select("*").eq("id", id).maybeSingle();
-  if (!assignment) notFound();
-
+async function loadAssignment(id: string) {
+  const supabase = getSupabase();
+  const { data: assignment } = await supabase
+    .from("assignments")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle()
+    .throwOnError();
+  if (!assignment) return null;
   const [{ data: targets }, { data: attempts }, { data: students }] = await Promise.all([
-    supabase.from("assignment_targets").select("class_id, student_id").eq("assignment_id", id),
-    supabase.from("attempts").select("*").eq("assignment_id", id),
-    supabase.from("profiles").select("id, full_name, email, class_id").eq("role", "student").order("full_name"),
+    supabase.from("assignment_targets").select("class_id, student_id").eq("assignment_id", id).throwOnError(),
+    supabase.from("attempts").select("*").eq("assignment_id", id).throwOnError(),
+    supabase
+      .from("profiles")
+      .select("id, full_name, email, class_id")
+      .eq("role", "student")
+      .order("full_name")
+      .throwOnError(),
   ]);
-  const byStudent = new Map((attempts ?? []).map((a) => [a.student_id, a]));
-  const recipients = assignmentRecipients(targets ?? [], students ?? []);
+  return { assignment, targets, attempts, students };
+}
+
+export default function AssignmentDetailPage() {
+  const id = useIdParam();
+  const queryClient = useQueryClient();
+  const { data } = useQuery({ queryKey: ["assignments", id], queryFn: () => loadAssignment(id) });
+  if (data === undefined) return <Loading />;
+  if (data === null) notFound();
+  const { assignment, targets, attempts, students } = data;
+  const byStudent = new Map(attempts.map((a) => [a.student_id, a]));
+  const recipients = assignmentRecipients(targets, students);
 
   return (
     <section className="sticker space-y-4 p-6">
@@ -63,7 +86,10 @@ export default async function AssignmentDetailPage({ params }: { params: Promise
                   <td className="py-2">
                     {attempt && (
                       <form
-                        action={overrideScore}
+                        action={async (formData) => {
+                          await overrideScore(formData);
+                          await queryClient.invalidateQueries({ queryKey: ["assignments"] });
+                        }}
                         className="flex gap-2"
                       >
                         <input

@@ -24,7 +24,7 @@ type DraftStatus = "idle" | "saving" | "saved" | "failed";
 
 interface Props {
   assignmentId: string;
-  /** Server action that grades: saves an attempt for students, nothing for the teacher preview. */
+  /** Grades the answers: saves an attempt for students, nothing for the teacher preview. */
   submitAction: SubmitHomework;
   /** Autosaves unsubmitted answers (students only; omitted in the teacher preview). */
   saveDraftAction?: SaveHomeworkDraft;

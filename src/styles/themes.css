@@ -30,7 +30,7 @@
 }
 /*
  * V1 pages (/de-thi): five student-selectable palettes after the owner's
- * reference pictures (public/patterns/) plus a dark gray one. Each sets a
+ * reference pictures (src/styles/patterns/) plus a dark gray one. Each sets a
  * page background (--pattern, drawn on a fixed layer behind the page),
  * thin frame lines and the right / wrong / selected colors.
  */
@@ -57,7 +57,7 @@
   --mint-dot: #a9cfa2;
   --sage: #55714e;
   --petal: #fbe3e7;
-  --pattern: url("/patterns/sakura.webp");
+  --pattern: url("./patterns/sakura.webp");
   --pattern-size: 768px auto;
   --pattern-position: 0 0;
 }
@@ -141,7 +141,7 @@
   --mint-dot: #9cc3cf;
   --sage: #4f6e44;
   --petal: #eaf3dc;
-  --pattern: url("/patterns/vine.webp");
+  --pattern: url("./patterns/vine.webp");
   --pattern-size: 768px auto;
   --pattern-position: 0 0;
 }
@@ -168,7 +168,7 @@
   --mint-dot: #b9c9a7;
   --sage: #55714e;
   --petal: #fbeef0;
-  --pattern: url("/patterns/meadow.webp");
+  --pattern: url("./patterns/meadow.webp");
   --pattern-size: 768px auto;
   --pattern-position: 0 0;
 }
@@ -195,7 +195,7 @@
   --mint-dot: #9cc3da;
   --sage: #3f6a85;
   --petal: #eef5f9;
-  --pattern: url("/patterns/dots.webp");
+  --pattern: url("./patterns/dots.webp");
   --pattern-size: 97px auto;
   --pattern-position: 0 0;
 }

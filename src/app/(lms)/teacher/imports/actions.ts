@@ -1,17 +1,12 @@
-"use server";
-
-import { revalidatePath } from "next/cache";
-import { PDF_BUCKET } from "@/constants/app";
-import { ROUTES } from "@/constants/routes";
 import { DraftListSchema, StartImportSchema, type DraftQuestion, type StartImportInput } from "@/domain/schemas";
-import { requireAdmin } from "@/lib/auth";
 import { extractDrafts } from "@/lib/pdf/extract";
+import { getSupabase } from "@/lib/supabase/client";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false };
 
-/** Read an uploaded PDF into draft questions (text parser first, AI if needed). */
-export async function startImport(input: StartImportInput): Promise<Result<{ id: string }>> {
-  const { supabase } = await requireAdmin();
+/** Read a PDF, already uploaded to `storagePath`, into draft questions (text parser first, AI if needed). */
+export async function startImport(file: File, input: StartImportInput): Promise<Result<{ id: string }>> {
+  const supabase = getSupabase();
   const parsed = StartImportSchema.safeParse(input);
   if (!parsed.success) return { ok: false };
   const { storagePath, fileName, ...defaults } = parsed.data;
@@ -24,9 +19,7 @@ export async function startImport(input: StartImportInput): Promise<Result<{ id:
   if (error || !row) return { ok: false };
 
   try {
-    const { data: file, error: downloadError } = await supabase.storage.from(PDF_BUCKET).download(storagePath);
-    if (downloadError || !file) throw downloadError ?? new Error("download failed");
-    const result = await extractDrafts(new Uint8Array(await file.arrayBuffer()), defaults);
+    const result = await extractDrafts(new Uint8Array(await file.arrayBuffer()), storagePath, defaults);
     await supabase
       .from("pdf_imports")
       .update({
@@ -42,12 +35,11 @@ export async function startImport(input: StartImportInput): Promise<Result<{ id:
       .update({ status: "failed", error: e instanceof Error ? e.message : String(e) })
       .eq("id", row.id);
   }
-  revalidatePath(ROUTES.teacherImports);
   return { ok: true, id: row.id };
 }
 
 export async function saveDrafts(importId: string, drafts: DraftQuestion[]): Promise<Result> {
-  const { supabase } = await requireAdmin();
+  const supabase = getSupabase();
   const parsed = DraftListSchema.safeParse(drafts);
   if (!parsed.success) return { ok: false };
   const { error } = await supabase
@@ -60,7 +52,7 @@ export async function saveDrafts(importId: string, drafts: DraftQuestion[]): Pro
 
 /** Copy reviewed drafts into the question bank and close the import. */
 export async function publishImport(importId: string, drafts: DraftQuestion[]): Promise<Result> {
-  const { supabase } = await requireAdmin();
+  const supabase = getSupabase();
   const parsed = DraftListSchema.safeParse(drafts);
   if (!parsed.success || parsed.data.length === 0) return { ok: false };
 
@@ -91,6 +83,5 @@ export async function publishImport(importId: string, drafts: DraftQuestion[]): 
     await supabase.from("pdf_imports").update({ status: "draft", published_at: null }).eq("id", importId);
     return { ok: false };
   }
-  revalidatePath(ROUTES.teacherImports);
   return { ok: true };
 }

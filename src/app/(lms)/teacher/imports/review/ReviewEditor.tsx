@@ -78,7 +78,6 @@ export function ReviewEditor({ importId, initialDrafts, defaults }: Props) {
   const onPublish = handleSubmit(async ({ rows }) => {
     if (await run(rows, publishImport)) {
       router.push(ROUTES.teacherImports);
-      router.refresh();
     }
   });
 

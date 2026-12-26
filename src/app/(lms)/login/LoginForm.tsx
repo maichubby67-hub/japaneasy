@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -11,6 +12,7 @@ import { sendMagicLink, verifyLoginCode } from "./actions";
 
 function CodeForm({ email }: { email: string }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [error, setError] = useState("");
   const {
     register,
@@ -21,8 +23,8 @@ function CodeForm({ email }: { email: string }) {
   async function onSubmit(values: VerifyCodeInput) {
     const result = await verifyLoginCode(values);
     if (!result.ok) return setError(result.error);
+    await queryClient.resetQueries();
     router.push(result.next);
-    router.refresh();
   }
 
   return (

@@ -1,28 +1,37 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { assignmentRecipients } from "@/domain/homework";
-import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
+import { getSupabase } from "@/lib/supabase/client";
 
-export default async function AssignmentsPage() {
-  const { supabase } = await requireAdmin();
+async function loadAssignments() {
+  const supabase = getSupabase();
   const [{ data: assignments }, { data: targets }, { data: attempts }, { data: students }] = await Promise.all([
-    supabase.from("assignments").select("id, title, lesson, due_at").order("due_at", { ascending: false }),
-    supabase.from("assignment_targets").select("assignment_id, class_id, student_id"),
-    supabase.from("attempts").select("assignment_id"),
-    supabase.from("profiles").select("id, class_id").eq("role", "student"),
+    supabase.from("assignments").select("id, title, lesson, due_at").order("due_at", { ascending: false }).throwOnError(),
+    supabase.from("assignment_targets").select("assignment_id, class_id, student_id").throwOnError(),
+    supabase.from("attempts").select("assignment_id").throwOnError(),
+    supabase.from("profiles").select("id, class_id").eq("role", "student").throwOnError(),
   ]);
 
-  const rows = (assignments ?? []).map((a) => ({
+  return assignments.map((a) => ({
     ...a,
     recipients: assignmentRecipients(
-      (targets ?? []).filter((t) => t.assignment_id === a.id),
-      students ?? [],
+      targets.filter((t) => t.assignment_id === a.id),
+      students,
     ).length,
-    submitted: (attempts ?? []).filter((t) => t.assignment_id === a.id).length,
+    submitted: attempts.filter((t) => t.assignment_id === a.id).length,
   }));
+}
+
+export default function AssignmentsPage() {
+  const { data: rows } = useQuery({ queryKey: ["assignments"], queryFn: loadAssignments });
+  if (!rows) return <Loading />;
 
   return (
     <section className="sticker space-y-4 p-6">

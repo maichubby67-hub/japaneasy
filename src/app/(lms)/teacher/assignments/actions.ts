@@ -1,10 +1,6 @@
-"use server";
-
-import { revalidatePath } from "next/cache";
-import { ROUTES } from "@/constants/routes";
 import { createAssignmentSchema, OverrideScoreSchema, type CreateAssignmentInput } from "@/domain/schemas";
-import { requireAdmin } from "@/lib/auth";
 import { rowToQuestion } from "@/lib/questions";
+import { getSupabase } from "@/lib/supabase/client";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false };
 
@@ -13,7 +9,7 @@ type Result<T = object> = ({ ok: true } & T) | { ok: false };
  * assignment_questions so later bank edits never change a graded attempt.
  */
 export async function createAssignment(input: CreateAssignmentInput): Promise<Result<{ id: string }>> {
-  const { supabase } = await requireAdmin();
+  const supabase = getSupabase();
   const parsed = createAssignmentSchema().safeParse(input);
   if (!parsed.success) return { ok: false };
   const { title, lesson, dueAt, questionIds, targets } = parsed.data;
@@ -49,13 +45,12 @@ export async function createAssignment(input: CreateAssignmentInput): Promise<Re
     await supabase.from("assignments").delete().eq("id", assignment.id);
     return { ok: false };
   }
-  revalidatePath(ROUTES.teacherAssignments);
   return { ok: true, id: assignment.id };
 }
 
 /** Teacher's manual grade; empty clears it back to the automatic score. */
 export async function overrideScore(formData: FormData): Promise<void> {
-  const { supabase } = await requireAdmin();
+  const supabase = getSupabase();
   const raw = formData.get("score");
   const parsed = OverrideScoreSchema.safeParse({
     attemptId: formData.get("attemptId"),
@@ -68,11 +63,5 @@ export async function overrideScore(formData: FormData): Promise<void> {
     .eq("id", parsed.data.attemptId)
     .single();
   if (!current || (parsed.data.score ?? 0) > current.max_score) return;
-  const { data: attempt } = await supabase
-    .from("attempts")
-    .update({ override_score: parsed.data.score })
-    .eq("id", parsed.data.attemptId)
-    .select("assignment_id")
-    .single();
-  if (attempt) revalidatePath(ROUTES.teacherAssignment(attempt.assignment_id));
+  await supabase.from("attempts").update({ override_score: parsed.data.score }).eq("id", parsed.data.attemptId);
 }

@@ -22,7 +22,9 @@ function isUnder(pathname: string, href: string) {
  * Where the user is in the top-level nav: the active section (longest matching
  * link) and, on a sub page, the section root to go back to.
  */
-export function navState(links: readonly NavLink[], pathname: string) {
+export function navState(links: readonly NavLink[], currentPath: string) {
+  // Exported pages live at "/teacher/"; the links are written as "/teacher".
+  const pathname = currentPath.replace(/\/$/u, "");
   const active = links
     .filter((l) => isUnder(pathname, l.href))
     .sort((a, b) => b.href.length - a.href.length)[0];

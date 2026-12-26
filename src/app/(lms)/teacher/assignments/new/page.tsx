@@ -1,10 +1,14 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { LMS } from "@/constants/labels.vi";
-import { requireAdmin } from "@/lib/auth";
+import { getSupabase } from "@/lib/supabase/client";
 import { AssignmentForm } from "./AssignmentForm";
 
-export default async function NewAssignmentPage() {
-  const { supabase } = await requireAdmin();
+async function loadFormOptions() {
+  const supabase = getSupabase();
   const [{ data: questions }, { data: classes }, { data: students }] = await Promise.all([
     supabase
       .from("questions")
@@ -13,18 +17,25 @@ export default async function NewAssignmentPage() {
       .in("source", ["seed", "pdf", "manual"])
       .order("lesson")
       .order("session")
-      .order("created_at"),
-    supabase.from("classes").select("id, name").order("created_at"),
-    supabase.from("profiles").select("id, full_name, email").eq("role", "student").order("full_name"),
+      .order("created_at")
+      .throwOnError(),
+    supabase.from("classes").select("id, name").order("created_at").throwOnError(),
+    supabase.from("profiles").select("id, full_name, email").eq("role", "student").order("full_name").throwOnError(),
   ]);
+  return { questions, classes, students: students.map((s) => ({ id: s.id, name: s.full_name || s.email })) };
+}
+
+export default function NewAssignmentPage() {
+  const { data } = useQuery({ queryKey: ["assignments", "new"], queryFn: loadFormOptions });
+  if (!data) return <Loading />;
 
   return (
     <section className="sticker space-y-4 p-6">
       <Ribbon n={1}>{LMS.newAssignment}</Ribbon>
       <AssignmentForm
-        questions={questions ?? []}
-        classes={classes ?? []}
-        students={(students ?? []).map((s) => ({ id: s.id, name: s.full_name || s.email }))}
+        questions={data.questions}
+        classes={data.classes}
+        students={data.students}
       />
     </section>
   );

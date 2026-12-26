@@ -1,22 +1,26 @@
 /** Query parameter carrying why a magic link failed back to /login. */
 export const LOGIN_ERROR_PARAM = "error";
 
+/** Query parameter naming the row a detail page shows (static pages cannot have it in the path). */
+export const ID_PARAM = "id";
+
+const withId = (path: string, id: string) => `${path}?${ID_PARAM}=${encodeURIComponent(id)}`;
+
 export const ROUTES = {
   prototype: "/prototype",
   login: "/login",
   authCallback: "/auth/callback",
   authConfirm: "/auth/confirm",
-  signOut: "/auth/signout",
   teacher: "/teacher",
   teacherClasses: "/teacher/classes",
   teacherImports: "/teacher/imports",
-  teacherImport: (id: string) => `/teacher/imports/${id}`,
+  teacherImport: (id: string) => withId("/teacher/imports/review", id),
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
-  teacherAssignment: (id: string) => `/teacher/assignments/${id}`,
-  teacherAssignmentPreview: (id: string) => `/teacher/assignments/${id}/preview`,
+  teacherAssignment: (id: string) => withId("/teacher/assignments/detail", id),
+  teacherAssignmentPreview: (id: string) => withId("/teacher/assignments/detail/preview", id),
   homework: "/homework",
-  homeworkItem: (id: string) => `/homework/${id}`,
+  homeworkItem: (id: string) => withId("/homework/item", id),
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,
   workbook: (id: string) => `/de-thi/bai-tap/${id}`,

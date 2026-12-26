@@ -1,30 +1,38 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import { Loading } from "@/components/lms/Loading";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { homeworkStatus } from "@/domain/homework";
-import { requireStudent } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
+import { getSupabase } from "@/lib/supabase/client";
+import { useProfile } from "@/lib/viewer";
 
 const STATUS_STYLE = { done: "bg-good", overdue: "bg-bad", todo: "bg-surface" } as const;
 const STATUS_LABEL = { done: LMS.done, overdue: LMS.overdue, todo: LMS.todo } as const;
 
-async function loadHomework() {
-  const { supabase, profile } = await requireStudent();
+async function loadHomework(studentId: string) {
+  const supabase = getSupabase();
   // RLS returns only published assignments targeted at this student or their class.
   const [{ data: assignments }, { data: attempts }] = await Promise.all([
-    supabase.from("assignments").select("id, title, lesson, due_at").order("due_at"),
-    supabase.from("attempts").select("assignment_id").eq("student_id", profile.id),
+    supabase.from("assignments").select("id, title, lesson, due_at").order("due_at").throwOnError(),
+    supabase.from("attempts").select("assignment_id").eq("student_id", studentId).throwOnError(),
   ]);
-  const done = new Set((attempts ?? []).map((a) => a.assignment_id));
+  const done = new Set(attempts.map((a) => a.assignment_id));
   const now = new Date();
-  return (assignments ?? []).map((a) => ({
+  return assignments.map((a) => ({
     ...a,
     status: homeworkStatus(a.due_at, done.has(a.id), now),
   }));
 }
 
-export default async function HomeworkListPage() {
-  const items = await loadHomework();
+export default function HomeworkListPage() {
+  const profile = useProfile();
+  const { data: items } = useQuery({ queryKey: ["homework"], queryFn: () => loadHomework(profile.id) });
+  if (!items) return <Loading />;
+
   return (
     <section className="sticker space-y-4 p-6">
       <h1 className="font-head text-2xl font-bold">{LMS.homeworkTitle}</h1>
