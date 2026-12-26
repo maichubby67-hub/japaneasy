@@ -3,13 +3,62 @@
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { LMS } from "@/constants/labels.vi";
-import { BIKE_BUNNY, FLOATING_CHARS, TILE_EMOJI, TILE_EMOJI_SIZE } from "@/constants/loading";
+import {
+  BIKE_BUNNY,
+  FLOATING_CHARS,
+  GUEST_RIDERS,
+  TILE_EMOJI,
+  TILE_EMOJI_SIZE,
+  type GuestRider,
+} from "@/constants/loading";
 import { withBasePath } from "@/lib/base-path";
-import { loadingElapsed, markLoadingEnd } from "@/lib/loading-clock";
+import { currentRide, markLoadingEnd } from "@/lib/loading-clock";
 
-/** Loading screen: a bunny cycles along the progress bar. `compact` leaves out the tiles, for part of a page. */
+function BikeBunny() {
+  return (
+    <div className="loading-rider">
+      <span
+        className="loading-wheel"
+        data-wheel="front"
+      />
+      <span
+        className="loading-wheel"
+        data-wheel="rear"
+      />
+      <Image
+        src={withBasePath(BIKE_BUNNY.src)}
+        alt=""
+        width={BIKE_BUNNY.width}
+        height={BIKE_BUNNY.height}
+        loading="eager"
+        fetchPriority="high"
+        draggable={false}
+      />
+    </div>
+  );
+}
+
+function Guest({ rider }: { rider: GuestRider }) {
+  return (
+    <div
+      className="loading-guest"
+      style={{ "--scale": rider.scale } as CSSProperties}
+    >
+      <Image
+        src={withBasePath(rider.src)}
+        alt=""
+        width={rider.width}
+        height={rider.height}
+        loading="eager"
+        draggable={false}
+      />
+    </div>
+  );
+}
+
+/** Loading screen: a character travels along the progress bar. `compact` leaves out the tiles, for part of a page. */
 export function Loading({ compact = false }: { compact?: boolean }) {
-  const [elapsed] = useState(loadingElapsed);
+  const [{ elapsed, guest }] = useState(currentRide);
   useEffect(() => markLoadingEnd, []);
 
   return (
@@ -66,25 +115,7 @@ export function Loading({ compact = false }: { compact?: boolean }) {
           <div className="loading-fill" />
         </div>
         <div className="loading-ride">
-          <div className="loading-rider">
-            <span
-              className="loading-wheel"
-              data-wheel="front"
-            />
-            <span
-              className="loading-wheel"
-              data-wheel="rear"
-            />
-            <Image
-              src={withBasePath(BIKE_BUNNY.src)}
-              alt=""
-              width={BIKE_BUNNY.width}
-              height={BIKE_BUNNY.height}
-              loading="eager"
-              fetchPriority="high"
-              draggable={false}
-            />
-          </div>
+          {guest === null ? <BikeBunny /> : <Guest rider={GUEST_RIDERS[guest]} />}
         </div>
       </div>
     </div>
