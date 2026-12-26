@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { EXAM, LMS } from "@/constants/labels.vi";
 import { navState, STUDENT_LINKS, TEACHER_LINKS } from "@/lib/nav";
 import type { Profile } from "@/lib/viewer";
+import { StudentStatus } from "../student/StudentStatus";
 import { AvatarPicker } from "./AvatarPicker";
 import { SignOutButton, UserMenu } from "./UserMenu";
 
@@ -25,7 +26,7 @@ export function ShellHeader({ profile }: { profile: Profile }) {
   const logo = isTeacher ? <GraduationCap aria-hidden /> : <AvatarPicker profile={profile} />;
 
   return (
-    <header className="sticker top-band sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-5 md:py-3">
+    <header className={`sticker top-band sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] ${isTeacher ? "" : "min-[90rem]:grid-cols-[auto_auto_minmax(0,1fr)_auto]"} md:gap-4 md:px-5 md:py-3`}>
       <div className="justify-self-start">
         {backHref ? (
           <Link
@@ -64,10 +65,19 @@ export function ShellHeader({ profile }: { profile: Profile }) {
         ))}
       </nav>
 
+      {/* A row of its own until the bar is wide enough; on a homework page only when it fits. */}
+      {!isTeacher && (
+        <div
+          className={`max-[90rem]:order-last max-[90rem]:col-span-full ${backHref ? "max-[90rem]:hidden" : ""}`}
+        >
+          <StudentStatus profile={profile} />
+        </div>
+      )}
+
       <div className="flex items-center justify-self-end gap-3">
         <div className="hidden items-center gap-3 xl:flex">
           {/* Students always see whose name this browser entered with. */}
-          {!isTeacher && <span className="max-w-72 truncate font-head text-fluid-h2 font-bold">{displayName}</span>}
+          {!isTeacher && <span className="max-w-48 truncate font-head text-fluid-h2 font-bold">{displayName}</span>}
           <SignOutButton />
         </div>
         <div className="xl:hidden">

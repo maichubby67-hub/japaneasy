@@ -109,6 +109,26 @@ export const FRIEND_SCENES: Readonly<Record<string, FriendScene>> = {
     ],
     bottom: HOME_SCENE.bottom,
   },
+  [ROUTES.schedule]: {
+    top: [
+      { name: "beret-dog", left: 6, motion: "sway" },
+      { name: "bag-bunny", left: 23, motion: "bob", wideOnly: true },
+      { name: "fairy-cat", left: 40, motion: "float" },
+      { name: "star-squirrel", left: 88, motion: "bob", wideOnly: true },
+      { name: "train-cat", left: 0, motion: "ride", scale: 0.8 },
+    ],
+    bottom: HOME_SCENE.bottom,
+  },
+  [ROUTES.materials]: {
+    top: [
+      { name: "basket-bunny", left: 6, motion: "bob" },
+      { name: "chef-bunny", left: 22, motion: "sway", wideOnly: true },
+      { name: "witch-cat", left: 40, motion: "sway" },
+      { name: "cloud-fairy", left: 54, motion: "float", wideOnly: true },
+      { name: "car-pair", left: 0, motion: "ride", scale: 0.8 },
+    ],
+    bottom: HOME_SCENE.bottom,
+  },
   [ROUTES.teacherAssignments]: {
     top: [
       { name: "witch-cat", left: 6, motion: "sway" },

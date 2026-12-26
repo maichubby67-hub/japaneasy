@@ -8,51 +8,47 @@ import { SubmittedBar } from "./ProgressPair";
 /** What is open in the panel below the calendar. */
 export type Selection = { kind: "session"; id: string } | { kind: "homework"; id: string };
 
-const TONE_BOX: Record<DeadlineTone, string> = {
+export const TONE_BOX: Record<DeadlineTone, string> = {
   due: "bg-[color:var(--event-due)]",
   complete: "bg-[color:var(--event-complete)]",
   overdue: "bg-[color:var(--event-overdue)]",
 };
-const TEACHING_BOX = "bg-[color:var(--event-teaching)]";
+export const TEACHING_BOX = "bg-[color:var(--event-teaching)]";
 
-const LEGEND = [
-  { box: TEACHING_BOX, label: PORTAL.legend.teaching },
-  { box: TONE_BOX.due, label: PORTAL.legend.due },
-  { box: TONE_BOX.complete, label: PORTAL.legend.complete },
-  { box: TONE_BOX.overdue, label: PORTAL.legend.overdue },
-];
+const LEGEND_BOX = { teaching: TEACHING_BOX, ...TONE_BOX };
+const LEGEND_ORDER = ["teaching", "due", "complete", "overdue"] as const;
 
 /** Decorations only: the same facts are in the text and the accessible name. */
-const TONE_STICKER: Record<DeadlineTone, string> = {
+export const TONE_STICKER: Record<DeadlineTone, string> = {
   due: "sticker-lavender",
   complete: "sticker-star",
   overdue: "sticker-lavender",
 };
-function sessionSticker({ level, sessionNo }: CalendarSession) {
+export function sessionSticker(level: string, sessionNo: number) {
   if (sessionNo !== 1) return "sticker-blueberry";
   return level === "N4" ? "sticker-sakura" : "sticker-mint";
 }
 
-export function WeekLegend() {
+export function WeekLegend({ labels = PORTAL.legend }: { labels?: Record<keyof typeof PORTAL.legend, string> }) {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-      {LEGEND.map((l) => (
+      {LEGEND_ORDER.map((kind) => (
         <span
-          key={l.label}
+          key={kind}
           className="flex items-center gap-1.5"
         >
           <span
             aria-hidden
-            className={`size-3 rounded ${l.box}`}
+            className={`size-3 rounded ${LEGEND_BOX[kind]}`}
           />
-          {l.label}
+          {labels[kind]}
         </span>
       ))}
     </div>
   );
 }
 
-function EventCard({
+export function EventCard({
   box,
   sticker,
   title,
@@ -66,7 +62,8 @@ function EventCard({
   title: string;
   /** Accessible name when the visible text does not say enough. */
   label?: string;
-  selected: boolean;
+  /** Left out when a tap leads to another page. */
+  selected?: boolean;
   onSelect: () => void;
   children: React.ReactNode;
 }) {
@@ -88,6 +85,40 @@ function EventCard({
   );
 }
 
+/** The seven day columns; `children` fills one day. */
+export function WeekBoard({
+  days,
+  today,
+  children,
+}: {
+  days: IsoDate[];
+  today: IsoDate;
+  children: (day: IsoDate) => React.ReactNode;
+}) {
+  return (
+    <ol className="planner-board grid flex-1 xl:grid-cols-7">
+      {days.map((day, i) => (
+        <li
+          key={day}
+          aria-current={day === today ? "date" : undefined}
+          className="planner-day flex min-w-0 flex-col gap-3 p-2"
+        >
+          <div className="flex items-center justify-between gap-1">
+            <span
+              title={PORTAL.weekdays[i]}
+              className="pl-0.5 text-sm font-bold tracking-wide text-muted"
+            >
+              {PORTAL.weekdaysShort[i]}
+            </span>
+            <span className="planner-date planner-hand font-bold">{Number(day.slice(-2))}</span>
+          </div>
+          {children(day)}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 interface Props {
   days: IsoDate[];
   today: IsoDate;
@@ -105,7 +136,7 @@ export function WeekGrid({ days, today, week, selection, onSelect }: Props) {
     <EventCard
       key={s.id}
       box={TEACHING_BOX}
-      sticker={sessionSticker(s)}
+      sticker={sessionSticker(s.level, s.sessionNo)}
       title={PORTAL.lessonOf(s.level, s.lesson)}
       selected={isSelected("session", s.id)}
       onSelect={() => onSelect({ kind: "session", id: s.id })}
@@ -135,26 +166,16 @@ export function WeekGrid({ days, today, week, selection, onSelect }: Props) {
   };
 
   return (
-    <ol className="planner-board grid flex-1 xl:grid-cols-7">
-      {days.map((day, i) => (
-        <li
-          key={day}
-          aria-current={day === today ? "date" : undefined}
-          className="planner-day flex min-w-0 flex-col gap-3 p-2"
-        >
-          <div className="flex items-center justify-between gap-1">
-            <span
-              title={PORTAL.weekdays[i]}
-              className="pl-0.5 text-sm font-bold tracking-wide text-muted"
-            >
-              {PORTAL.weekdaysShort[i]}
-            </span>
-            <span className="planner-date planner-hand font-bold">{Number(day.slice(-2))}</span>
-          </div>
+    <WeekBoard
+      days={days}
+      today={today}
+    >
+      {(day) => (
+        <>
           {week.sessions.filter((s) => s.teachDate === day).map(sessionCard)}
           {week.homework.filter((h) => dayOf(h.dueAt) === day).map(homeworkCard)}
-        </li>
-      ))}
-    </ol>
+        </>
+      )}
+    </WeekBoard>
   );
 }

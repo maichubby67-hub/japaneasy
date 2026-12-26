@@ -25,3 +25,7 @@ export const STREAK_TIERS: readonly StreakTier[] = [
   { days: 30, multiplier: 4, bonus: 200 },
   { days: 60, multiplier: 8, bonus: 400 },
 ];
+
+/** How long a loaded streak and coin count is shown before asking again. */
+export const REWARDS_FRESH_MS = 10 * 60 * 1000;
+export const RESTREAK_SKIPPED_STORAGE_KEY = "japaneasy.restreak.skipped";

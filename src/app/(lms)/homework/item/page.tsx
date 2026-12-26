@@ -2,14 +2,17 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { notFound } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Loading } from "@/components/lms/Loading";
 import { LoadProblem } from "@/components/lms/LoadProblem";
+import { CoinRewardDialog } from "@/components/student/CoinRewardDialog";
 import { LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import type { LoadHomeworkResponse } from "@/domain/homework-api";
+import type { CoinReward } from "@/domain/rewards-api";
 import { AnswersSchema, AttemptResultsSchema } from "@/domain/schemas";
 import { callHomework } from "@/lib/homework-client";
+import { rewardsQuery } from "@/lib/student-rewards";
 import { getSupabase } from "@/lib/supabase/client";
 import { useIdParam } from "@/lib/use-id-param";
 import { useProfile } from "@/lib/viewer";
@@ -52,7 +55,15 @@ export default function HomeworkPage() {
   const id = useIdParam();
   const profile = useProfile();
   const queryClient = useQueryClient();
-  const actions = useMemo(() => studentActions(id), [id]);
+  const [coins, setCoins] = useState<CoinReward | null>(null);
+  const actions = useMemo(
+    () =>
+      studentActions(id, (earned) => {
+        setCoins(earned);
+        void queryClient.invalidateQueries({ queryKey: rewardsQuery.queryKey });
+      }),
+    [id, queryClient],
+  );
   const { data: item } = useQuery({
     queryKey: ["homework", id],
     queryFn: () => loadHomeworkItem(id, profile.id),
@@ -95,6 +106,12 @@ export default function HomeworkPage() {
         actions={actions}
         backHref={ROUTES.homework}
       />
+      {coins && (
+        <CoinRewardDialog
+          reward={coins}
+          onClose={() => setCoins(null)}
+        />
+      )}
     </>
   );
 }

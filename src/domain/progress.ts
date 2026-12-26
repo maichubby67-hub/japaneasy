@@ -23,12 +23,14 @@ export function toIsoDate(d: Date): IsoDate {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+type TaughtSession = Pick<ClassSession, "lesson" | "date">;
+
 /**
  * Course progress is schedule-based: a lesson counts once every one of its
  * scheduled sessions has taken place (date <= today). Homework is ignored.
  */
 export function lessonsTaught(
-  schedule: ClassSession[],
+  schedule: TaughtSession[],
   today: IsoDate,
   level: Level,
 ): number[] {
@@ -43,15 +45,22 @@ export function lessonsTaught(
   return done;
 }
 
-export function courseProgressPercent(
-  schedule: ClassSession[],
-  today: IsoDate,
-  level: Level,
-): number {
+export interface CourseProgress {
+  /** Lessons taught so far. */
+  done: number;
+  total: number;
+  percent: number;
+}
+
+export function courseProgress(schedule: TaughtSession[], today: IsoDate, level: Level): CourseProgress {
   const [first, last] = LEVEL_RANGE[level];
   const total = last - first + 1;
-  const taught = lessonsTaught(schedule, today, level).length;
-  return Math.round((taught / total) * PERCENT);
+  const done = lessonsTaught(schedule, today, level).length;
+  return { done, total, percent: Math.round((done / total) * PERCENT) };
+}
+
+export function courseProgressPercent(schedule: TaughtSession[], today: IsoDate, level: Level): number {
+  return courseProgress(schedule, today, level).percent;
 }
 
 /** A lesson is completed when every assigned homework is submitted. */
