@@ -25,15 +25,15 @@ it("keeps the bunny and the elapsed time while loading screens follow each other
   expect(currentRide()).toEqual({ elapsed: 700 + LOADING_RESUME_MS / 2, guest: null });
 });
 
-it("gives every later wait the next guest, once per wait", async () => {
+it("lets the guests and the bunny take turns, one per wait", async () => {
   const { currentRide, markLoadingEnd } = await import("./loading-clock");
   currentRide();
-  const seen = Array.from({ length: GUEST_RIDERS.length + 1 }, () => {
+  const seen = Array.from({ length: GUEST_RIDERS.length + 2 }, () => {
     markLoadingEnd();
     now += LOADING_RESUME_MS + 1;
     const ride = currentRide();
     expect(currentRide()).toEqual(ride);
     return ride.guest;
   });
-  expect(seen).toEqual([...GUEST_RIDERS.keys(), 0]);
+  expect(seen).toEqual([...GUEST_RIDERS.keys(), null, 0]);
 });

@@ -7,35 +7,11 @@ export interface GuestRider {
   height: number;
   /** Width compared with the bunny. */
   scale: number;
-  /** A plain picture that stays in the middle while the bar fills below it. */
-  still?: boolean;
 }
 
-/** Our own decoration around a still picture: position in % of the scene, size in px, delay in seconds. */
-export const SCENE_CLOUDS = [
-  { top: 4, size: 46, delay: 0 },
-  { top: 52, size: 34, delay: 2.4 },
-  { top: 28, size: 28, delay: 4.6 },
-] as const;
-export const SCENE_PETALS = [
-  { left: 2, size: 18, delay: 0 },
-  { left: 20, size: 13, delay: 1.7 },
-  { left: 76, size: 15, delay: 0.9 },
-  { left: 94, size: 18, delay: 2.5 },
-] as const;
-export const SCENE_SPARKLES = [
-  { left: 16, top: 30, size: 18, delay: 0 },
-  { left: 84, top: 14, size: 22, delay: 0.5 },
-  { left: 90, top: 66, size: 14, delay: 0.9 },
-  { left: 8, top: 74, size: 14, delay: 1.2 },
-] as const;
-export const PETAL_SRC = "/illustrations/loading/blossom.svg";
-
-/** Characters that take turns with the bunny, one per wait; all cut out of the owner's pictures. */
+/** Characters that take turns with the bunny, one per wait. */
 export const GUEST_RIDERS: readonly GuestRider[] = [
   { src: "/illustrations/loading/unicorn-hamster.svg", width: 298, height: 345, scale: 1.12 },
-  { src: "/illustrations/loading/flying-still.webp", width: 213, height: 289, scale: 0.98, still: true },
-  { src: "/illustrations/loading/swim-ring-still.webp", width: 114, height: 103, scale: 1.12, still: true },
 ];
 
 /** Remembers in this browser whose turn is next. */
