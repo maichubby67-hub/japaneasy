@@ -2,7 +2,8 @@
 
 import { notFound, useSearchParams } from "next/navigation";
 import { z } from "zod";
-import { ID_PARAM } from "@/constants/routes";
+import { ID_PARAM, LESSON_PARAM } from "@/constants/routes";
+import { LessonSchema } from "@/domain/schemas";
 
 /** The row a detail page shows, from its URL; anything but a valid id is "not found". */
 export function useIdParam(): string {
@@ -15,4 +16,10 @@ export function useIdParam(): string {
 export function useOptionalIdParam(): string | null {
   const id = z.uuid().safeParse(useSearchParams().get(ID_PARAM));
   return id.success ? id.data : null;
+}
+
+/** The lesson a page was opened on, or null when the URL has none. */
+export function useOptionalLessonParam(): number | null {
+  const lesson = z.coerce.number().pipe(LessonSchema).safeParse(useSearchParams().get(LESSON_PARAM));
+  return lesson.success ? lesson.data : null;
 }

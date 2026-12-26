@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 };
 
 const FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Mochiy+Pop+One&family=Quicksand:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Mali:wght@500;700&family=Mochiy+Pop+One&family=Playfair+Display:ital,wght@1,600&family=Quicksand:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

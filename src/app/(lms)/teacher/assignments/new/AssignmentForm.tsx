@@ -1,13 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { inputClass, LESSON_OPTIONS } from "@/components/lms/fields";
-import { N4_FIRST_LESSON } from "@/constants/app";
+import { DEFAULT_DUE_TIME, N4_FIRST_LESSON } from "@/constants/app";
 import { LMS, PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { dayMonth } from "@/domain/calendar";
+import { dayMonth, nextSessionDay } from "@/domain/calendar";
 import { isFutureDate } from "@/domain/homework";
 import type { AssignmentTarget, Skill } from "@/domain/types";
 import type { Tables } from "@/lib/supabase/database.types";
@@ -38,6 +38,8 @@ interface Props {
   sessions: TeachingSessionOption[];
   /** Teaching session the form was opened from; prefills lesson, class and link. */
   initialSessionId: string | null;
+  /** Lesson picked in the exercise bank. */
+  initialLesson: number | null;
 }
 
 interface FormValues {
@@ -50,15 +52,21 @@ interface FormValues {
   studentIds: string[];
 }
 
-export function AssignmentForm({ questions, classes, students, sessions, initialSessionId }: Props) {
+export function AssignmentForm({ questions, classes, students, sessions, initialSessionId, initialLesson }: Props) {
   const router = useRouter();
   const initialSession = sessions.find((s) => s.id === initialSessionId);
+  /** Homework of a session is due at that class's next session, when it is known. */
+  function suggestedDue(session: TeachingSessionOption | undefined): string {
+    const day = session && nextSessionDay(sessions, session.classId, session.teachDate);
+    const due = day ? `${day}T${DEFAULT_DUE_TIME}` : "";
+    return due && isFutureDate(new Date(due)) ? due : "";
+  }
   const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, control, setValue, formState } = useForm<FormValues>({
     defaultValues: {
       title: "",
-      lesson: initialSession?.lesson ?? N4_FIRST_LESSON,
-      dueAt: "",
+      lesson: initialSession?.lesson ?? initialLesson ?? N4_FIRST_LESSON,
+      dueAt: suggestedDue(initialSession),
       classSessionId: initialSession?.id ?? "",
       questionIds: [],
       classIds: initialSession ? [initialSession.classId] : [],
@@ -142,7 +150,12 @@ export function AssignmentForm({ questions, classes, students, sessions, initial
           <span className="font-bold">{PORTAL.linkSession}</span>
           <select
             className={inputClass}
-            {...register("classSessionId")}
+            {...register("classSessionId", {
+              onChange: (e: ChangeEvent<HTMLSelectElement>) => {
+                const due = suggestedDue(sessions.find((s) => s.id === e.target.value));
+                if (due) setValue("dueAt", due);
+              },
+            })}
           >
             <option value="">{PORTAL.noLink}</option>
             {lessonSessions.map((s) => (

@@ -1,6 +1,7 @@
 import type { SKILLS } from "@/constants/app";
 
 export type IsoDate = string; // "YYYY-MM-DD", local calendar date
+export type IsoMonth = string; // "YYYY-MM"
 
 export interface ClassSession {
   lesson: number;

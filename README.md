@@ -4,7 +4,7 @@ LMS for JLPT N5/N4 Japanese classes. Rules for all coding agents: see `INSTRUCTI
 
 - **Site**: Next.js static export on GitHub Pages. `.github/workflows/deploy.yml` checks and publishes every push to `main`.
 - **Data, sign-in, permissions**: Supabase. Schema in `supabase/migrations/`; Row Level Security decides who can read and write what.
-- **Server code**: Supabase Edge Functions in `supabase/functions/`. `homework` serves questions without answers and grades submissions; `rewards` records daily visits, restreaks and streak milestones; `extract-pdf` reads scanned PDFs with Claude (needs the project secret `ANTHROPIC_API_KEY`).
+- **Server code**: Supabase Edge Functions in `supabase/functions/`. `homework` serves questions without answers and grades submissions; `rewards` records daily visits, restreaks and streak milestones; `calendar-sync` copies teaching sessions from the teacher's Google Calendar (needs the project secret `GOOGLE_CALENDAR_ICS_URL`, the calendar's private iCal address); `extract-pdf` reads scanned PDFs with Claude (needs the project secret `ANTHROPIC_API_KEY`).
 
 ```bash
 npm install

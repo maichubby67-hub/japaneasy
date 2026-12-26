@@ -25,6 +25,24 @@ export function ProgressPair({ work }: { work: WorkProgress }) {
   );
 }
 
+/** How much of a class has submitted, with the count beside the bar. */
+export function SubmittedBar({ percent, text }: { percent: number; text: string }) {
+  return (
+    <span className="mt-1.5 flex items-center gap-2">
+      <span
+        aria-hidden
+        className="planner-track relative h-2 min-w-0 flex-1 overflow-hidden rounded"
+      >
+        <span
+          className="absolute inset-y-0 left-0 bg-[color:var(--bar-correct)]"
+          style={{ width: `${percent}%` }}
+        />
+      </span>
+      <strong className="tabular-nums">{text}</strong>
+    </span>
+  );
+}
+
 const LEGEND = [
   { color: "bg-[color:var(--bar-answered)]", label: PORTAL.barAnswered },
   { color: "bg-[color:var(--bar-correct)]", label: PORTAL.barCorrect },

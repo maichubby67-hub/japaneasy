@@ -45,6 +45,15 @@
   --event-overdue: #f8c0b4;
   --bar-answered: #aaa3a5;
   --bar-correct: #5da653;
+  /* Teacher planner: cream paper in every light palette. */
+  --paper: #fffdf7;
+  --paper-note: #fbf3dc;
+  --paper-line: #ecd9b4;
+  --paper-frame: #ecc98d;
+  --paper-today: #fff8e2;
+  --marker: #ffe08a;
+  --dot-session: #ee93a6;
+  --dot-deadline: #e0a02c;
 }
 /* Owner picture: white sakura and lace on pink. */
 [data-theme="hoa-sakura"] {
@@ -228,6 +237,12 @@
   --event-due: #6a5420;
   --event-complete: #2f5b3c;
   --event-overdue: #7d3b31;
+  --paper: #343a42;
+  --paper-note: #3f464f;
+  --paper-line: #56606a;
+  --paper-frame: #7a6a48;
+  --paper-today: #454639;
+  --marker: #8a6d24;
   --pick: #6a5420;
   --pick-line: #e3b34f;
   --line: #4a525b;
@@ -243,6 +258,14 @@
 }
 /* Black and white only: white page, black text, gray lines. */
 [data-theme="hoa-mono"] {
+  --paper: #ffffff;
+  --paper-note: #f5f5f5;
+  --paper-line: #cfcfcf;
+  --paper-frame: #8a8a8a;
+  --paper-today: #f5f5f5;
+  --marker: #dcdcdc;
+  --dot-session: #8a8a8a;
+  --dot-deadline: #111111;
   --bg: #ffffff;
   --stripe: #f2f2f2;
   --primary: #e6e6e6;

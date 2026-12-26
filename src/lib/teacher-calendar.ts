@@ -1,10 +1,13 @@
-import { addDays, startOfDay } from "@/domain/calendar";
+import { addDays, dayOf, nearestDeadlineSearch, startOfDay } from "@/domain/calendar";
+import type { CalendarSyncResponse } from "@/domain/calendar-sync";
 import { assignmentRecipients, effectiveScore } from "@/domain/homework";
 import { workProgress, type WorkProgress } from "@/domain/progress";
 import { AnswersSchema, ClassSessionFormSchema, type ClassSessionForm } from "@/domain/schemas";
 import type { IsoDate } from "@/domain/types";
+import { JLPT_LEVELS, type JlptLevel } from "@/domain/workbook";
 import type { Tables } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
+import { callFunction } from "@/lib/supabase/functions";
 
 /** Postgres error codes the forms explain to the teacher. */
 const UNIQUE_VIOLATION = "23505";
@@ -21,6 +24,8 @@ export interface CalendarHomework {
   classSessionId: string | null;
   /** Class names it was given to; single students are named when no class was. */
   audience: string;
+  /** Levels of those classes, e.g. "N4". */
+  levels: string;
   recipients: number;
   submitted: number;
 }
@@ -38,15 +43,49 @@ export interface CalendarSession {
   homework: CalendarHomework[];
 }
 
+/** The one deadline that matters now for a level (homework is due at the next session). */
+export interface LevelDeadline {
+  level: JlptLevel["level"];
+  homework: CalendarHomework;
+}
+
 export interface CalendarWeek {
   classes: CalendarClass[];
   sessions: CalendarSession[];
   /** Homework due this week. */
   homework: CalendarHomework[];
+  /** At most one per level, N5 first. */
+  nearest: LevelDeadline[];
+}
+
+const ASSIGNMENT_COLUMNS = "id, title, lesson, due_at, published_at, created_at, class_session_id";
+type AssignmentRow = Pick<
+  Tables<"assignments">,
+  "id" | "title" | "lesson" | "due_at" | "published_at" | "created_at" | "class_session_id"
+>;
+
+/** The nearest deadline given to any of these classes, seen from the week on screen. */
+async function findNearestAssignment(
+  classIds: string[],
+  days: IsoDate[],
+  today: IsoDate,
+): Promise<AssignmentRow | null> {
+  const { from, to, pick } = nearestDeadlineSearch(days, today);
+  let query = getSupabase()
+    .from("assignments")
+    .select(`${ASSIGNMENT_COLUMNS}, assignment_targets!inner(class_id)`)
+    .in("assignment_targets.class_id", classIds)
+    .gte("due_at", startOfDay(from));
+  if (to) query = query.lt("due_at", startOfDay(addDays(to, 1)));
+  const { data } = await query
+    .order("due_at", { ascending: pick === "first" })
+    .limit(1)
+    .throwOnError();
+  return data[0] ?? null;
 }
 
 /** Everything on the calendar for one week. `days` is Monday to Sunday. */
-export async function loadWeek(days: IsoDate[]): Promise<CalendarWeek> {
+export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<CalendarWeek> {
   const supabase = getSupabase();
   const first = days[0];
   const last = days[days.length - 1];
@@ -65,25 +104,38 @@ export async function loadWeek(days: IsoDate[]): Promise<CalendarWeek> {
   ]);
 
   const sessionIds = sessions.map((s) => s.id);
-  const columns = "id, title, lesson, due_at, published_at, created_at, class_session_id";
-  const [{ data: due }, { data: linked }, { data: materials }] = await Promise.all([
+  const [{ data: due }, { data: linked }, { data: materials }, nearestRows] = await Promise.all([
     supabase
       .from("assignments")
-      .select(columns)
+      .select(ASSIGNMENT_COLUMNS)
       .gte("due_at", startOfDay(first))
       .lt("due_at", startOfDay(addDays(last, 1)))
       .order("due_at")
       .throwOnError(),
-    supabase.from("assignments").select(columns).in("class_session_id", sessionIds).order("due_at").throwOnError(),
+    supabase
+      .from("assignments")
+      .select(ASSIGNMENT_COLUMNS)
+      .in("class_session_id", sessionIds)
+      .order("due_at")
+      .throwOnError(),
     supabase
       .from("session_materials")
       .select("*")
       .in("class_session_id", sessionIds)
       .order("position")
       .throwOnError(),
+    Promise.all(
+      JLPT_LEVELS.map(async ({ level }) => {
+        const classIds = classes.filter((c) => c.level === level).map((c) => c.id);
+        const row = classIds.length > 0 ? await findNearestAssignment(classIds, days, today) : null;
+        return row ? [{ level, row }] : [];
+      }),
+    ).then((found) => found.flat()),
   ]);
 
-  const assignments = [...new Map([...due, ...linked].map((a) => [a.id, a])).values()];
+  const assignments: AssignmentRow[] = [
+    ...new Map([...due, ...linked, ...nearestRows.map((n) => n.row)].map((a) => [a.id, a])).values(),
+  ];
   const assignmentIds = assignments.map((a) => a.id);
   const [{ data: targets }, { data: attempts }] = await Promise.all([
     supabase
@@ -100,7 +152,8 @@ export async function loadWeek(days: IsoDate[]): Promise<CalendarWeek> {
       const own = targets.filter((t) => t.assignment_id === a.id);
       const recipients = assignmentRecipients(own, students);
       const recipientIds = new Set(recipients.map((s) => s.id));
-      const classNames = own.flatMap((t) => (t.class_id ? [classById.get(t.class_id)?.name ?? ""] : []));
+      const ownClasses = own.flatMap((t) => (t.class_id ? (classById.get(t.class_id) ?? []) : []));
+      const names = ownClasses.length > 0 ? ownClasses.map((c) => c.name) : recipients.map((s) => s.full_name || s.email);
       return [
         a.id,
         {
@@ -110,7 +163,8 @@ export async function loadWeek(days: IsoDate[]): Promise<CalendarWeek> {
           dueAt: a.due_at,
           assignedAt: a.published_at ?? a.created_at,
           classSessionId: a.class_session_id,
-          audience: (classNames.length > 0 ? classNames : recipients.map((s) => s.full_name || s.email)).join(", "),
+          audience: names.join(", "),
+          levels: [...new Set(ownClasses.map((c) => c.level))].join(", "),
           recipients: recipients.length,
           submitted: attempts.filter((t) => t.assignment_id === a.id && recipientIds.has(t.student_id)).length,
         },
@@ -134,7 +188,43 @@ export async function loadWeek(days: IsoDate[]): Promise<CalendarWeek> {
       homework: homeworkFor(linked.filter((a) => a.class_session_id === s.id)),
     })),
     homework: homeworkFor(due),
+    nearest: nearestRows.flatMap(({ level, row }) => homeworkFor([row]).map((homework) => ({ level, homework }))),
   };
+}
+
+export type DayMark = "session" | "deadline";
+
+/** Which days between `first` and `last` hold something, for the small month calendar. */
+export async function loadDayMarks(first: IsoDate, last: IsoDate): Promise<Map<IsoDate, DayMark>> {
+  const supabase = getSupabase();
+  const [{ data: sessions }, { data: due }] = await Promise.all([
+    supabase
+      .from("class_sessions")
+      .select("teach_date")
+      .gte("teach_date", first)
+      .lte("teach_date", last)
+      .neq("status", "cancelled")
+      .throwOnError(),
+    supabase
+      .from("assignments")
+      .select("due_at")
+      .gte("due_at", startOfDay(first))
+      .lt("due_at", startOfDay(addDays(last, 1)))
+      .throwOnError(),
+  ]);
+  return new Map<IsoDate, DayMark>([
+    ...sessions.map((s) => [s.teach_date, "session"] as const),
+    ...due.map((a) => [dayOf(a.due_at), "deadline"] as const),
+  ]);
+}
+
+const CALENDAR_SYNC_FUNCTION = "calendar-sync";
+
+/** Copy new and moved teaching sessions from Google Calendar; throws when it could not be read. */
+export async function syncGoogleCalendar(): Promise<CalendarSyncResponse> {
+  const result = await callFunction<CalendarSyncResponse>(CALENDAR_SYNC_FUNCTION, {});
+  if (!result.ok) throw new Error(result.reason);
+  return result.data;
 }
 
 export interface StudentWork {
@@ -197,6 +287,40 @@ export async function loadHomeworkProgress(homework: CalendarHomework): Promise<
       };
     }),
   };
+}
+
+export interface StudentRow {
+  id: string;
+  name: string;
+  level: string;
+  /** Null when the student has nothing due. */
+  current: { homework: CalendarHomework; student: StudentWork } | null;
+}
+
+/** Every student of every class, each with the nearest homework of their level. */
+export async function loadAllStudents(classes: CalendarClass[], nearest: LevelDeadline[]): Promise<StudentRow[]> {
+  const [{ data: students }, progress] = await Promise.all([
+    getSupabase()
+      .from("profiles")
+      .select("id, full_name, email, class_id")
+      .eq("role", "student")
+      .not("class_id", "is", null)
+      .order("full_name")
+      .throwOnError(),
+    Promise.all(nearest.map(async (n) => ({ ...n, students: (await loadHomeworkProgress(n.homework)).students }))),
+  ]);
+  const levelOf = new Map(classes.map((c) => [c.id, c.level]));
+  return students.map((s) => {
+    const level = levelOf.get(s.class_id ?? "") ?? "";
+    const own = progress.find((p) => p.level === level);
+    const student = own?.students.find((w) => w.id === s.id);
+    return {
+      id: s.id,
+      name: s.full_name || s.email,
+      level,
+      current: own && student ? { homework: own.homework, student } : null,
+    };
+  });
 }
 
 export type SaveResult = { ok: true; id: string } | { ok: false; reason: "invalid" | "exists" | "failed" };

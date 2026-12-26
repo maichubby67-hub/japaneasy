@@ -19,6 +19,10 @@ export const MAX_CHOICES = 6;
 export const ASSIGNMENT_TITLE_MAX_LENGTH = 120;
 export const SESSION_NUMBERS = [1, 2] as const;
 export const SKILLS = ["grammar", "kanji", "vocab", "reading", "listening"] as const;
+/** Bank questions assigned one by one; workbook exercises stay whole. */
+export const SINGLE_QUESTION_SOURCES = ["seed", "pdf", "manual"] as const;
+/** Homework closes at the end of its due day unless the teacher picks another time. */
+export const DEFAULT_DUE_TIME = "23:59";
 export const FULL_NAME_MAX_LENGTH = 80;
 /** Wait this long after the last answer change before autosaving a homework draft. */
 export const DRAFT_AUTOSAVE_DELAY_MS = 1500;
@@ -69,3 +73,15 @@ export const EXAM_PALETTES = ["sakura", "blossom", "gingham", "vine", "meadow", 
 export type ExamPalette = (typeof EXAM_PALETTES)[number];
 export const DEFAULT_EXAM_PALETTE: ExamPalette = "sakura";
 export const EXAM_THEME_PREFIX = "hoa-";
+
+// Google Calendar (read by the `calendar-sync` Edge Function)
+/** Supabase secret holding the calendar's private iCal address. Never sent to the browser. */
+export const CALENDAR_SECRET_NAME = "GOOGLE_CALENDAR_ICS_URL";
+export const CALENDAR_HOST = "calendar.google.com";
+export const CALENDAR_FETCH_TIMEOUT_MS = 10_000;
+/** Repeating events are expanded this far past today. */
+export const CALENDAR_DAYS_AHEAD = 180;
+/** Stops a repeating event that started long ago from expanding without end. */
+export const CALENDAR_MAX_REPEATS = 1000;
+/** The teacher page reads Google Calendar again after this long. */
+export const CALENDAR_SYNC_INTERVAL_MS = 5 * 60 * 1000;

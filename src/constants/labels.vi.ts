@@ -146,7 +146,7 @@ export const LMS = {
   nav: {
     teacher: "Tổng quan",
     classes: "Lớp & học viên",
-    imports: "Nhập PDF",
+    exercises: "Kho bài tập",
     assignments: "Giao bài",
     homework: "Bài tập của tôi",
   },
@@ -369,25 +369,49 @@ export const EXAM = {
   draftSaved: "Bài làm được lưu tạm trên máy này cho tới khi nộp.",
 };
 
+/** Usual topic of each session; also written by the calendar-sync function. */
+export const SESSION_TOPICS = { 1: "Ngữ pháp và Kanji", 2: "Nghe, đọc hiểu và kỹ năng khác" } as const;
+
 /** Teacher portal: weekly calendar and its detail panels. */
 export const PORTAL = {
-  weekTitle: "Lịch dạy tuần",
+  weekTitle: "Tuần",
+  weekLabel: (from: string, to: string) => `Tuần ${from} đến ${to}`,
   weekRange: (from: string, to: string) => `${from} – ${to}`,
   previousWeek: "Tuần trước",
-  thisWeek: "Tuần này",
+  previousMonth: "Tháng trước",
+  nextMonth: "Tháng sau",
+  monthTitle: (month: number, year: number) => `Tháng ${month} · ${year}`,
+  pickWeek: "Chọn tuần",
   nextWeek: "Tuần sau",
   weekdays: ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"],
+  weekdaysShort: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
   today: "Hôm nay",
-  legend: { teaching: "Buổi dạy", due: "Hạn nộp", complete: "Cả lớp đã nộp", overdue: "Quá hạn, còn thiếu" },
+  legend: { teaching: "Buổi dạy", due: "Hạn nộp", complete: "Nộp đủ", overdue: "Quá hạn" },
   addSession: "Thêm buổi dạy",
-  addSessionOn: (day: string) => `Thêm buổi dạy ngày ${day}`,
   needClass: "Tạo lớp trước rồi mới thêm được buổi dạy.",
   toClasses: "Tới Lớp & học viên",
-  classLesson: (cls: string, lesson: number) => `${cls} · Bài ${lesson}`,
-  sessionLevel: (session: number, level: string) => `Buổi ${session} · ${level}`,
+  lessonOf: (level: string, lesson: number) => `${level} · Bài ${lesson}`,
+  sessionTopic: (session: number, topic: string) => [`Buổi ${session}`, topic].filter(Boolean).join(" · "),
   deadlineOf: (title: string) => `Hạn: ${title}`,
-  submittedOf: (a: number, n: number) => `Đã nộp ${a}/${n}`,
-  percentDone: (n: number) => `${n}% hoàn thành`,
+  deadlineCard: (title: string, submitted: number, total: number, tone: string) =>
+    `Hạn nộp ${title}, đã nộp ${submitted} trên ${total}, ${tone}`,
+  submittedOf: (a: number, n: number) => `${a}/${n}`,
+  deadlines: "Hạn nộp",
+  noDeadlines: "Chưa có bài nào.",
+  levelTitle: (level: string, title: string) => `${level} · ${title}`,
+  weekdayDate: (weekday: string, date: string) => `${weekday} ${date}`,
+  // Google Calendar status
+  google: {
+    syncing: "Google Calendar · đang đọc…",
+    syncedAt: (time: string) => `Google Calendar · ${time}`,
+    notConnected: "Chưa nối Google Calendar",
+    failed: "Chưa đọc được Google Calendar",
+    refresh: "Đọc lại Google Calendar",
+    skipped: (n: number) => `${n} sự kiện chưa rõ lớp hoặc bài`,
+  },
+  // All students
+  allStudents: "Tất cả học viên",
+  noStudents: "Chưa có học viên nào trong lớp.",
   percent: (n: number) => `${n}%`,
   notAvailable: "N/A",
   // Teaching session panel
@@ -415,7 +439,7 @@ export const PORTAL = {
   session: "Buổi",
   date: "Ngày dạy",
   contentPlaceholder: "Ví dụ: Ngữ pháp ～んです và Kanji",
-  sessionTopics: { 1: "Ngữ pháp và Kanji", 2: "Nghe, đọc hiểu và kỹ năng khác" },
+  sessionTopics: SESSION_TOPICS,
   materialKind: "Loại",
   materialKinds: { slide: "Slide", document: "Tài liệu", link: "Link khác" },
   materialTitle: "Tên",
@@ -436,20 +460,21 @@ export const PORTAL = {
   copied: "Đã chép",
   copyFailed: "Máy không cho chép tự động, bạn bôi đen tin nhắn rồi chép nhé.",
   stats: {
-    assigned: "Được giao",
+    assigned: "Học viên",
     submitted: "Đã nộp",
     missing: "Chưa nộp",
     submittedPercent: "Tỉ lệ nộp",
     completion: "Số câu đã làm",
     accuracy: "Độ chính xác",
   },
-  perStudent: "Từng học viên (chỉ tính bài tập này)",
   barAnswered: "Đã làm",
   barCorrect: "Đúng",
   barLabel: (done: number, right: string) => `Đã làm ${done}%, độ chính xác ${right}`,
   noRecipients: "Chưa có học viên nào trong lớp được giao bài này.",
   columns: {
     student: "Học viên",
+    level: "Lớp",
+    homework: "Bài tập",
     status: "Trạng thái",
     progress: "Tiến độ",
     completion: "Hoàn thành",
@@ -461,4 +486,18 @@ export const PORTAL = {
   linkSession: "Gắn với buổi dạy",
   noLink: "Không gắn",
   sessionOption: (cls: string, session: number, day: string) => `${cls} · Buổi ${session} · ${day}`,
+} as const;
+
+/** Exercise bank ("Kho bài tập"). */
+export const BANK = {
+  title: (lesson: number) => `Kho bài tập · Bài ${lesson}`,
+  pickLesson: "Chọn bài",
+  lesson: (lesson: number) => `Bài ${lesson}`,
+  empty: "Kho chưa có bài nào.",
+  addFromPdf: "Thêm từ PDF",
+  count: (exercises: number, questions: number) => `${exercises} bài · ${questions} câu`,
+  questionCount: (n: number) => `${n} câu`,
+  singleQuestions: "Câu hỏi lẻ",
+  open: "Xem",
+  assign: "Giao bài",
 } as const;

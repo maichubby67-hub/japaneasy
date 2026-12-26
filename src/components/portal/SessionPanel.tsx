@@ -15,10 +15,11 @@ interface Props {
   onEdit: () => void;
   onRemoved: () => void;
   onOpenHomework: (id: string) => void;
+  onShowAll: () => void;
 }
 
 /** Lesson, content, links and related homework of one teaching session. */
-export function SessionPanel({ session, onEdit, onRemoved, onOpenHomework }: Props) {
+export function SessionPanel({ session, onEdit, onRemoved, onOpenHomework, onShowAll }: Props) {
   const [removeStep, setRemoveStep] = useState<"idle" | "confirm" | "blocked">("idle");
 
   async function remove() {
@@ -43,6 +44,13 @@ export function SessionPanel({ session, onEdit, onRemoved, onOpenHomework }: Pro
           </h2>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="pill bg-surface text-sm"
+            onClick={onShowAll}
+          >
+            {PORTAL.allStudents}
+          </button>
           <button
             type="button"
             className="pill bg-surface text-sm"

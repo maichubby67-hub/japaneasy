@@ -10,3 +10,10 @@ const dateTime = new Intl.DateTimeFormat(APP_LOCALE, {
 export function formatDateTime(iso: string): string {
   return dateTime.format(new Date(iso));
 }
+
+const time = new Intl.DateTimeFormat(APP_LOCALE, { timeZone: APP_TIME_ZONE, timeStyle: "short" });
+
+/** "17:16" in Vietnam time. */
+export function formatTime(moment: number): string {
+  return time.format(moment);
+}

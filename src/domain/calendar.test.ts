@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayMonth, dayOf, deadlineTone, startOfDay, weekOf } from "./calendar";
+import {
+  addDays,
+  addMonths,
+  dayMonth,
+  dayOf,
+  deadlineTone,
+  monthOfWeek,
+  nearestDeadlineSearch,
+  nextSessionDay,
+  startOfDay,
+  weekOf,
+  weeksOfMonth,
+} from "./calendar";
 
 describe("calendar days", () => {
   it("uses the Vietnam day, not the UTC day", () => {
@@ -29,5 +41,43 @@ describe("deadline colors", () => {
     expect(deadlineTone({ dueAt: "2026-12-20T10:00:00Z", recipients: 3, submitted: 2 }, now)).toBe("overdue");
     expect(deadlineTone({ dueAt: "2026-12-27T10:00:00Z", recipients: 3, submitted: 2 }, now)).toBe("due");
     expect(deadlineTone({ dueAt: "2026-12-27T10:00:00Z", recipients: 0, submitted: 0 }, now)).toBe("due");
+  });
+});
+
+describe("months", () => {
+  it("lists every week that touches the month", () => {
+    const weeks = weeksOfMonth("2026-12");
+    expect(weeks.map((w) => w[0])).toEqual(["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28"]);
+    // February 2027 starts on a Monday and is exactly four weeks long.
+    expect(weeksOfMonth("2027-02")).toHaveLength(4);
+  });
+  it("moves across a year end and names a week by most of its days", () => {
+    expect(addMonths("2026-12", 1)).toBe("2027-01");
+    expect(addMonths("2027-01", -1)).toBe("2026-12");
+    expect(monthOfWeek(weekOf("2026-12-31"))).toBe("2026-12");
+    expect(monthOfWeek(weekOf("2026-12-01"))).toBe("2026-12");
+  });
+});
+
+describe("homework deadlines", () => {
+  const today = "2026-12-26";
+  it("looks ahead from today this week, from Monday later, and inside a past week", () => {
+    expect(nearestDeadlineSearch(weekOf(today), today)).toEqual({ from: today, to: null, pick: "first" });
+    expect(nearestDeadlineSearch(weekOf("2027-01-06"), today)).toEqual({ from: "2027-01-04", to: null, pick: "first" });
+    expect(nearestDeadlineSearch(weekOf("2026-12-16"), today)).toEqual({
+      from: "2026-12-14",
+      to: "2026-12-20",
+      pick: "last",
+    });
+  });
+  it("is due at the next session of the same class", () => {
+    const sessions = [
+      { classId: "a", teachDate: "2026-12-29" },
+      { classId: "a", teachDate: "2026-12-24" },
+      { classId: "b", teachDate: "2026-12-23" },
+      { classId: "a", teachDate: "2026-12-22" },
+    ];
+    expect(nextSessionDay(sessions, "a", "2026-12-22")).toBe("2026-12-24");
+    expect(nextSessionDay(sessions, "a", "2026-12-29")).toBeNull();
   });
 });

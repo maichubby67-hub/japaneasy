@@ -3,9 +3,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
+import { SINGLE_QUESTION_SOURCES } from "@/constants/app";
 import { LMS } from "@/constants/labels.vi";
 import { getSupabase } from "@/lib/supabase/client";
-import { useOptionalIdParam } from "@/lib/use-id-param";
+import { useOptionalIdParam, useOptionalLessonParam } from "@/lib/use-id-param";
 import { AssignmentForm } from "./AssignmentForm";
 
 async function loadFormOptions() {
@@ -15,7 +16,7 @@ async function loadFormOptions() {
       .from("questions")
       .select("id, lesson, session, skill, kind, prompt")
       // Workbook exercises are assigned as whole exercises, not single questions.
-      .in("source", ["seed", "pdf", "manual"])
+      .in("source", SINGLE_QUESTION_SOURCES)
       .order("lesson")
       .order("session")
       .order("created_at")
@@ -47,6 +48,7 @@ async function loadFormOptions() {
 
 export default function NewAssignmentPage() {
   const sessionId = useOptionalIdParam();
+  const lesson = useOptionalLessonParam();
   const { data } = useQuery({ queryKey: ["assignments", "new"], queryFn: loadFormOptions });
   if (!data) return <Loading />;
 
@@ -59,6 +61,7 @@ export default function NewAssignmentPage() {
         students={data.students}
         sessions={data.sessions}
         initialSessionId={sessionId}
+        initialLesson={lesson}
       />
     </section>
   );

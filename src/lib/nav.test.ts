@@ -21,6 +21,12 @@ describe("navState", () => {
     expect(s.backHref).toBe(ROUTES.homework);
   });
 
+  it("shows the PDF import as part of the exercise bank", () => {
+    const s = navState(TEACHER_LINKS, ROUTES.teacherImports);
+    expect(s.active?.href).toBe(ROUTES.teacherExercises);
+    expect(s.backHref).toBe(ROUTES.teacherExercises);
+  });
+
   it("treats a trailing slash as the same page", () => {
     const s = navState(TEACHER_LINKS, `${ROUTES.teacherClasses}/`);
     expect(s.active?.href).toBe(ROUTES.teacherClasses);
