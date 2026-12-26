@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { Plus, Radio } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FriendImage } from "@/components/lms/Friends";
@@ -15,7 +15,7 @@ import { SessionForm } from "@/components/portal/SessionForm";
 import { SessionPanel } from "@/components/portal/SessionPanel";
 import { WeekGrid, WeekLegend, type Selection } from "@/components/portal/WeekGrid";
 import { WeekHeading } from "@/components/portal/WeekHeading";
-import { PORTAL } from "@/constants/labels.vi";
+import { LIVE, PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { dayOf, weekOf } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
@@ -130,9 +130,19 @@ export default function TeacherHomePage() {
             today={today}
             onShowWeekOf={showWeekOf}
           />
+          <Link
+            href={ROUTES.teacherLive}
+            className="pill bg-primary px-6 text-lg xl:ml-auto"
+          >
+            <Radio
+              aria-hidden
+              size={20}
+            />
+            {LIVE.start}
+          </Link>
           <button
             type="button"
-            className="pill bg-surface text-sm xl:ml-auto"
+            className="pill bg-surface text-sm"
             onClick={() => setPanel({ kind: "form", sessionId: null, day: days.includes(today) ? today : days[0] })}
           >
             <Plus

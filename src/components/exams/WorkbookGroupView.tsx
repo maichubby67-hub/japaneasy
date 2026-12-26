@@ -116,17 +116,20 @@ function Note({ item, locked }: { item: WorkbookItem; locked: boolean }) {
   );
 }
 
-function ItemCard({
+export function ItemCard({
   item,
   number,
   answer,
   locked,
+  tally,
   onAnswer,
 }: {
   item: Exclude<WorkbookItem, { kind: "table" }>;
   number: number;
   answer: WorkbookAnswer | undefined;
   locked: boolean;
+  /** Live class: how many students picked each choice. */
+  tally?: readonly number[] | null;
   onAnswer: (a: WorkbookAnswer) => void;
 }) {
   if (item.kind === "choice") {
@@ -155,6 +158,7 @@ function ItemCard({
                 onClick={() => onAnswer(i)}
                 className={`choice text-lg leading-loose ${tone}`}
               >
+                {tally && <span className="float-right pl-3 font-bold">{tally[i]}</span>}
                 {String.fromCharCode(65 + i)}. <JaText text={c} />
               </button>
             );
@@ -264,7 +268,13 @@ function ItemCard({
   );
 }
 
-function ConjugationTable({ group, numberOf, answers, locked, onAnswer }: GroupViewProps) {
+export function ConjugationTable({
+  group,
+  numberOf,
+  answers,
+  locked,
+  onAnswer,
+}: Pick<GroupViewProps, "group" | "numberOf" | "answers" | "locked" | "onAnswer">) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-separate border-spacing-x-2 border-spacing-y-1 text-lg">
@@ -343,6 +353,57 @@ function ConjugationTable({ group, numberOf, answers, locked, onAnswer }: GroupV
   );
 }
 
+/** What a question needs from its exercise: pictures, examples and the word box. */
+export function ExerciseContext({ group }: { group: WorkbookGroup }) {
+  return (
+    <>
+      {group.images?.map((img, i) => (
+        <Image
+          key={img.src}
+          src={withBasePath(img.src)}
+          width={img.width}
+          height={img.height}
+          alt={EXAM.exerciseImage(i + 1)}
+          className="h-auto w-full max-w-5xl rounded-xl border border-[color:var(--line)]"
+        />
+      ))}
+      {(group.examples || group.wordBox) && (
+        <div className="grid gap-3 lg:grid-cols-2">
+          {group.examples && (
+            <div className="field px-3 py-2">
+              <p className="text-sm font-bold text-sage">{EXAM.examplesTitle}</p>
+              {group.examples.map((ex, i) => (
+                <p
+                  key={i}
+                  className="text-lg leading-loose"
+                >
+                  <JaText text={ex} />
+                </p>
+              ))}
+            </div>
+          )}
+          {group.wordBox && (
+            <div className="field mint-dots px-3 py-2">
+              <p className="text-sm font-bold text-sage">{EXAM.wordBoxTitle}</p>
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {group.wordBox.map((w, i) => (
+                  <li
+                    key={i}
+                    className={`rounded-full border border-[color:var(--line-strong)] bg-surface px-3 text-lg leading-loose ${w.used ? "line-through opacity-50" : ""}`}
+                  >
+                    <JaText text={w.text} />
+                    {w.used && <span className="sr-only"> ({EXAM.wordUsed})</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
 /** One exercise with its own submit: header, items, then submit or the result. */
 export function WorkbookGroupView(props: GroupViewProps) {
   const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake, submitting = false, problem } = props;
@@ -359,49 +420,7 @@ export function WorkbookGroupView(props: GroupViewProps) {
       <header className="space-y-3 border-b border-[color:var(--line)] bg-[color:var(--petal)]/40 p-4 md:p-5">
         <h2 className="font-head text-fluid-h2">{group.title}</h2>
         {group.instruction && <p>{group.instruction}</p>}
-        {group.images?.map((img, i) => (
-          <Image
-            key={img.src}
-            src={withBasePath(img.src)}
-            width={img.width}
-            height={img.height}
-            alt={EXAM.exerciseImage(i + 1)}
-            className="h-auto w-full max-w-5xl rounded-xl border border-[color:var(--line)]"
-          />
-        ))}
-        {(group.examples || group.wordBox) && (
-          <div className="grid gap-3 lg:grid-cols-2">
-            {group.examples && (
-              <div className="field px-3 py-2">
-                <p className="text-sm font-bold text-sage">{EXAM.examplesTitle}</p>
-                {group.examples.map((ex, i) => (
-                  <p
-                    key={i}
-                    className="text-lg leading-loose"
-                  >
-                    <JaText text={ex} />
-                  </p>
-                ))}
-              </div>
-            )}
-            {group.wordBox && (
-              <div className="field mint-dots px-3 py-2">
-                <p className="text-sm font-bold text-sage">{EXAM.wordBoxTitle}</p>
-                <ul className="mt-1 flex flex-wrap gap-2">
-                  {group.wordBox.map((w, i) => (
-                    <li
-                      key={i}
-                      className={`rounded-full border border-[color:var(--line-strong)] bg-surface px-3 text-lg leading-loose ${w.used ? "line-through opacity-50" : ""}`}
-                    >
-                      <JaText text={w.text} />
-                      {w.used && <span className="sr-only"> ({EXAM.wordUsed})</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
+        <ExerciseContext group={group} />
       </header>
 
       <div className="@container p-4 md:p-5">

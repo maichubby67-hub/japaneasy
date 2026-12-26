@@ -24,7 +24,16 @@ function redirectFor(viewer: ViewerState, area: Area): string | null {
  * Shows a signed-in area to the right role and redirects everyone else. This
  * is navigation only: what each role can read or write is enforced by RLS.
  */
-export function RoleGate({ area, children }: { area: Area; children: React.ReactNode }) {
+export function RoleGate({
+  area,
+  bare = false,
+  children,
+}: {
+  area: Area;
+  /** Without the top bar and the class mascots, for the live class. */
+  bare?: boolean;
+  children: React.ReactNode;
+}) {
   const router = useRouter();
   const { data: viewer } = useQuery(viewerQuery);
   const target = viewer ? redirectFor(viewer, area) : null;
@@ -34,5 +43,6 @@ export function RoleGate({ area, children }: { area: Area; children: React.React
   }, [router, target]);
 
   if (viewer?.state !== "ok" || target) return <Loading />;
+  if (bare) return children;
   return <AppShell profile={viewer.profile}>{children}</AppShell>;
 }

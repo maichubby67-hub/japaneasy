@@ -28,6 +28,11 @@ export const ROUTES = {
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
   /** Results by teaching session. */
   teacherProgress: "/teacher/progress",
+  /** Control screen of the live class, shown on the projector. */
+  teacherLive: "/teacher/live",
+  teacherLiveSession: (id: string) => withId("/teacher/live", id),
+  /** The live class as the student sees it. */
+  live: "/live",
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
   /** Homework form opened from a teaching session, which it starts linked to. */

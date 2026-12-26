@@ -251,7 +251,7 @@ ruby rt {
   border-color: var(--line-strong);
 }
 /* Selected before submitting: lavender in the color palettes, never right/wrong colors. */
-.hoa .choice[aria-pressed="true"]:not(:disabled) {
+.hoa .choice[aria-pressed="true"]:not(.bg-good, .bg-bad) {
   background: var(--pick);
   border-color: var(--pick-line);
   box-shadow: inset 0 0 0 1px var(--pick-line);

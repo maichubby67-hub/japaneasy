@@ -65,6 +65,21 @@ export const PIN_WAIT_MINUTES = 15;
 /** localStorage key: the class and name this browser last entered with, to pick them again. */
 export const ENTERED_AS_STORAGE_KEY = "japaneasy.entered-as";
 
+// Live classroom
+/** A student's page reports back this often; the teacher's page refreshes this often. */
+export const LIVE_STUDENT_POLL_MS = 10_000;
+export const LIVE_TEACHER_POLL_MS = 5_000;
+/** Used instead while the realtime channel is down. */
+export const LIVE_FALLBACK_POLL_MS = 2_000;
+/** A student not heard from for this long counts as disconnected (two missed reports). */
+export const LIVE_PRESENT_WITHIN = "25 seconds";
+/** How often a student's other pages look for a class that has started. */
+export const LIVE_LOOKUP_MS = 15_000;
+/** An answer that could not be sent is tried again this many times; the server stores it once. */
+export const LIVE_SUBMIT_RETRIES = 4;
+export const LIVE_ANSWER_MAX_BOXES = 20;
+export const LIVE_ANSWER_MAX_LENGTH = 300;
+
 // PDF import
 export const PDF_MAX_MB = 30;
 export const BYTES_PER_MB = 1024 * 1024;

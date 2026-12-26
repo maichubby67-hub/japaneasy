@@ -1,5 +1,12 @@
 import { BANK } from "@/constants/labels.vi";
-import type { ExercisePart } from "./AssignmentForm";
+
+export interface ExercisePart {
+  /** "bai-26/rb" */
+  id: string;
+  lesson: number;
+  title: string;
+  exercises: { id: string; title: string; questions: number }[];
+}
 
 interface Props {
   part: ExercisePart;
