@@ -248,7 +248,7 @@ ruby rt {
 .hoa .choice:hover:not(:disabled) {
   border-color: var(--line-strong);
 }
-/* Selected before submitting: honey in every palette, never right/wrong colors. */
+/* Selected before submitting: lavender in the color palettes, never right/wrong colors. */
 .hoa .choice[aria-pressed="true"]:not(:disabled) {
   background: var(--pick);
   border-color: var(--pick-line);

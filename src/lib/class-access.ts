@@ -1,14 +1,12 @@
-import { CLASS_CODE_LENGTH, CLASS_CODE_STORAGE_KEY } from "@/constants/app";
-import { ROUTES } from "@/constants/routes";
+import { z } from "zod";
+import { ENTERED_AS_STORAGE_KEY } from "@/constants/app";
 import { deviceLabel } from "@/domain/class-access";
-import {
-  JoinCodeSchema,
-  type AddStudentsResponse,
-  type ClassAccessRequest,
-  type ClassNamesResponse,
-  type EnterClassResponse,
+import type {
+  AddStudentsResponse,
+  ClassAccessRequest,
+  ClassNamesResponse,
+  EnterClassResponse,
 } from "@/domain/class-access-api";
-import { withBasePath } from "@/lib/base-path";
 import { getSupabase } from "@/lib/supabase/client";
 import { callFunction, type FunctionResult } from "@/lib/supabase/functions";
 
@@ -18,20 +16,29 @@ function call<T>(request: ClassAccessRequest): Promise<FunctionResult<T>> {
   return callFunction<T>(CLASS_ACCESS_FUNCTION, request);
 }
 
-/** Class link this browser last entered with; null when it never did. */
-export function rememberedClassCode(): string | null {
-  const code = JoinCodeSchema.safeParse(localStorage.getItem(CLASS_CODE_STORAGE_KEY));
-  return code.success ? code.data : null;
+const EnteredAsSchema = z.object({ level: z.string(), studentId: z.uuid() });
+export type EnteredAs = z.infer<typeof EnteredAsSchema>;
+
+/** The class and name this browser last entered with; null when it never did. */
+export function rememberedEntry(): EnteredAs | null {
+  try {
+    return EnteredAsSchema.parse(JSON.parse(localStorage.getItem(ENTERED_AS_STORAGE_KEY) ?? "null"));
+  } catch {
+    return null;
+  }
 }
 
-export const loadClassNames = (code: string) => call<ClassNamesResponse>({ action: "names", code });
+export const loadClassNames = () => call<ClassNamesResponse>({ action: "names" });
 
 /** Sign this browser in as the picked student. */
-export async function enterClass(code: string, studentId: string): Promise<{ ok: true } | { ok: false; reason: string }> {
+export async function enterClass(
+  { level, studentId }: EnteredAs,
+  pin: string,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
   const entered = await call<EnterClassResponse>({
     action: "enter",
-    code,
     studentId,
+    pin,
     device: deviceLabel(navigator.userAgent),
   });
   if (!entered.ok) return entered;
@@ -40,13 +47,13 @@ export async function enterClass(code: string, studentId: string): Promise<{ ok:
     refresh_token: entered.data.refreshToken,
   });
   if (error) return { ok: false, reason: error.message };
-  localStorage.setItem(CLASS_CODE_STORAGE_KEY, code);
+  localStorage.setItem(ENTERED_AS_STORAGE_KEY, JSON.stringify({ level, studentId } satisfies EnteredAs));
   return { ok: true };
 }
 
 /** Sign out. A student who entered by name leaves on this browser only, not on their other devices. */
 export async function signOut(): Promise<void> {
-  const byName = rememberedClassCode() !== null;
+  const byName = rememberedEntry() !== null;
   if (byName) await call({ action: "leave" });
   await getSupabase().auth.signOut({ scope: byName ? "local" : "global" });
 }
@@ -57,18 +64,7 @@ export const addStudents = (classId: string, names: string[]) =>
 export const removeDevices = (classId: string, studentId: string) =>
   call({ action: "remove_devices", classId, studentId });
 
-/** The full link to send to the class. */
-export function classLink(code: string): string {
-  const [path, query] = ROUTES.classEntry(code).split("?");
-  return `${window.location.origin}${withBasePath(path)}/?${query}`;
-}
-
-/** A new random code retires the old link; students already inside are not affected. */
-export async function renewClassLink(classId: string): Promise<boolean> {
-  const code = crypto.randomUUID().replaceAll("-", "").slice(0, CLASS_CODE_LENGTH);
-  const { error } = await getSupabase().from("classes").update({ join_code: code }).eq("id", classId);
-  return !error;
-}
+export const renewPin = (classId: string, studentId: string) => call({ action: "renew_pin", classId, studentId });
 
 export async function setNameLocked(classId: string, studentId: string, locked: boolean): Promise<boolean> {
   const { error } = await getSupabase()

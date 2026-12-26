@@ -7,7 +7,7 @@ import { getSupabase } from "@/lib/supabase/client";
 export async function createClass(formData: FormData): Promise<void> {
   const supabase = getSupabase();
   const parsed = CreateClassSchema.safeParse({
-    name: formData.get("name"),
+    name: formData.get("level"),
     level: formData.get("level"),
   });
   if (!parsed.success) return;

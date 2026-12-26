@@ -1,4 +1,6 @@
+import { STUDENT_LINKS, TEACHER_LINKS } from "@/lib/nav";
 import type { Profile } from "@/lib/viewer";
+import { PaletteButton } from "../exams/PaletteButton";
 import { Friends } from "./Friends";
 import { ShellHeader } from "./ShellHeader";
 
@@ -7,16 +9,20 @@ import { ShellHeader } from "./ShellHeader";
  * (logo · navigation · user) above the page content.
  */
 export function AppShell({ profile, children }: { profile: Profile; children: React.ReactNode }) {
-  const isTeacher = profile.role === "admin";
+  const links = profile.role === "admin" ? TEACHER_LINKS : STUDENT_LINKS;
   return (
     <>
-      <ShellHeader
-        role={isTeacher ? "admin" : "student"}
-        displayName={profile.full_name || profile.email}
+      <ShellHeader profile={profile} />
+      <Friends
+        edge="top"
+        links={links}
       />
-      {isTeacher && <Friends edge="top" />}
       {children}
-      {isTeacher && <Friends edge="bottom" />}
+      <Friends
+        edge="bottom"
+        links={links}
+      />
+      <PaletteButton />
     </>
   );
 }

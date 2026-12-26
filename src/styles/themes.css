@@ -36,26 +36,26 @@
  */
 /*
  * Calendar and progress colors mean the same thing in every palette:
- * pink teaching, honey deadline, green complete, coral late.
+ * pink teaching, blue deadline, green complete, coral late.
  */
 [data-theme^="hoa-"] {
   --event-teaching: #fadbe3;
-  --event-due: #ffe9b0;
+  --event-due: #d5e4f8;
   --event-complete: #d3ebcb;
   --event-overdue: #f8c0b4;
   --bar-answered: #aaa3a5;
   --bar-correct: #5da653;
-  /* Teacher planner: cream paper in every light palette. */
-  --paper: #fffdf7;
-  --paper-note: #fbf3dc;
-  --paper-line: #ecd9b4;
-  --paper-frame: #ecc98d;
-  --paper-today: #fff8e2;
-  --marker: #ffe08a;
+  /* Teacher planner: blush paper in every light palette. */
+  --paper: #fffdfc;
+  --paper-note: #fbeeea;
+  --paper-line: #ecd8d1;
+  --paper-frame: #dfbfb5;
+  --paper-today: #f5f0fc;
+  --marker: #dccff5;
   --dot-session: #ee93a6;
-  --dot-deadline: #e0a02c;
+  --dot-deadline: #5f8cc9;
 }
-/* Teacher pages only. Owner picture: a pink house on a flower meadow. */
+/* The default. Owner picture: a pink house on a flower meadow. */
 [data-theme="hoa-cottage"] {
   --bg: #c9dda0;
   --stripe: #eef5e0;
@@ -68,16 +68,16 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
-  --line: #e6dcc6;
-  --line-strong: #cdbf9d;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
+  --line: #e8dbd5;
+  --line-strong: #cfbab0;
   --muted: #6b6158;
   --mint: #eef5e0;
   --mint-dot: #a5c880;
   --sage: #55714e;
-  --petal: #fff6ea;
+  --petal: #fdf2ee;
   --pattern: url("./patterns/cottage.webp");
   /* Square picture: covers the screen with the house always near the top. */
   --pattern-size: max(100vw, 100vh) auto;
@@ -96,9 +96,9 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #ecc9d1;
   --line-strong: #d9a5b2;
   --muted: #6f6065;
@@ -123,9 +123,9 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #d5e6c2;
   --line-strong: #a9c98a;
   --muted: #666e5c;
@@ -151,9 +151,9 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #f2d9e0;
   --line-strong: #e0b6c3;
   --muted: #6f6065;
@@ -180,9 +180,9 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #cfe0bb;
   --line-strong: #a8c48c;
   --muted: #66705e;
@@ -196,7 +196,7 @@
 }
 /* Owner picture: tiny multicolor flowers on cream (mirrored tile). */
 [data-theme="hoa-meadow"] {
-  --bg: #fdf8ec;
+  --bg: #fcf8f5;
   --stripe: #fbeef0;
   --primary: #f7cdd6;
   --accent: #f0f5e9;
@@ -207,9 +207,9 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #eedbd3;
   --line-strong: #d8b9ac;
   --muted: #6f625c;
@@ -223,10 +223,10 @@
 }
 /* Owner picture: light blue polka dots on cream (one repeat). */
 [data-theme="hoa-dots"] {
-  --bg: #fdf8ec;
+  --bg: #fcf8f5;
   --stripe: #eef5f9;
   --primary: #c3dbe8;
-  --accent: #fdf3dc;
+  --accent: #f3eef9;
   --ink: #3a4048;
   --surface: #ffffff;
   /* Right / wrong after submitting: green and pink in every palette. */
@@ -234,13 +234,13 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
-  --pick: #ffe7a3;
-  --pick-line: #c9952b;
+  /* Selected answer before submitting: lavender, never green, blue or red. */
+  --pick: #e6dcf8;
+  --pick-line: #9279c6;
   --line: #d3e3ec;
   --line-strong: #a9c7d8;
   --muted: #64707a;
-  --mint: #fdf3dc;
+  --mint: #f3eef9;
   --mint-dot: #9cc3da;
   --sage: #3f6a85;
   --petal: #eef5f9;
@@ -256,23 +256,23 @@
   --accent: #3a4149;
   --ink: #eef1f4;
   --surface: #3a4149;
-  /* Same meanings as the light palettes: green right, pink wrong, honey selected. */
+  /* Same meanings as the light palettes: green right, pink wrong, lavender selected. */
   --good: #2f5b3c;
   --good-line: #6fb07d;
   --bad: #6b3040;
   --bad-line: #d98a9c;
   --event-teaching: #6b4553;
-  --event-due: #6a5420;
+  --event-due: #3b5275;
   --event-complete: #2f5b3c;
   --event-overdue: #7d3b31;
   --paper: #343a42;
   --paper-note: #3f464f;
   --paper-line: #56606a;
-  --paper-frame: #7a6a48;
-  --paper-today: #454639;
-  --marker: #8a6d24;
-  --pick: #6a5420;
-  --pick-line: #e3b34f;
+  --paper-frame: #6d6780;
+  --paper-today: #454258;
+  --marker: #655694;
+  --pick: #584b80;
+  --pick-line: #b8a4ec;
   --line: #4a525b;
   --line-strong: #6c7681;
   --muted: #b4bcc5;
@@ -305,7 +305,7 @@
   --good-line: #8fbf84;
   --bad: #f9d3d9;
   --bad-line: #e09aa7;
-  /* Selected answer before submitting: honey, never green, blue or red. */
+  /* Selected answer before submitting: lavender, never green, blue or red. */
   /* Selected: light gray with a black edge; green/pink stay for right/wrong. */
   --pick: #e4e4e4;
   --pick-line: #111111;

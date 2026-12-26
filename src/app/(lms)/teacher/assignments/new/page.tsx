@@ -5,6 +5,7 @@ import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { SINGLE_QUESTION_SOURCES } from "@/constants/app";
 import { LMS } from "@/constants/labels.vi";
+import { mainClasses } from "@/domain/workbook";
 import { getSupabase } from "@/lib/supabase/client";
 import { groupBank } from "@/lib/exercise-bank";
 import { useOptionalIdParam, useOptionalLessonParam, useOptionalPartParam } from "@/lib/use-id-param";
@@ -12,7 +13,7 @@ import { AssignmentForm } from "./AssignmentForm";
 
 async function loadFormOptions() {
   const supabase = getSupabase();
-  const [{ WORKBOOKS }, { data: questions }, { data: classes }, { data: students }, { data: sessions }] = await Promise.all([
+  const [{ WORKBOOKS }, { data: questions }, { data: allClasses }, { data: students }, { data: sessions }] = await Promise.all([
     import("@/data/workbooks"),
     supabase
       .from("questions")
@@ -23,7 +24,7 @@ async function loadFormOptions() {
       .order("session")
       .order("created_at")
       .throwOnError(),
-    supabase.from("classes").select("id, name").order("created_at").throwOnError(),
+    supabase.from("classes").select("id, level").order("created_at").throwOnError(),
     supabase.from("profiles").select("id, full_name, email").eq("role", "student").order("full_name").throwOnError(),
     supabase
       .from("class_sessions")
@@ -32,6 +33,7 @@ async function loadFormOptions() {
       .order("teach_date", { ascending: false })
       .throwOnError(),
   ]);
+  const classes = mainClasses(allClasses).map((c) => ({ id: c.id, name: LMS.classOf(c.level) }));
   const classNames = new Map(classes.map((c) => [c.id, c.name]));
   return {
     parts: groupBank(WORKBOOKS, []).flatMap(({ lesson, parts }) => parts.map((p) => ({ ...p, lesson }))),

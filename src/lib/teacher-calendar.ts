@@ -1,10 +1,11 @@
+import { LMS } from "@/constants/labels.vi";
 import { addDays, dayOf, nearestDeadlineSearch, startOfDay } from "@/domain/calendar";
 import type { CalendarSyncResponse } from "@/domain/calendar-sync";
 import { assignmentRecipients, effectiveScore } from "@/domain/homework";
 import { workProgress, type WorkProgress } from "@/domain/progress";
 import { AnswersSchema, ClassSessionFormSchema, type ClassSessionForm } from "@/domain/schemas";
 import type { IsoDate } from "@/domain/types";
-import { JLPT_LEVELS, type JlptLevel } from "@/domain/workbook";
+import { JLPT_LEVELS, mainClasses, type JlptLevel } from "@/domain/workbook";
 import type { Tables } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
 import { callFunction } from "@/lib/supabase/functions";
@@ -89,7 +90,7 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
   const supabase = getSupabase();
   const first = days[0];
   const last = days[days.length - 1];
-  const [{ data: classes }, { data: sessions }, { data: students }] = await Promise.all([
+  const [{ data: allClasses }, { data: sessions }, { data: students }] = await Promise.all([
     supabase.from("classes").select("id, name, level").order("created_at").throwOnError(),
     supabase
       .from("class_sessions")
@@ -103,6 +104,7 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
     supabase.from("profiles").select("id, full_name, email, class_id").eq("role", "student").throwOnError(),
   ]);
 
+  const classes = mainClasses(allClasses).map((c) => ({ ...c, name: LMS.classOf(c.level) }));
   const sessionIds = sessions.map((s) => s.id);
   const [{ data: due }, { data: linked }, { data: materials }, nearestRows] = await Promise.all([
     supabase

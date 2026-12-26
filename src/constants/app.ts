@@ -40,13 +40,17 @@ export const WORKBOOK_KANJI_PART = "kj";
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
 // Entering a class by picking a name (no email)
-export const CLASS_CODE_LENGTH = 12;
 /** Students without an email get an address here that can never receive mail (RFC 2606). */
 export const STUDENT_EMAIL_DOMAIN = "hocvien.invalid";
 export const MAX_NAMES_PER_ADD = 40;
 export const DEVICE_LABEL_MAX_LENGTH = 60;
-/** localStorage key: class link this browser last entered with, to come back to it. */
-export const CLASS_CODE_STORAGE_KEY = "japaneasy.class-code";
+/** Digits of a student's private code; the same rule as the check on student_pins.pin. */
+export const PIN_LENGTH = 4;
+/** Wrong codes allowed before the name closes for PIN_WAIT_MINUTES; after that every wrong code closes it again. */
+export const PIN_FREE_TRIES = 5;
+export const PIN_WAIT_MINUTES = 15;
+/** localStorage key: the class and name this browser last entered with, to pick them again. */
+export const ENTERED_AS_STORAGE_KEY = "japaneasy.entered-as";
 
 // PDF import
 export const PDF_MAX_MB = 30;
@@ -74,19 +78,16 @@ export const EXAM_STORAGE_KEYS = {
   results: "japaneasy.v1.results",
   /** Unsubmitted answers: `${draftPrefix}${username}:${resultId}`. */
   draftPrefix: "japaneasy.v1.draft:",
-  /** Palette the student picked on this device (one of EXAM_PALETTES). */
+  /** Palette the student picked on this device (one of PALETTES). */
   palette: "japaneasy.v1.palette",
-  /** Palette of the teacher pages on this device (one of TEACHER_PALETTES). */
+  /** Palette of the teacher pages on this device (one of PALETTES). */
   teacherPalette: "japaneasy.v1.palette.teacher",
 } as const;
-/** Student-selectable palettes for /de-thi; CSS lives under data-theme="hoa-<id>". */
-export const EXAM_PALETTES = ["sakura", "blossom", "gingham", "vine", "meadow", "dots", "slate", "mono"] as const;
-export type ExamPalette = (typeof EXAM_PALETTES)[number];
-export const DEFAULT_EXAM_PALETTE: ExamPalette = "sakura";
-/** Teacher pages add the house on the meadow, which is also their default. */
-export const TEACHER_PALETTES = ["cottage", ...EXAM_PALETTES] as const;
-export type TeacherPalette = (typeof TEACHER_PALETTES)[number];
-export const DEFAULT_TEACHER_PALETTE: TeacherPalette = "cottage";
+/** Palettes to choose from on every page; CSS lives under data-theme="hoa-<id>". */
+export const PALETTES = ["cottage", "sakura", "blossom", "gingham", "vine", "meadow", "dots", "slate", "mono"] as const;
+export type Palette = (typeof PALETTES)[number];
+/** The house of the Sylvanian friends, the mascots of the class. */
+export const DEFAULT_PALETTE: Palette = "cottage";
 export const EXAM_THEME_PREFIX = "hoa-";
 
 // Google Calendar (read by the `calendar-sync` Edge Function)

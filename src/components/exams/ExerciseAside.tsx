@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
+import { ArrowLeft, CalendarClock, CheckCircle2, Circle } from "lucide-react";
 import Link from "next/link";
 import { EXAM } from "@/constants/labels.vi";
 import { ProgressBar } from "./ProgressBar";
@@ -8,6 +8,8 @@ interface Props {
   backLabel: string;
   eyebrow: string;
   title: string;
+  /** Homework deadline; `late` once it has passed with work still open. */
+  due?: { label: string; late: boolean };
   /** Exercises submitted so far. */
   submitted: number;
   /** Score line, or null while nothing is graded. */
@@ -27,6 +29,7 @@ export function ExerciseAside({
   backLabel,
   eyebrow,
   title,
+  due,
   submitted,
   score,
   exercises,
@@ -50,6 +53,20 @@ export function ExerciseAside({
         <p className="text-sm text-muted">{eyebrow}</p>
         <h1 className="font-head text-fluid-h2">{title}</h1>
       </div>
+      {due && (
+        <p
+          className={`flex items-center gap-2 rounded-xl px-3 py-2 font-bold ${
+            due.late ? "bg-[color:var(--event-overdue)]" : "bg-[color:var(--event-due)]"
+          }`}
+        >
+          <CalendarClock
+            aria-hidden
+            size={20}
+            className="shrink-0"
+          />
+          {due.label}
+        </p>
+      )}
       <div className="space-y-1">
         <ProgressBar
           value={submitted}

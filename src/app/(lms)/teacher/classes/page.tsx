@@ -1,19 +1,19 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Ribbon } from "@/components/Ribbon";
 import { inputClass } from "@/components/lms/fields";
 import { Loading } from "@/components/lms/Loading";
 import { LMS, ROSTER } from "@/constants/labels.vi";
 import { visibleEmail } from "@/domain/class-access";
+import { JLPT_LEVELS, mainClasses } from "@/domain/workbook";
 import { getSupabase } from "@/lib/supabase/client";
 import { createClass, seedQuestionBank, setStudentClass } from "./actions";
 import { ClassRoster, type RosterStudent } from "./ClassRoster";
 
 async function loadClassesPage() {
   const supabase = getSupabase();
-  const [{ data: classes }, { data: students }, { data: enrollments }, { data: devices }, { count }] = await Promise.all([
-    supabase.from("classes").select("id, name, level, join_code").order("created_at").throwOnError(),
+  const [{ data: allClasses }, { data: students }, { data: enrollments }, { data: devices }, { data: pins }, { count }] = await Promise.all([
+    supabase.from("classes").select("id, level").order("created_at").throwOnError(),
     supabase
       .from("profiles")
       .select("id, full_name, email, class_id")
@@ -27,8 +27,11 @@ async function loadClassesPage() {
       .is("revoked_at", null)
       .order("last_seen_at", { ascending: false })
       .throwOnError(),
+    supabase.from("student_pins").select("student_id, pin").throwOnError(),
     supabase.from("questions").select("id", { count: "exact", head: true }).throwOnError(),
   ]);
+  const classes = mainClasses(allClasses);
+  const shownIds = new Set(classes.map((c) => c.id));
   return {
     classes: classes.map((c) => ({
       ...c,
@@ -40,6 +43,7 @@ async function loadClassesPage() {
           {
             id: s.id,
             name: s.full_name || s.email,
+            pin: pins.find((p) => p.student_id === s.id)?.pin ?? null,
             locked: enrollment.locked_at !== null,
             devices: own.map((d) => d.label || ROSTER.unknownDevice),
             lastSeen: own[0]?.last_seen_at ?? null,
@@ -47,7 +51,7 @@ async function loadClassesPage() {
         ];
       }),
     })),
-    unassigned: students.filter((s) => s.class_id === null),
+    unassigned: students.filter((s) => s.class_id === null || !shownIds.has(s.class_id)),
     questionCount: count ?? 0,
   };
 }
@@ -66,46 +70,36 @@ export default function ClassesPage() {
 
   return (
     <>
-      <section className="sticker space-y-4 p-6">
-        <Ribbon n={1}>{LMS.classesTitle}</Ribbon>
-        <form
-          action={withReload(createClass)}
-          className="flex flex-wrap items-end gap-3"
-        >
-          <label className="space-y-1">
-            <span className="font-bold">{LMS.className}</span>
-            <input
-              name="name"
-              required
-              className={inputClass}
+      <div className="grid items-start gap-5 xl:grid-cols-2">
+        {JLPT_LEVELS.map(({ level }) => {
+          const cls = classes.find((c) => c.level === level);
+          return cls ? (
+            <ClassRoster
+              key={level}
+              cls={cls}
+              onChanged={() => void queryClient.invalidateQueries()}
             />
-          </label>
-          <label className="space-y-1">
-            <span className="font-bold">{LMS.classLevel}</span>
-            <select
-              name="level"
-              className={inputClass}
+          ) : (
+            <form
+              key={level}
+              action={withReload(createClass)}
+              className="panel p-5"
             >
-              <option value="N5">N5</option>
-              <option value="N4">N4</option>
-            </select>
-          </label>
-          <button
-            type="submit"
-            className="pill bg-primary"
-          >
-            {LMS.addClass}
-          </button>
-        </form>
-      </section>
-
-      {classes.map((c) => (
-        <ClassRoster
-          key={c.id}
-          cls={c}
-          onChanged={() => void queryClient.invalidateQueries()}
-        />
-      ))}
+              <input
+                type="hidden"
+                name="level"
+                value={level}
+              />
+              <button
+                type="submit"
+                className="pill bg-primary"
+              >
+                {ROSTER.createClass(level)}
+              </button>
+            </form>
+          );
+        })}
+      </div>
 
       {unassigned.length > 0 && (
         <section className="panel space-y-3 p-5">
@@ -139,7 +133,7 @@ export default function ClassesPage() {
                         key={c.id}
                         value={c.id}
                       >
-                        {`${c.name} · ${c.level}`}
+                        {LMS.classOf(c.level)}
                       </option>
                     ))}
                   </select>
@@ -156,13 +150,12 @@ export default function ClassesPage() {
         </section>
       )}
 
-      <section className="sticker space-y-3 p-6">
-        <Ribbon n={2}>{LMS.seedTitle}</Ribbon>
-        <p>{LMS.seedIntro(questionCount)}</p>
+      <section className="panel flex flex-wrap items-center justify-between gap-3 p-5">
+        <h2 className="font-bold">{LMS.seedIntro(questionCount)}</h2>
         <form action={withReload(seedQuestionBank)}>
           <button
             type="submit"
-            className="pill bg-accent"
+            className="pill bg-surface text-sm"
           >
             {LMS.seedButton}
           </button>

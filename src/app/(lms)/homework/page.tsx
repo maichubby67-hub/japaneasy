@@ -53,7 +53,11 @@ export default function HomeworkListPage() {
                 {LMS.lessonLabel(a.lesson)}
               </span>
               <span className="font-bold">{a.title}</span>
-              <span className="ml-auto text-sm">{LMS.due(formatDateTime(a.due_at))}</span>
+              <span
+                className={`chip ml-auto ${a.status === "overdue" ? "bg-[color:var(--event-overdue)]" : "bg-[color:var(--event-due)]"}`}
+              >
+                {LMS.due(formatDateTime(a.due_at))}
+              </span>
               <span className={`rounded-full border-[3px] border-ink px-3 text-sm ${STATUS_STYLE[a.status]}`}>
                 {STATUS_LABEL[a.status]}
               </span>

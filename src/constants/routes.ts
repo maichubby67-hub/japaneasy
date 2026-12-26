@@ -7,9 +7,6 @@ export const ID_PARAM = "id";
 /** Query parameter naming the lesson a page opens on. */
 export const LESSON_PARAM = "bai";
 
-/** Query parameter carrying a class's join code in its link. */
-export const CLASS_CODE_PARAM = "ma";
-
 /** Query parameter naming the workbook part a homework form starts with, e.g. "bai-26/rb". */
 export const PART_PARAM = "phan";
 
@@ -17,13 +14,16 @@ const withId = (path: string, id: string) => `${path}?${ID_PARAM}=${encodeURICom
 
 export const ROUTES = {
   prototype: "/prototype",
+  /** Students enter here: class, name, private code. */
+  entry: "/",
+  /** The teacher's sign-in, by email. */
   login: "/login",
-  classEntry: (code: string) => `/lop?${CLASS_CODE_PARAM}=${encodeURIComponent(code)}`,
   authCallback: "/auth/callback",
   authConfirm: "/auth/confirm",
   teacher: "/teacher",
   teacherClasses: "/teacher/classes",
   teacherExercises: "/teacher/exercises",
+  teacherExercisesOf: (lesson: number) => `/teacher/exercises?${LESSON_PARAM}=${lesson}`,
   teacherImports: "/teacher/imports",
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
   teacherAssignments: "/teacher/assignments",

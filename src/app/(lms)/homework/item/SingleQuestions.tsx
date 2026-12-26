@@ -85,7 +85,6 @@ export function SingleQuestions({
             >
               {submitting ? LMS.submitting : LMS.submit}
             </button>
-            {!allAnswered && <span className="text-sm">{LMS.submitNeedAll}</span>}
             {problem && <span role="alert">{problem}</span>}
           </>
         )}

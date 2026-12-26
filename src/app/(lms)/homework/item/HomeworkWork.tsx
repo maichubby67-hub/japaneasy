@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ExerciseAside } from "@/components/exams/ExerciseAside";
 import { WorkbookGroupView } from "@/components/exams/WorkbookGroupView";
 import { LMS } from "@/constants/labels.vi";
+import { homeworkStatus } from "@/domain/homework";
 import type { GradeResult } from "@/domain/grading";
 import type { HomeworkExercise, WorkbookAnswers } from "@/domain/homework-exercises";
 import type { PublicQuestion } from "@/domain/types";
@@ -54,6 +55,7 @@ export function HomeworkWork({
   /** Exercises submitted since the page opened, with their answer keys. */
   const [submittedNow, setSubmittedNow] = useState<ReadonlyMap<string, HomeworkExercise>>(new Map());
   const [result, setResult] = useState(singlesResult);
+  const [openedAt] = useState(() => new Date());
   const [sending, setSending] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const draft = useDraftAutosave(assignment.id, actions.saveDraft);
@@ -128,13 +130,21 @@ export function HomeworkWork({
   const score = graded.reduce((sum, g) => sum + g.score, 0);
   const maxScore = graded.reduce((sum, g) => sum + g.maxScore, 0);
 
+  const allSubmitted = graded.length === grades.length + (questions.length > 0 ? 1 : 0);
+  const isSaved = draft.state === "saved" || (draft.state === "idle" && graded.length > 0 && !!actions.saveDraft);
+  const status = draft.state === "failed" ? LMS.draftFailed : isSaved ? LMS.draftSaved : null;
+
   return (
     <div className="grid gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)]">
       <ExerciseAside
         belowTopBar
         backHref={backHref}
         backLabel={LMS.backToList}
-        eyebrow={`${LMS.lessonLabel(assignment.lesson)} · ${LMS.due(formatDateTime(assignment.due_at))}`}
+        eyebrow={LMS.lessonLabel(assignment.lesson)}
+        due={{
+          label: LMS.due(formatDateTime(assignment.due_at)),
+          late: homeworkStatus(assignment.due_at, allSubmitted, openedAt) === "overdue",
+        }}
         title={assignment.title}
         submitted={graded.length}
         score={graded.length > 0 ? LMS.totalScore(percentScore(score, maxScore)) : null}
@@ -147,7 +157,7 @@ export function HomeworkWork({
             ? [{ id: SINGLES, title: LMS.singleQuestions, percent: result && percentScore(result.score, result.maxScore) }]
             : []),
         ]}
-        status={draft.status === "idle" ? null : LMS.draftStatus[draft.status]}
+        status={status}
       />
       <div className="min-w-0 space-y-5">
         {exercises.map((exercise) => (

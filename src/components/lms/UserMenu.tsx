@@ -5,22 +5,22 @@ import Link from "next/link";
 import { useState } from "react";
 import { LMS } from "@/constants/labels.vi";
 import type { NavLink } from "@/lib/nav";
-import { PalettePicker } from "../exams/PalettePicker";
 import { signOut } from "@/lib/class-access";
 
 /** RoleGate sends the user to the class link or the login page once the session is gone. */
-export function SignOutButton({ className = "" }: { className?: string }) {
+export function SignOutButton() {
   return (
     <form action={signOut}>
       <button
         type="submit"
-        className={`pill whitespace-nowrap bg-surface text-sm ${className}`}
+        aria-label={LMS.signOut}
+        title={LMS.signOut}
+        className="grid size-10 place-items-center rounded-full hover:bg-surface"
       >
         <LogOut
           size={18}
           aria-hidden
         />
-        {LMS.signOut}
       </button>
     </form>
   );
@@ -82,8 +82,18 @@ export function UserMenu({ links, activeHref, displayName }: Props) {
                 </Link>
               ))}
             </nav>
-            <PalettePicker />
-            <SignOutButton className="w-full justify-center" />
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="pill w-full justify-center bg-surface text-sm"
+              >
+                <LogOut
+                  size={18}
+                  aria-hidden
+                />
+                {LMS.signOut}
+              </button>
+            </form>
           </div>
         </>
       )}
