@@ -1,6 +1,7 @@
 import { STUDENT_LINKS, TEACHER_LINKS } from "@/lib/nav";
 import type { Profile } from "@/lib/viewer";
 import { PaletteButton } from "../exams/PaletteButton";
+import { RewardPopups } from "../student/RewardPopups";
 import { Friends } from "./Friends";
 import { ShellHeader } from "./ShellHeader";
 
@@ -23,6 +24,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
         links={links}
       />
       <PaletteButton />
+      {profile.role === "student" && <RewardPopups />}
     </>
   );
 }

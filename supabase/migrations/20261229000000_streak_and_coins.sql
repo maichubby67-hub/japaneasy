@@ -62,10 +62,10 @@ grant select on public.study_days, public.student_streaks, public.coin_entries t
 revoke insert, update, delete, truncate on public.study_days, public.student_streaks, public.coin_entries from authenticated;
 grant select, insert, update, delete on public.study_days, public.student_streaks, public.coin_entries to service_role;
 
--- The only way a student sees classmates: name, streak and coins, nothing else.
+-- The only way a student sees classmates: name, avatar, streak and coins, nothing else.
 -- Weeks start on Monday. Ties share a rank.
 create function public.class_leaderboard(p_class uuid, p_period text)
-returns table (student_id uuid, full_name text, streak_days integer, coins bigint, rank bigint)
+returns table (student_id uuid, full_name text, avatar text, streak_days integer, coins bigint, rank bigint)
 language plpgsql stable security definer set search_path = '' as $$
 declare
   v_today date := (now() at time zone 'Asia/Ho_Chi_Minh')::date;
@@ -79,7 +79,7 @@ begin
   end if;
   v_from := date_trunc(p_period, v_today::timestamp)::date;
   return query
-    select p.id, p.full_name,
+    select p.id, p.full_name, p.avatar,
       -- A streak not continued since yesterday reads 0 until the student returns.
       coalesce((select s.days from public.student_streaks s
                 where s.student_id = p.id and s.last_day >= v_today - 1), 0),

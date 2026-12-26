@@ -573,7 +573,7 @@ export type Database = {
       teaches_class: { Args: { p_class: string }; Returns: boolean };
       class_leaderboard: {
         Args: { p_class: string; p_period: "week" | "month" };
-        Returns: { student_id: string; full_name: string; streak_days: number; coins: number; rank: number }[];
+        Returns: { student_id: string; full_name: string; avatar: string | null; streak_days: number; coins: number; rank: number }[];
       };
       coin_balance: { Args: { p_student: string }; Returns: number };
     };

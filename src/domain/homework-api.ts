@@ -2,6 +2,7 @@
 import { z } from "zod";
 import type { GradeResult } from "./grading";
 import type { HomeworkExercise } from "./homework-exercises";
+import type { CoinReward } from "./rewards-api";
 import { SubmitAttemptSchema } from "./schemas";
 import type { PublicQuestion } from "./types";
 
@@ -19,10 +20,14 @@ export interface LoadHomeworkResponse {
   /** Workbook exercises, submitted one by one. */
   exercises: HomeworkExercise[];
 }
-export interface SubmitHomeworkResponse {
+interface Rewarded {
+  /** Null when this work was paid before, or coins could not be written. */
+  coins: CoinReward | null;
+}
+export interface SubmitHomeworkResponse extends Rewarded {
   result: GradeResult;
 }
-export interface SubmitExerciseResponse {
+export interface SubmitExerciseResponse extends Rewarded {
   exercise: HomeworkExercise;
 }
 /** Sent with every non-2xx status. */

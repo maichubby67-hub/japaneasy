@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FriendImage } from "@/components/lms/Friends";
@@ -14,10 +14,10 @@ import { MonthCalendar } from "@/components/portal/MonthCalendar";
 import { SessionForm } from "@/components/portal/SessionForm";
 import { SessionPanel } from "@/components/portal/SessionPanel";
 import { WeekGrid, WeekLegend, type Selection } from "@/components/portal/WeekGrid";
-import { DAYS_PER_WEEK } from "@/constants/app";
+import { WeekHeading } from "@/components/portal/WeekHeading";
 import { PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { addDays, dayMonth, dayOf, weekOf } from "@/domain/calendar";
+import { dayOf, weekOf } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
 import { loadWeek } from "@/lib/teacher-calendar";
 
@@ -125,45 +125,11 @@ export default function TeacherHomePage() {
           className="friend-sway absolute -left-2 -top-1 w-20 md:-left-4 md:-top-3 md:w-28"
         />
         <div className="flex flex-wrap items-center gap-3 pl-16 md:pl-20">
-          <h1 className="planner-title">
-            {PORTAL.weekTitle}{" "}
-            <span className="planner-range">
-              {PORTAL.weekRange(dayMonth(days[0]), dayMonth(days[DAYS_PER_WEEK - 1]))}
-            </span>
-          </h1>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label={PORTAL.previousWeek}
-              title={PORTAL.previousWeek}
-              className="pill bg-surface px-2.5"
-              onClick={() => showWeekOf(addDays(anchor, -DAYS_PER_WEEK))}
-            >
-              <ArrowLeft
-                aria-hidden
-                size={18}
-              />
-            </button>
-            <button
-              type="button"
-              className="pill bg-surface"
-              onClick={() => showWeekOf(today)}
-            >
-              {PORTAL.today}
-            </button>
-            <button
-              type="button"
-              aria-label={PORTAL.nextWeek}
-              title={PORTAL.nextWeek}
-              className="pill bg-surface px-2.5"
-              onClick={() => showWeekOf(addDays(anchor, DAYS_PER_WEEK))}
-            >
-              <ArrowRight
-                aria-hidden
-                size={18}
-              />
-            </button>
-          </div>
+          <WeekHeading
+            days={days}
+            today={today}
+            onShowWeekOf={showWeekOf}
+          />
           <button
             type="button"
             className="pill bg-surface text-sm xl:ml-auto"

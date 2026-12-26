@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { APP_TIME_ZONE } from "@/constants/app";
+import { addDays } from "./calendar";
 import {
-  addDays,
+  dayMarks,
+  petalsFor,
   findRestorable,
-  isoDateIn,
   milestonesFor,
   restreaksLeft,
   streakEndingOn,
@@ -17,17 +17,6 @@ const opened = (...days: string[]): StudyDay[] => days.map((day) => ({ day, rest
 const run = (last: string, length: number) =>
   opened(...Array.from({ length }, (_, i) => addDays(last, -i)));
 const restored = (day: string, restoredOn: string): StudyDay => ({ day, restoredOn });
-
-describe("dates", () => {
-  it("uses the Vietnamese calendar day, not UTC", () => {
-    expect(isoDateIn(APP_TIME_ZONE, new Date("2026-12-26T16:59:59Z"))).toBe("2026-12-26");
-    expect(isoDateIn(APP_TIME_ZONE, new Date("2026-12-26T17:00:00Z"))).toBe("2026-12-27");
-  });
-  it("crosses months, years and leap days", () => {
-    expect(addDays("2027-01-01", -1)).toBe("2026-12-31");
-    expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
-  });
-});
 
 describe("streak", () => {
   it("counts consecutive opened days across a year boundary", () => {
@@ -120,5 +109,22 @@ describe("submission coins", () => {
   it("still pays a late, mostly wrong submission", () => {
     expect(submissionReward({ score: 7, maxScore: 10, onTime: false, streakDays: 3 }).total).toBe(10);
     expect(submissionReward({ score: 0, maxScore: 0, onTime: false, streakDays: 1 }).total).toBe(10);
+  });
+});
+
+describe("study calendar", () => {
+  const history = [
+    { day: "2026-12-22", restoredOn: null },
+    { day: "2026-12-23", restoredOn: "2026-12-24" },
+  ];
+  const markOf = dayMarks(history, "2026-12-26");
+  it("marks opened, saved and missed days", () => {
+    expect(["2026-12-22", "2026-12-23", "2026-12-24"].map(markOf)).toEqual(["studied", "restored", "missed"]);
+  });
+  it("counts today and leaves days outside the history blank", () => {
+    expect(["2026-12-26", "2026-12-21", "2026-12-27"].map(markOf)).toEqual(["studied", null, null]);
+  });
+  it("opens one more petal per tier", () => {
+    expect([1, 7, 14, 30, 60].map(petalsFor)).toEqual([1, 2, 3, 4, 5]);
   });
 });

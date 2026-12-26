@@ -22,6 +22,8 @@ export function GoogleCalendarStatus() {
     staleTime: CALENDAR_SYNC_INTERVAL_MS,
     refetchInterval: CALENDAR_SYNC_INTERVAL_MS,
     retry: false,
+    // The calendar works without Google: say so here instead of replacing the page.
+    throwOnError: false,
   });
 
   function statusText() {

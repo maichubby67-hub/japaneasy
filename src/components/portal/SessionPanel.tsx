@@ -1,14 +1,13 @@
 "use client";
 
-import { ExternalLink, FileText, Link2, Pencil, Presentation, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { dayMonth, dayOf } from "@/domain/calendar";
 import { deleteClassSession, type CalendarSession } from "@/lib/teacher-calendar";
-
-const MATERIAL_ICON = { slide: Presentation, document: FileText, link: Link2 } as const;
+import { MaterialLinks } from "./MaterialLinks";
 
 interface Props {
   session: CalendarSession;
@@ -87,33 +86,7 @@ export function SessionPanel({ session, onEdit, onRemoved, onOpenHomework, onSho
         <div className="space-y-1">
           <h3 className="font-bold">{PORTAL.materials}</h3>
           {session.materials.length === 0 && <p>{PORTAL.noMaterials}</p>}
-          <ul className="space-y-1">
-            {session.materials.map((m) => {
-              const Icon = MATERIAL_ICON[m.kind];
-              return (
-                <li key={m.id}>
-                  <a
-                    href={m.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-8 items-center gap-2 underline underline-offset-4"
-                  >
-                    <Icon
-                      aria-hidden
-                      size={18}
-                      className="shrink-0"
-                    />
-                    {m.title}
-                    <ExternalLink
-                      aria-hidden
-                      size={14}
-                      className="shrink-0"
-                    />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <MaterialLinks materials={session.materials} />
         </div>
         <div className="space-y-2">
           <h3 className="font-bold">{PORTAL.relatedHomework}</h3>

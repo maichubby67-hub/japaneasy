@@ -2,6 +2,7 @@
 // Deployed code is the bundle made by `npm run build:functions`.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { withSupabase } from "@supabase/server";
+import { dayOf } from "@/domain/calendar";
 import { gradeSubmission, type GradeResult } from "@/domain/grading";
 import {
   HomeworkRequestSchema,
@@ -12,8 +13,11 @@ import {
 } from "@/domain/homework-api";
 import { gradeExercise, sumScores, type GradedAnswer, type WorkbookAnswers } from "@/domain/homework-exercises";
 import { toPublicQuestion } from "@/domain/questions";
+import type { CoinReward } from "@/domain/rewards-api";
 import type { Answer, Question } from "@/domain/types";
 import { loadExercises, loadSnapshot, type Snapshot } from "@/lib/homework";
+import { rewardSubmission } from "@/lib/rewards";
+import { supabaseRewardStore } from "@/lib/rewards-store";
 import type { Database, Json } from "@/lib/supabase/database.types";
 
 type Client = SupabaseClient<Database>;
@@ -111,6 +115,38 @@ async function updateAttempt(admin: Client, work: Work, { singles, workbook }: S
   }
 }
 
+/**
+ * Coins for work that is already stored. Graded from the stored answers, so
+ * asking again gives the same result and is paid at most once. A problem here
+ * must never make a stored submission look failed.
+ */
+async function payCoins(
+  admin: Client,
+  { assignmentId, studentId }: Work,
+  work: { sourceKey: string; questionIds: string[]; dueAt: string; classId: string | null },
+): Promise<CoinReward | null> {
+  if (!work.classId) return null;
+  try {
+    const { data: rows } = await admin
+      .from("student_answers")
+      .select("question_id, score, max_score, submitted_at")
+      .match({ assignment_id: assignmentId, student_id: studentId })
+      .throwOnError();
+    const own = rows.filter((r) => work.questionIds.includes(r.question_id));
+    if (own.length < work.questionIds.length) return null;
+    const { score, max_score: maxScore } = sumScores(own);
+    const onTime = own.every((r) => new Date(r.submitted_at) <= new Date(work.dueAt));
+    return await rewardSubmission(
+      supabaseRewardStore(admin, studentId),
+      { sourceKey: work.sourceKey, classId: work.classId, score, maxScore, onTime },
+      dayOf(new Date()),
+    );
+  } catch (error) {
+    console.error("coins not paid", { sourceKey: work.sourceKey, error });
+    return null;
+  }
+}
+
 const handler = {
   fetch: withSupabase<Database>({ auth: "user" }, async (request, context) => {
     const { supabase, supabaseAdmin: admin, userClaims, jwtClaims } = context;
@@ -124,8 +160,8 @@ const handler = {
     // Both reads run as the caller. RLS returns the assignment to a student only
     // if it is published and assigned to them; the teacher uses the preview.
     const [{ data: profile }, { data: assignment }] = await Promise.all([
-      supabase.from("profiles").select("role").eq("id", studentId).maybeSingle(),
-      supabase.from("assignments").select("id").eq("id", assignmentId).maybeSingle(),
+      supabase.from("profiles").select("role, class_id").eq("id", studentId).maybeSingle(),
+      supabase.from("assignments").select("id, due_at").eq("id", assignmentId).maybeSingle(),
     ]);
     if (profile?.role !== "student" || !assignment) return fail(STATUS.forbidden, "not assigned");
 
@@ -167,13 +203,20 @@ const handler = {
         stored = await updateAttempt(admin, work, loaded.snapshot);
       }
 
+      const coins = await payCoins(admin, work, {
+        sourceKey: exerciseId ? `exercise:${exerciseId}` : `singles:${assignmentId}`,
+        questionIds: graded.map((g) => g.questionId),
+        dueAt: assignment.due_at,
+        classId: profile.class_id,
+      });
+
       // Graded from what is stored, so a repeated request shows the first submission.
       if (exerciseId) {
         const [exercise] = await loadExercises(admin, own, stored);
-        return Response.json({ exercise } satisfies SubmitExerciseResponse);
+        return Response.json({ exercise, coins } satisfies SubmitExerciseResponse);
       }
       const result: GradeResult = gradeSubmission(singles, stored as Record<string, Answer>);
-      return Response.json({ result } satisfies SubmitHomeworkResponse);
+      return Response.json({ result, coins } satisfies SubmitHomeworkResponse);
     } catch (error) {
       console.error("homework failed", { action: parsed.data.action, assignmentId, error });
       return fail(STATUS.serverError, "homework unavailable");

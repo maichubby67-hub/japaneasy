@@ -150,6 +150,8 @@ export const LMS = {
     exercises: "Kho bài tập",
     assignments: "Giao bài",
     homework: "Bài tập của tôi",
+    schedule: "Lịch học",
+    materials: "Kho tài liệu",
     exams: "Luyện đề",
   },
   save: "Lưu",
@@ -369,6 +371,46 @@ export const EXAM = {
 export const SESSION_TOPICS = { 1: "Ngữ pháp và Kanji", 2: "Nghe, đọc hiểu và kỹ năng khác" } as const;
 
 /** Teacher portal: weekly calendar and its detail panels. */
+const vnNumber = new Intl.NumberFormat("vi-VN");
+
+/** Student streak, coins and leaderboard. */
+export const REWARDS = {
+  number: (n: number) => vnNumber.format(n),
+  plus: (n: number) => `+${vnNumber.format(n)}`,
+  times: (n: number) => `x${n}`,
+  close: "Đóng",
+  history: "Lịch sử học",
+  myCoins: "Coin của tôi",
+  streakUnit: ["ngày", "streak"],
+  tiers: { 0: "Dưới 1 tuần", 7: "1 tuần", 14: "2 tuần", 30: "1 tháng", 60: "2 tháng" } as Record<number, string>,
+  marks: { studied: "Đã học", missed: "Chưa học", restored: "Restreak" },
+  restreaksLeft: (left: number, all: number) => `${left}/${all}`,
+  restreaksLeftLabel: (left: number, all: number) => `Còn ${left}/${all} lượt restreak trong tháng`,
+  restreakUse: (n: number) => `Dùng ${n} restreak`,
+  restreakSkip: "Bắt đầu lại",
+  submitted: "Nộp bài",
+  accurate: (percent: number) => `Đúng từ ${percent}%`,
+  onTime: "Trước hạn",
+  multiplier: "Hệ số streak",
+  milestone: (tier: string, multiplier: number) => `Mốc ${tier} · x${multiplier}`,
+  received: "Coin vừa nhận",
+  goOn: "Tiếp tục",
+  leaderboard: "Bảng xếp hạng",
+  periods: { week: "Tuần", month: "Tháng" },
+};
+
+/** Student schedule and materials. */
+export const STUDENT = {
+  courseProgress: "Tiến độ khóa học",
+  lessonsDone: (done: number, all: number) => `${done}/${all} bài`,
+  level: "Trình độ",
+  legend: { teaching: "Buổi học", due: "Hạn nộp", complete: "Đã nộp", overdue: "Quá hạn" },
+  allMaterials: "Tất cả",
+  materialFilter: "Loại tài liệu",
+  materialsEmpty: "Chưa có tài liệu nào.",
+  sessionOn: (session: number, date: string) => `Buổi ${session} · ${date}`,
+};
+
 export const PORTAL = {
   weekTitle: "Tuần",
   weekLabel: (from: string, to: string) => `Tuần ${from} đến ${to}`,

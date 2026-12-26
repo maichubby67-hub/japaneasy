@@ -54,6 +54,17 @@
   --marker: #dccff5;
   --dot-session: #ee93a6;
   --dot-deadline: #5f8cc9;
+  /* Streak flower, coins and ranks (rewards.css). */
+  --blossom: #fbc4d1;
+  --blossom-line: #e88fa7;
+  --blossom-blush: #f59cb3;
+  --blossom-heart: #c9607c;
+  --coin: #dccff5;
+  --coin-line: #8a6fc2;
+  --restored: #cfe4f3;
+  --medal-first: #fbb9c8;
+  --medal-second: #d9ccf4;
+  --medal-third: #c3dcf0;
 }
 /* The default. Owner picture: a pink house on a flower meadow. */
 [data-theme="hoa-cottage"] {
@@ -271,6 +282,16 @@
   --paper-frame: #6d6780;
   --paper-today: #454258;
   --marker: #655694;
+  --blossom: #e79db0;
+  --blossom-line: #f0b9c7;
+  --blossom-blush: #d87c95;
+  --blossom-heart: #8a3550;
+  --coin: #584b80;
+  --coin-line: #cdbcf0;
+  --restored: #33536b;
+  --medal-first: #8a4a5c;
+  --medal-second: #584b80;
+  --medal-third: #3b5275;
   --pick: #584b80;
   --pick-line: #b8a4ec;
   --line: #4a525b;

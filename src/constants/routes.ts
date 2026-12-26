@@ -37,6 +37,10 @@ export const ROUTES = {
   teacherAssignment: (id: string) => withId("/teacher/assignments/detail", id),
   teacherAssignmentPreview: (id: string) => withId("/teacher/assignments/detail/preview", id),
   homework: "/homework",
+  /** Teaching days and deadlines of the student's class. */
+  schedule: "/schedule",
+  /** Slides, documents and links of every lesson. */
+  materials: "/materials",
   homeworkItem: (id: string) => withId("/homework/item", id),
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,

@@ -1,19 +1,27 @@
 import type { SubmitExerciseResponse, SubmitHomeworkResponse } from "@/domain/homework-api";
+import type { CoinReward } from "@/domain/rewards-api";
 import { SaveDraftSchema, type SaveDraftInput } from "@/domain/schemas";
 import { callHomework } from "@/lib/homework-client";
 import { getSupabase } from "@/lib/supabase/client";
 import type { HomeworkActions } from "./HomeworkWork";
 
-/** The Edge Function grades and stores each submission, and only then reveals its answers. */
-export function studentActions(assignmentId: string): HomeworkActions {
+/**
+ * The Edge Function grades and stores each submission, and only then reveals its answers.
+ * `onCoins` hears about each submission that earned coins.
+ */
+export function studentActions(assignmentId: string, onCoins: (coins: CoinReward) => void): HomeworkActions {
   return {
     async submitExercise(exerciseId, answers) {
       const response = await callHomework<SubmitExerciseResponse>({ action: "submit", assignmentId, exerciseId, answers });
-      return response.ok ? { ok: true, exercise: response.data.exercise } : { ok: false };
+      if (!response.ok) return { ok: false };
+      if (response.data.coins) onCoins(response.data.coins);
+      return { ok: true, exercise: response.data.exercise };
     },
     async submitSingles(answers) {
       const response = await callHomework<SubmitHomeworkResponse>({ action: "submit", assignmentId, answers });
-      return response.ok ? { ok: true, result: response.data.result } : { ok: false };
+      if (!response.ok) return { ok: false };
+      if (response.data.coins) onCoins(response.data.coins);
+      return { ok: true, result: response.data.result };
     },
     saveDraft,
   };
