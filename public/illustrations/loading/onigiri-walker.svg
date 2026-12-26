@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 14 236 226" width="236" height="226">
+<style>
+.o{stroke:#463c36;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.leg,.arm{animation:step .7s ease-in-out infinite alternate}
+.back{animation-delay:-.7s}
+.l1{transform-origin:88px 186px}.l2{transform-origin:132px 186px}
+.arm{transform-origin:48px 138px}
+.wave{transform-origin:172px 132px;animation:wave .55s ease-in-out infinite alternate}
+.top{transform-origin:110px 200px;animation:waddle .7s ease-in-out infinite alternate}
+.eye{transform-origin:0 104px;animation:blink 3.2s infinite}
+.scarf{transform-origin:62px 142px;animation:flap .5s ease-in-out infinite alternate}
+@keyframes step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
+@keyframes waddle{from{transform:rotate(-3deg)}50%{transform:translateY(-5px)}to{transform:rotate(3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes flap{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="leg l1 back"><path class="o" d="M88 184v32" fill="none"/><path class="o" d="M76 232c0-13 7-18 15-18 12 0 19 8 19 18Z" fill="#a9c7ec"/></g>
+<g class="leg l2"><path class="o" d="M132 184v32" fill="none"/><path class="o" d="M120 232c0-13 7-18 15-18 12 0 19 8 19 18Z" fill="#a9c7ec"/></g>
+<g class="top">
+<path class="scarf o" d="M64 136C44 132 28 136 14 150c14 2 20 6 24 14 8-10 18-14 30-14Z" fill="#b9a3e3"/>
+<path class="arm o" d="M50 138c-14 8-20 20-20 32" fill="none"/>
+<g class="wave"><path class="o" d="M172 132c14-8 22-22 24-40" fill="none"/><circle class="o" cx="197" cy="84" r="9" fill="#fff"/></g>
+<path class="o" d="M88 32c10-17 34-17 44 0l52 116c12 26 0 44-26 44H62c-26 0-38-18-26-44Z" fill="#fff"/>
+<path class="o" d="M78 192v-32c0-5 3-8 8-8h50c5 0 8 3 8 8v32Z" fill="#4d5b52"/>
+<path class="o" d="M42 134c42 16 94 16 136 0l6 14c-46 18-102 18-148 0Z" fill="#b9a3e3"/>
+<g class="eye"><ellipse cx="104" cy="96" rx="6" ry="8" fill="#463c36"/><ellipse cx="144" cy="96" rx="6" ry="8" fill="#463c36"/></g>
+<ellipse cx="88" cy="112" rx="9" ry="6" fill="#f6b9c6"/><ellipse cx="157" cy="112" rx="8" ry="6" fill="#f6b9c6"/>
+<path class="o" d="M115 107c4 9 14 9 18 0Z" fill="#d95c8f" style="stroke-width:4"/>
+</g>
+</svg>
