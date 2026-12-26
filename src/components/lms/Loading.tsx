@@ -1,12 +1,92 @@
-import { LMS } from "@/constants/labels.vi";
+"use client";
 
-export function Loading() {
+import Image from "next/image";
+import { useEffect, useState, type CSSProperties } from "react";
+import { LMS } from "@/constants/labels.vi";
+import { BIKE_BUNNY, FLOATING_CHARS, TILE_EMOJI, TILE_EMOJI_SIZE } from "@/constants/loading";
+import { withBasePath } from "@/lib/base-path";
+import { loadingElapsed, markLoadingEnd } from "@/lib/loading-clock";
+
+/** Loading screen: a bunny cycles along the progress bar. `compact` leaves out the tiles, for part of a page. */
+export function Loading({ compact = false }: { compact?: boolean }) {
+  const [elapsed] = useState(loadingElapsed);
+  useEffect(() => markLoadingEnd, []);
+
   return (
-    <p
+    <div
       role="status"
-      className="p-6 text-center font-bold"
+      className="loading sticker"
+      data-compact={compact || undefined}
+      style={{ "--elapsed": elapsed } as CSSProperties}
     >
-      {LMS.loading}
-    </p>
+      {FLOATING_CHARS.map(({ char, left, fall, phase, size }) => (
+        <span
+          key={char}
+          aria-hidden
+          lang="ja"
+          className="loading-char"
+          style={
+            { "--left": `${left}%`, "--fall": `${fall}s`, "--phase": phase, "--size": `${size}px` } as CSSProperties
+          }
+        >
+          {char}
+        </span>
+      ))}
+      {!compact && (
+        <div
+          aria-hidden
+          lang="ja"
+          className="loading-tiles"
+        >
+          {LMS.loadingTiles.map((char, i) => (
+            <span
+              key={char}
+              className="loading-tile"
+              style={{ "--order": i } as CSSProperties}
+            >
+              <Image
+                src={withBasePath(TILE_EMOJI[i])}
+                alt=""
+                width={TILE_EMOJI_SIZE}
+                height={TILE_EMOJI_SIZE}
+                loading="eager"
+                className="loading-emoji"
+              />
+              <span className="loading-tile-face">{char}</span>
+            </span>
+          ))}
+        </div>
+      )}
+      <p className="loading-text font-head">{LMS.loading}</p>
+      <div
+        aria-hidden
+        className="loading-road"
+      >
+        <div className="loading-bar">
+          <div className="loading-fill" />
+        </div>
+        <div className="loading-ride">
+          <div className="loading-rider">
+            <span
+              className="loading-wheel"
+              data-wheel="front"
+            />
+            <span
+              className="loading-wheel"
+              data-wheel="rear"
+            />
+            <Image
+              src={withBasePath(BIKE_BUNNY.src)}
+              alt=""
+              width={BIKE_BUNNY.width}
+              height={BIKE_BUNNY.height}
+              loading="eager"
+              fetchPriority="high"
+              draggable={false}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
