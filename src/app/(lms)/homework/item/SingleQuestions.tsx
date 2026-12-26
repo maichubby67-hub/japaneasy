@@ -53,17 +53,19 @@ export function SingleQuestions({
           <div className="font-head text-3xl font-bold">{LMS.score(result.score, result.maxScore)}</div>
         </div>
       )}
-      {questions.map((q, i) => (
-        <QuestionCard
-          key={q.id}
-          question={q}
-          index={i}
-          total={questions.length}
-          answer={answerOf(q.id)}
-          onAnswer={(a) => onAnswer(q.id, a)}
-          result={result?.perQuestion.find((p) => p.id === q.id)}
-        />
-      ))}
+      <div className="grid gap-4 xl:grid-cols-2">
+        {questions.map((q, i) => (
+          <QuestionCard
+            key={q.id}
+            question={q}
+            index={i}
+            total={questions.length}
+            answer={answerOf(q.id)}
+            onAnswer={(a) => onAnswer(q.id, a)}
+            result={result?.perQuestion.find((p) => p.id === q.id)}
+          />
+        ))}
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         {result ? (
           onRetake && (

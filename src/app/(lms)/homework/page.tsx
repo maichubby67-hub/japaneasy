@@ -42,7 +42,7 @@ export default function HomeworkListPage() {
     <section className="sticker space-y-4 p-6">
       <h1 className="font-head text-2xl font-bold">{LMS.homeworkTitle}</h1>
       {items.length === 0 && <p>{LMS.homeworkEmpty}</p>}
-      <ul className="space-y-3">
+      <ul className="grid gap-3 xl:grid-cols-2">
         {items.map((a) => (
           <li key={a.id}>
             <Link

@@ -39,6 +39,9 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 export const WORKBOOK_KANJI_PART = "kj";
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
+/** Choices with more characters than this get a line of their own. */
+export const LONG_CHOICE_LENGTH = 14;
+
 // Entering a class by picking a name (no email)
 /** Students without an email get an address here that can never receive mail (RFC 2606). */
 export const STUDENT_EMAIL_DOMAIN = "hocvien.invalid";

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { CheckCircle2, RotateCcw, Send, XCircle } from "lucide-react";
+import { LONG_CHOICE_LENGTH } from "@/constants/app";
 import { EXAM } from "@/constants/labels.vi";
 import {
   boxFeedback,
@@ -36,6 +37,12 @@ const FIELD = "field min-w-0 px-3 py-1.5 text-xl leading-normal disabled:opacity
 /** Short boxes for particles and single words, wide boxes for sentences. */
 const INLINE_WIDTH = { exact: "w-28", sentence: "w-full sm:w-80", contains: "w-full sm:w-80" };
 
+/** Two questions side by side where the exercise is wide enough, one below the other where it is not. */
+const ITEMS = "grid grid-cols-1 gap-x-10 gap-y-4 @3xl:grid-cols-2";
+/** A line above every question except those of the first row. */
+const ITEM =
+  "@container min-w-0 border-t border-[color:var(--line)] pt-4 first:border-t-0 first:pt-0 @3xl:nth-2:border-t-0 @3xl:nth-2:pt-0";
+
 function boxValues(answer: WorkbookAnswer | undefined, count: number): string[] {
   const values = Array.isArray(answer) ? answer : [];
   return Array.from({ length: count }, (_, i) => values[i] ?? "");
@@ -47,6 +54,7 @@ function BlankInput({
   label,
   locked,
   className,
+  grows = false,
   onChange,
 }: {
   blank: Blank;
@@ -54,19 +62,35 @@ function BlankInput({
   label: string;
   locked: boolean;
   className: string;
+  /** A box of its own line: grows downwards, so a long sentence stays readable in a narrow column. */
+  grows?: boolean;
   onChange: (v: string) => void;
 }) {
   const { correct } = boxFeedback(blank, value);
+  const shared = {
+    lang: "ja",
+    autoComplete: "off",
+    value,
+    disabled: locked,
+    "aria-label": label,
+    "aria-invalid": locked && !correct ? true : undefined,
+    "data-state": locked ? (correct ? "good" : "bad") : undefined,
+  };
+  if (grows) {
+    return (
+      <textarea
+        {...shared}
+        rows={1}
+        // An answer is one sentence: a pasted line break or Enter adds nothing to it.
+        onChange={(e) => onChange(e.target.value.replace(/\r?\n/gu, ""))}
+        className={`${FIELD} field-sizing-content resize-none ${className}`}
+      />
+    );
+  }
   return (
     <input
+      {...shared}
       type="text"
-      lang="ja"
-      autoComplete="off"
-      value={value}
-      disabled={locked}
-      aria-label={label}
-      aria-invalid={locked && !correct ? true : undefined}
-      data-state={locked ? (correct ? "good" : "bad") : undefined}
       onChange={(e) => onChange(e.target.value)}
       className={`${FIELD} ${className}`}
     />
@@ -107,12 +131,12 @@ function ItemCard({
 }) {
   if (item.kind === "choice") {
     return (
-      <div className="space-y-3 border-t border-[color:var(--line)] pt-4 first:border-t-0 first:pt-0">
+      <div className={`space-y-3 ${ITEM}`}>
         <p className="flex gap-3 text-xl leading-loose">
           <span className="shrink-0 text-muted">{number}.</span>
           <JaText text={item.prompt} />
         </p>
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <div className={`grid gap-2 ${item.choices.some((c) => c.length > LONG_CHOICE_LENGTH) ? "" : "@md:grid-cols-2 @3xl:grid-cols-4"}`}>
           {item.choices.map((c, i) => {
             const picked = answer === i;
             const tone = locked
@@ -154,7 +178,7 @@ function ItemCard({
   const label = (i: number) => (multi ? EXAM.boxN(number, i + 1) : EXAM.answerLabel(number));
 
   return (
-    <div className="space-y-2 border-t border-[color:var(--line)] pt-4 first:border-t-0 first:pt-0">
+    <div className={`space-y-2 ${ITEM}`}>
       {item.inline ? (
         <p className="flex gap-3 text-xl leading-[2.6]">
           <span className="shrink-0 text-muted">{number}.</span>
@@ -206,6 +230,7 @@ function ItemCard({
                   label={label(i)}
                   locked={locked}
                   className="w-full"
+                  grows
                   onChange={(v) => setBox(i, v)}
                 />
               </label>
@@ -379,22 +404,24 @@ export function WorkbookGroupView(props: GroupViewProps) {
         )}
       </header>
 
-      <div className="space-y-4 p-4 md:p-5">
+      <div className="@container p-4 md:p-5">
         {isTable ? (
           <ConjugationTable {...props} />
         ) : (
-          group.items.map((item) =>
-            item.kind === "table" ? null : (
-              <ItemCard
-                key={item.id}
-                item={item}
-                number={numberOf.get(item.id) ?? 0}
-                answer={answers[item.id]}
-                locked={locked}
-                onAnswer={(a) => onAnswer(item.id, a)}
-              />
-            ),
-          )
+          <div className={ITEMS}>
+            {group.items.map((item) =>
+              item.kind === "table" ? null : (
+                <ItemCard
+                  key={item.id}
+                  item={item}
+                  number={numberOf.get(item.id) ?? 0}
+                  answer={answers[item.id]}
+                  locked={locked}
+                  onAnswer={(a) => onAnswer(item.id, a)}
+                />
+              ),
+            )}
+          </div>
         )}
       </div>
 

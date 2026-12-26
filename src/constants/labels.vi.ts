@@ -289,7 +289,6 @@ export const EXAM = {
   usernameLength: (min: number, max: number) => `Tên đăng nhập dài từ ${min} đến ${max} ký tự.`,
   enter: "Vào làm đề",
   loading: "Đang tải…",
-  signedInAs: (name: string) => `Đang đăng nhập: ${name}`,
   paletteLabel: "Bảng màu",
   paletteNames: {
     cottage: "Ngôi nhà đồng cỏ",

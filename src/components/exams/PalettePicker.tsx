@@ -5,7 +5,7 @@ import { EXAM } from "@/constants/labels.vi";
 import { setPalette, usePalette, usePaletteArea } from "@/lib/palette-store";
 
 /** Row of round swatches; the choice is kept in this browser. */
-export function PalettePicker({ showLabel = false, onPicked }: { showLabel?: boolean; onPicked?: () => void }) {
+export function PalettePicker({ onPicked }: { onPicked?: () => void }) {
   const area = usePaletteArea();
   const current = usePalette();
   return (
@@ -14,7 +14,6 @@ export function PalettePicker({ showLabel = false, onPicked }: { showLabel?: boo
       aria-label={EXAM.paletteLabel}
       className="flex flex-wrap items-center gap-2"
     >
-      {showLabel && <span className="hidden text-sm font-bold sm:inline">{EXAM.paletteLabel}</span>}
       {PALETTES.map((p) => (
         <button
           key={p}
