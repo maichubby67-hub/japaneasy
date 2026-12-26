@@ -156,7 +156,7 @@ export default function ExerciseBankPage() {
             aria-hidden
             size={16}
           />
-          {BANK.addFromPdf}
+          {BANK.addFromFile}
         </Link>
       </div>
       {lessons.length === 0 && <p>{BANK.empty}</p>}

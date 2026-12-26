@@ -63,7 +63,7 @@ function Runner({
   return (
     <div className="grid gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[19rem_minmax(0,1fr)]">
       <ExerciseAside
-        backHref={ROUTES.workbook(workbook.id)}
+        backHref={ROUTES.workbook(workbook.lesson)}
         backLabel={EXAM.backToWorkbook}
         eyebrow={workbook.title}
         title={part.title}

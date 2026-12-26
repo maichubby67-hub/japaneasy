@@ -9,6 +9,6 @@ describe("groupBank", () => {
     expect(bank[0]).toEqual({ lesson: 1, parts: [], singleQuestions: 1 });
     const lesson27 = bank.find((l) => l.lesson === 27);
     expect(lesson27?.singleQuestions).toBe(2);
-    expect(lesson27?.parts[0]).toMatchObject({ id: "bai-27/rb", href: "/de-thi/bai-tap/bai-27/rb" });
+    expect(lesson27?.parts[0]).toMatchObject({ id: "bai-27/rb", href: "/de-thi/bai-tap?bai=27&phan=rb" });
   });
 });

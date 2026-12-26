@@ -4,6 +4,7 @@ import { workbookQuestion, type WorkbookQuestion } from "@/domain/homework-exerc
 import { groupResultId, WorkbookItemSchema, type Workbook } from "@/domain/workbook";
 import { exerciseRows, workbookQuestionRows } from "@/lib/exercises";
 import { getSupabase } from "@/lib/supabase/client";
+import { loadWorkbooks } from "@/lib/workbooks";
 
 export interface BankLesson {
   lesson: number;
@@ -26,7 +27,7 @@ export function groupBank(workbooks: readonly Workbook[], questionLessons: reado
           w.parts.map((p) => ({
             id: `${w.id}/${p.id}`,
             title: p.title,
-            href: ROUTES.workbookPart(w.id, p.id),
+            href: ROUTES.workbookPart(w.lesson, p.id),
             exercises: p.groups.map((g) => ({ id: groupResultId(w, p, g), title: g.title, questions: g.items.length })),
           })),
         ),
@@ -35,11 +36,11 @@ export function groupBank(workbooks: readonly Workbook[], questionLessons: reado
 }
 
 export async function loadExerciseBank(): Promise<BankLesson[]> {
-  const [{ WORKBOOKS }, { data: questions }] = await Promise.all([
-    import("@/data/workbooks"),
+  const [workbooks, { data: questions }] = await Promise.all([
+    loadWorkbooks(),
     getSupabase().from("questions").select("lesson").in("source", SINGLE_QUESTION_SOURCES).throwOnError(),
   ]);
-  return groupBank(WORKBOOKS, questions.map((q) => q.lesson));
+  return groupBank(workbooks, questions.map((q) => q.lesson));
 }
 
 /**
@@ -65,24 +66,26 @@ async function storeWorkbooks(workbooks: readonly Workbook[]): Promise<Map<strin
 /** Questions of whole exercises, ready to freeze into an assignment, in textbook order. */
 export async function freezeExercises(refs: readonly string[]): Promise<WorkbookQuestion[]> {
   if (refs.length === 0) return [];
-  const { WORKBOOKS } = await import("@/data/workbooks");
+  const all = await loadWorkbooks();
   const wanted = new Set(refs);
   const refsOf = (w: Workbook) => w.parts.flatMap((p) => p.groups.map((g) => groupResultId(w, p, g)));
-  const workbooks = WORKBOOKS.filter((w) => refsOf(w).some((ref) => wanted.has(ref)));
+  const workbooks = all.filter((w) => refsOf(w).some((ref) => wanted.has(ref)));
   const ordered = workbooks.flatMap(refsOf).filter((ref) => wanted.has(ref));
   if (ordered.length !== wanted.size) throw new Error("unknown exercise");
 
   const idByRef = await storeWorkbooks(workbooks);
   const exerciseIds = ordered.map((ref) => idByRef.get(ref) ?? "");
+  // An uploaded exercise may have been replaced by a shorter one: its old questions stay stored but unused.
+  const current = new Set(workbookQuestionRows(workbooks, idByRef).map((q) => q.source_ref));
   const { data: rows } = await getSupabase()
     .from("questions")
-    .select("id, exercise_id, content")
+    .select("id, exercise_id, content, source_ref")
     .in("exercise_id", exerciseIds)
     .order("position")
     .throwOnError();
   return exerciseIds.flatMap((exerciseId) =>
     rows
-      .filter((r) => r.exercise_id === exerciseId)
+      .filter((r) => r.exercise_id === exerciseId && current.has(r.source_ref))
       .map((r) => workbookQuestion(r.id, exerciseId, WorkbookItemSchema.parse(r.content))),
   );
 }

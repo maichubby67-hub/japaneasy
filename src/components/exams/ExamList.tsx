@@ -5,9 +5,9 @@ import Link from "next/link";
 import { EXAM } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { EXAMS } from "@/data/exams";
-import { WORKBOOKS } from "@/data/workbooks";
 import { latestResult } from "@/domain/exams";
 import { JLPT_LEVELS, lessonProgress, workbooksForLevel, type Workbook } from "@/domain/workbook";
+import { usePracticeWorkbooks } from "@/lib/workbooks";
 import { Ribbon } from "../Ribbon";
 import { ExamGate } from "./ExamGate";
 import { ProgressBar } from "./ProgressBar";
@@ -27,7 +27,7 @@ function WorkbookCard({
           {wb.title}
         </h2>
         <Link
-          href={ROUTES.workbook(wb.id)}
+          href={ROUTES.workbook(wb.lesson)}
           className="pill shrink-0 bg-primary"
         >
           {EXAM.openWorkbook}
@@ -46,6 +46,7 @@ function WorkbookCard({
 }
 
 export function ExamList() {
+  const { workbooks } = usePracticeWorkbooks();
   return (
     <ExamGate>
       {({ username, results }) => (
@@ -54,7 +55,7 @@ export function ExamList() {
             <Ribbon n={1}>{EXAM.workbooksTitle}</Ribbon>
             <p className="mb-4">{EXAM.workbooksIntro}</p>
             {JLPT_LEVELS.map((level) => {
-              const books = workbooksForLevel(WORKBOOKS, level);
+              const books = workbooksForLevel(workbooks, level);
               return (
                 <div
                   key={level.level}

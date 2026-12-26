@@ -8,13 +8,14 @@ import { LMS } from "@/constants/labels.vi";
 import { mainClasses } from "@/domain/workbook";
 import { getSupabase } from "@/lib/supabase/client";
 import { groupBank } from "@/lib/exercise-bank";
+import { loadWorkbooks } from "@/lib/workbooks";
 import { useOptionalIdParam, useOptionalLessonParam, useOptionalPartParam } from "@/lib/use-id-param";
 import { AssignmentForm } from "./AssignmentForm";
 
 async function loadFormOptions() {
   const supabase = getSupabase();
-  const [{ WORKBOOKS }, { data: questions }, { data: allClasses }, { data: students }, { data: sessions }] = await Promise.all([
-    import("@/data/workbooks"),
+  const [workbooks, { data: questions }, { data: allClasses }, { data: students }, { data: sessions }] = await Promise.all([
+    loadWorkbooks(),
     supabase
       .from("questions")
       .select("id, lesson, session, skill, kind, prompt")
@@ -36,7 +37,7 @@ async function loadFormOptions() {
   const classes = mainClasses(allClasses).map((c) => ({ id: c.id, name: LMS.classOf(c.level) }));
   const classNames = new Map(classes.map((c) => [c.id, c.name]));
   return {
-    parts: groupBank(WORKBOOKS, []).flatMap(({ lesson, parts }) => parts.map((p) => ({ ...p, lesson }))),
+    parts: groupBank(workbooks, []).flatMap(({ lesson, parts }) => parts.map((p) => ({ ...p, lesson }))),
     questions,
     classes,
     students: students.map((s) => ({ id: s.id, name: s.full_name || s.email })),

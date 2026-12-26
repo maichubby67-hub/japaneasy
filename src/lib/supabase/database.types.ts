@@ -106,6 +106,26 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["questions"]["Insert"]>;
         Relationships: [];
       };
+      workbook_parts: {
+        Row: {
+          lesson: number;
+          part_id: string;
+          position: number;
+          content: Json;
+          file_name: string;
+          updated_at: string;
+        };
+        Insert: {
+          lesson: number;
+          part_id: string;
+          position?: number;
+          content: Json;
+          file_name: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["workbook_parts"]["Insert"]>;
+        Relationships: [];
+      };
       pdf_imports: {
         Row: {
           id: string;
@@ -432,6 +452,7 @@ export type Database = {
           question_id: string;
           position: number;
           snapshot: Json;
+          public_snapshot: Json;
           state: LiveQuestionState;
           allow_resubmit: boolean;
           opened_at: string | null;
@@ -444,6 +465,7 @@ export type Database = {
           question_id: string;
           position: number;
           snapshot: Json;
+          public_snapshot?: Json;
           state?: LiveQuestionState;
           allow_resubmit?: boolean;
           opened_at?: string | null;
@@ -574,6 +596,22 @@ export type Database = {
       class_leaderboard: {
         Args: { p_class: string; p_period: "week" | "month" };
         Returns: { student_id: string; full_name: string; avatar: string | null; streak_days: number; coins: number; rank: number }[];
+      };
+      live_create: { Args: { p_class: string; p_class_session: string | null; p_questions: Json }; Returns: string };
+      live_control: { Args: { p_session: string; p_action: string; p_question?: string }; Returns: Json };
+      live_teacher_state: { Args: { p_session: string; p_present_within: string }; Returns: Json };
+      live_student_state: { Args: { p_session?: string }; Returns: Json };
+      live_record_answer: {
+        Args: {
+          p_id: string;
+          p_live_question: string;
+          p_student: string;
+          p_auth_session: string | null;
+          p_answer: Json;
+          p_score: number;
+          p_max_score: number;
+        };
+        Returns: "recorded" | "already_recorded" | "closed" | "not_allowed";
       };
       coin_balance: { Args: { p_student: string }; Returns: number };
     };

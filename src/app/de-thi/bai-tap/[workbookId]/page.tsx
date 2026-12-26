@@ -1,20 +1,14 @@
-import { notFound } from "next/navigation";
-import { WorkbookOverview } from "@/components/exams/WorkbookOverview";
-import { findWorkbook, WORKBOOKS } from "@/data/workbooks";
+import { WorkbookPage } from "@/components/exams/WorkbookPage";
+import { WORKBOOKS } from "@/data/workbooks";
 
+/** Older address of the lessons that ship with the site. */
 export function generateStaticParams() {
   return WORKBOOKS.map((w) => ({ workbookId: w.id }));
 }
 
 export const dynamicParams = false;
 
-export default async function WorkbookPage({
-  params,
-}: {
-  params: Promise<{ workbookId: string }>;
-}) {
+export default async function ShippedWorkbookPage({ params }: { params: Promise<{ workbookId: string }> }) {
   const { workbookId } = await params;
-  const workbook = findWorkbook(workbookId);
-  if (!workbook) notFound();
-  return <WorkbookOverview workbook={workbook} />;
+  return <WorkbookPage workbookId={workbookId} />;
 }

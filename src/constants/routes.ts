@@ -7,7 +7,7 @@ export const ID_PARAM = "id";
 /** Query parameter naming the lesson a page opens on. */
 export const LESSON_PARAM = "bai";
 
-/** Query parameter naming the workbook part a homework form starts with, e.g. "bai-26/rb". */
+/** Query parameter naming a workbook part: "bai-26/rb" on the homework form, "rb" on a lesson's own page. */
 export const PART_PARAM = "phan";
 
 const withId = (path: string, id: string) => `${path}?${ID_PARAM}=${encodeURIComponent(id)}`;
@@ -28,6 +28,11 @@ export const ROUTES = {
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
   /** Results by teaching session. */
   teacherProgress: "/teacher/progress",
+  /** Control screen of the live class, shown on the projector. */
+  teacherLive: "/teacher/live",
+  teacherLiveSession: (id: string) => withId("/teacher/live", id),
+  /** The live class as the student sees it. */
+  live: "/live",
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
   /** Homework form opened from a teaching session, which it starts linked to. */
@@ -46,6 +51,8 @@ export const ROUTES = {
   homeworkItem: (id: string) => withId("/homework/item", id),
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,
-  workbook: (id: string) => `/de-thi/bai-tap/${id}`,
-  workbookPart: (id: string, partId: string) => `/de-thi/bai-tap/${id}/${partId}`,
+  /** Lesson homework. The lesson is in the query, because uploaded lessons are unknown at build time. */
+  workbook: (lesson: number) => `/de-thi/bai-tap?${LESSON_PARAM}=${lesson}`,
+  workbookPart: (lesson: number, partId: string) =>
+    `/de-thi/bai-tap?${LESSON_PARAM}=${lesson}&${PART_PARAM}=${encodeURIComponent(partId)}`,
 } as const;

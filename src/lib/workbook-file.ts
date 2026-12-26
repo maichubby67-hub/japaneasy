@@ -60,6 +60,8 @@ const ZIP = /\.zip$/iu;
 const FENCED_JSON = /```json\s*\n([\s\S]+?)\n\s*```/u;
 /** Hash characters kept in a picture's name: enough to tell a lesson's pictures apart. */
 const HASH_BYTES = 8;
+/** The same limit as the check on workbook_parts.part_id. */
+const PART_ID_MAX_LENGTH = 40;
 
 const baseName = (path: string) => path.split("/").at(-1) ?? path;
 const extension = (path: string) => (path.split(".").at(-1) ?? "").toLowerCase();
@@ -167,13 +169,18 @@ function brokenQuestion(workbook: Workbook): string | null {
   return validateWorkbook(workbook)[0] ?? null;
 }
 
+/** Part ids go into addresses and exercise references, so they keep to plain characters. */
+function withPlainPartIds(workbook: Workbook): Workbook {
+  return { ...workbook, parts: workbook.parts.map((p) => ({ ...p, id: p.id.replace(/[^\w-]+/gu, "-").slice(0, PART_ID_MAX_LENGTH) })) };
+}
+
 async function toWorkbook(document: FileEntry, all: readonly FileEntry[], tools: ReadTools): Promise<ReadWorkbook | null> {
   const content = readDocument(document);
   const fileName = baseName(document.name);
   if ("workbook" in content) {
     const broken = brokenQuestion(content.workbook);
     if (broken) throw new WorkbookFileError("badQuestion", broken);
-    return { workbook: content.workbook, pictures: [], fileName, leftOut: [] };
+    return { workbook: withPlainPartIds(content.workbook), pictures: [], fileName, leftOut: [] };
   }
 
   const { source, leftOut } = content;
@@ -197,7 +204,7 @@ async function toWorkbook(document: FileEntry, all: readonly FileEntry[], tools:
   });
   const broken = brokenQuestion(workbook);
   if (broken) throw new WorkbookFileError("badQuestion", broken);
-  return { workbook, pictures: [...placed.values()].map((p) => p.picture), fileName, leftOut };
+  return { workbook: withPlainPartIds(workbook), pictures: [...placed.values()].map((p) => p.picture), fileName, leftOut };
 }
 
 /** Every lesson found in the uploaded files, in file order. */

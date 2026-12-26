@@ -64,7 +64,7 @@ export function WorkbookOverview({ workbook }: { workbook: Workbook }) {
                       )}
                     </p>
                     <Link
-                      href={ROUTES.workbookPart(workbook.id, part.id)}
+                      href={ROUTES.workbookPart(workbook.lesson, part.id)}
                       className={`pill mt-auto self-start ${p.submitted === p.total ? "bg-surface" : "bg-primary"}`}
                     >
                       {p.submitted === 0 ? EXAM.startPart : EXAM.openWorkbook}

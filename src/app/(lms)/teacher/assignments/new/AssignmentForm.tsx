@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { inputClass, LESSON_OPTIONS } from "@/components/lms/fields";
+import { PartPicker, type ExercisePart } from "@/components/portal/PartPicker";
 import { DEFAULT_DUE_TIME, N4_FIRST_LESSON } from "@/constants/app";
 import { LMS, PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
@@ -12,7 +13,6 @@ import { isFutureDate } from "@/domain/homework";
 import type { AssignmentTarget, Skill } from "@/domain/types";
 import type { Tables } from "@/lib/supabase/database.types";
 import { createAssignment } from "../actions";
-import { PartPicker } from "./PartPicker";
 
 export interface BankQuestion {
   id: string;
@@ -30,14 +30,6 @@ export interface TeachingSessionOption {
   lesson: number;
   sessionNo: number;
   teachDate: string;
-}
-
-export interface ExercisePart {
-  /** "bai-26/rb" */
-  id: string;
-  lesson: number;
-  title: string;
-  exercises: { id: string; title: string; questions: number }[];
 }
 
 interface Props {
