@@ -39,6 +39,16 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 export const WORKBOOK_KANJI_PART = "kj";
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
+// Progress by teaching session
+/** A grammar point the class answers below this accuracy is marked for review. */
+export const REVIEW_BELOW_PERCENT = 70;
+export const HARD_QUESTIONS_SHOWN = 4;
+export const SESSIONS_PER_PAGE = 12;
+/** Session results are stored this long after the last deadline. */
+export const FREEZE_DELAY_MS = 24 * 60 * 60 * 1000;
+/** Supabase returns at most this many rows per request. */
+export const DB_PAGE_ROWS = 1000;
+
 /** Choices with more characters than this get a line of their own. */
 export const LONG_CHOICE_LENGTH = 14;
 

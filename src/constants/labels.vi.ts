@@ -149,6 +149,7 @@ export const LMS = {
     classes: "Lớp & học viên",
     exercises: "Kho bài tập",
     assignments: "Giao bài",
+    progress: "Tiến độ",
     homework: "Bài tập của tôi",
     schedule: "Lịch học",
     materials: "Kho tài liệu",
@@ -524,6 +525,44 @@ export const PORTAL = {
   linkSession: "Gắn với buổi dạy",
   noLink: "Không gắn",
   sessionOption: (cls: string, session: number, day: string) => `${cls} · Buổi ${session} · ${day}`,
+} as const;
+
+/** Results by teaching session ("Tiến độ"). */
+export const SESSION_PROGRESS = {
+  list: "Buổi dạy",
+  allLevels: "Tất cả",
+  empty: "Chưa có buổi dạy nào.",
+  more: "Xem buổi cũ hơn",
+  sessionTitle: (level: string, lesson: number, session: number) => `${level} · Bài ${lesson} · Buổi ${session}`,
+  finished: (done: number, all: number) => `${done}/${all}`,
+  noHomework: "Chưa giao bài",
+  frozen: "Đã chốt",
+  open: "Còn hạn nộp",
+  score: (n: number) => `${n}/100`,
+  stats: {
+    students: "Học viên",
+    finished: "Làm xong",
+    unfinished: "Chưa xong",
+    completion: "Số câu đã làm",
+    accuracy: "Độ chính xác",
+    score: "Điểm trung bình",
+  },
+  hard: "Câu hay sai",
+  wrongStudents: (n: number) => `${n} bạn sai`,
+  review: "Cần ôn lại",
+  students: "Từng học viên",
+  columns: {
+    student: "Học viên",
+    progress: "Tiến độ",
+    completion: "Hoàn thành",
+    accuracy: "Chính xác",
+    wrong: "Câu sai",
+    status: "Trạng thái",
+  },
+  late: "Nộp muộn",
+  onlyWrong: (n: number) => `Câu sai (${n})`,
+  allAnswers: (n: number) => `Tất cả (${n})`,
+  key: "Đáp án:",
 } as const;
 
 /** Exercise bank ("Kho bài tập"). */

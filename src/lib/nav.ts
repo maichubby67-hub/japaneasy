@@ -13,6 +13,7 @@ export const TEACHER_LINKS: readonly NavLink[] = [
   { href: ROUTES.teacherClasses, label: LMS.nav.classes },
   { href: ROUTES.teacherExercises, label: LMS.nav.exercises, also: [ROUTES.teacherImports] },
   { href: ROUTES.teacherAssignments, label: LMS.nav.assignments },
+  { href: ROUTES.teacherProgress, label: LMS.nav.progress },
 ];
 export const STUDENT_LINKS: readonly NavLink[] = [
   { href: ROUTES.homework, label: LMS.nav.homework },

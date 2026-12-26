@@ -26,6 +26,8 @@ export const ROUTES = {
   teacherExercisesOf: (lesson: number) => `/teacher/exercises?${LESSON_PARAM}=${lesson}`,
   teacherImports: "/teacher/imports",
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
+  /** Results by teaching session. */
+  teacherProgress: "/teacher/progress",
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
   /** Homework form opened from a teaching session, which it starts linked to. */

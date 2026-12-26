@@ -14,7 +14,7 @@ import { formatDateTime } from "@/lib/format";
 import type { CalendarHomework, StudentWork } from "@/lib/teacher-calendar";
 import { percentOrNA, ProgressPair, ProgressPairLegend } from "./ProgressPair";
 
-const STATUS_CHIP: Record<WorkStatus, string> = {
+export const STATUS_CHIP: Record<WorkStatus, string> = {
   submitted: "bg-[color:var(--event-complete)]",
   working: "bg-[color:var(--event-due)]",
   not_started: "bg-[color:var(--event-overdue)]",
@@ -31,6 +31,10 @@ export function WorkStats({ works, studentCount }: { works: WorkProgress[]; stud
     { label: PORTAL.stats.completion, value: PORTAL.percent(summary.completionPercent) },
     { label: PORTAL.stats.accuracy, value: percentOrNA(summary.accuracyPercent) },
   ];
+  return <StatGrid stats={stats} />;
+}
+
+export function StatGrid({ stats }: { stats: { label: string; value: React.ReactNode }[] }) {
   return (
     <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
       {stats.map((s) => (

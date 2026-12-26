@@ -98,6 +98,14 @@ export function sharePercent(part: number, total: number): number | null {
   return total === 0 ? null : Math.round((part / total) * PERCENT);
 }
 
+/** Average score out of 100 of the students who finished; null when nobody did. */
+export function averageScore(works: readonly WorkProgress[]): number | null {
+  const finished = works.filter((w) => w.status === "submitted" && w.total > 0);
+  if (finished.length === 0) return null;
+  const scores = finished.map((w) => ((w.correct ?? 0) / w.total) * PERCENT);
+  return Math.round(scores.reduce((sum, s) => sum + s, 0) / scores.length);
+}
+
 export type WorkStatus = "submitted" | "working" | "not_started";
 
 /** One student's work on one homework. */
