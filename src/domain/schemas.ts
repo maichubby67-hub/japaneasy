@@ -5,12 +5,15 @@ import { z } from "zod";
 import {
   ASSIGNMENT_TITLE_MAX_LENGTH,
   FULL_NAME_MAX_LENGTH,
+  MATERIAL_KINDS,
+  MATERIAL_TITLE_MAX_LENGTH,
   MAX_CHOICES,
   MIN_CHOICES,
   N4_LAST_LESSON,
   OTP_MAX_DIGITS,
   OTP_MIN_DIGITS,
   N5_FIRST_LESSON,
+  SESSION_CONTENT_MAX_LENGTH,
   SESSION_NUMBERS,
   SKILLS,
 } from "@/constants/app";
@@ -70,11 +73,13 @@ export function createAssignmentSchema(now: () => Date = () => new Date()) {
     dueAt: z.coerce.date().refine((d) => d.getTime() > now().getTime(), {
       message: "due date must be in the future",
     }),
+    /** Teaching session this homework belongs to, if any. */
+    classSessionId: z.uuid().nullable().default(null),
     questionIds: z.array(z.uuid()).min(1),
     targets: z.array(AssignmentTargetSchema).min(1),
   });
 }
-export type CreateAssignmentInput = z.infer<ReturnType<typeof createAssignmentSchema>>;
+export type CreateAssignmentInput = z.input<ReturnType<typeof createAssignmentSchema>>;
 
 /** Student answers keyed by question id: choice index, typed text, or blank. */
 export const AnswersSchema = z.record(z.string(), z.union([z.number().int(), z.string(), z.null()]));
@@ -153,3 +158,22 @@ export const VerifyCodeSchema = z.object({
     .pipe(z.string().regex(new RegExp(`^\\d{${OTP_MIN_DIGITS},${OTP_MAX_DIGITS}}$`))),
 });
 export type VerifyCodeInput = z.infer<typeof VerifyCodeSchema>;
+
+/** Slide or document link shown on a teaching session. */
+export const SessionMaterialSchema = z.object({
+  id: z.uuid(),
+  kind: z.enum(MATERIAL_KINDS),
+  title: NonEmpty.max(MATERIAL_TITLE_MAX_LENGTH),
+  url: z.url({ protocol: /^https$/u }),
+});
+
+/** Teacher's form for one session on the weekly calendar. */
+export const ClassSessionFormSchema = z.object({
+  classId: z.uuid(),
+  lesson: LessonSchema,
+  sessionNo: SessionSchema,
+  teachDate: z.iso.date(),
+  content: z.string().trim().max(SESSION_CONTENT_MAX_LENGTH),
+  materials: z.array(SessionMaterialSchema),
+});
+export type ClassSessionForm = z.infer<typeof ClassSessionFormSchema>;

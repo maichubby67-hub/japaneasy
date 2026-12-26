@@ -1,14 +1,16 @@
 import { Suspense } from "react";
+import { PaletteRoot } from "@/components/exams/PaletteRoot";
 import { Loading } from "@/components/lms/Loading";
 import { QueryProvider } from "@/components/lms/QueryProvider";
 import { LMS } from "@/constants/labels.vi";
 import { CONTAINER, PAGE_PADDING } from "@/constants/layout";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
+/** Signed-in pages share the look and the palettes of the /de-thi pages. */
 export default function LmsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="stripes safe-area min-h-dvh">
-      <div className={`mx-auto w-full space-y-6 py-6 ${CONTAINER.dashboard} ${PAGE_PADDING}`}>
+    <PaletteRoot>
+      <div className={`mx-auto w-full space-y-5 py-5 ${CONTAINER.fluid} ${PAGE_PADDING}`}>
         {isSupabaseConfigured() ? (
           <QueryProvider>
             {/* Detail pages read their id from the URL, which is unknown at build time. */}
@@ -21,6 +23,6 @@ export default function LmsLayout({ children }: { children: React.ReactNode }) {
           </section>
         )}
       </div>
-    </div>
+    </PaletteRoot>
   );
 }

@@ -5,7 +5,7 @@ import { EXAM } from "@/constants/labels.vi";
 import { setPalette, usePalette } from "@/lib/palette-store";
 
 /** Row of round swatches; the choice is kept in this browser. */
-export function PalettePicker() {
+export function PalettePicker({ showLabel = false }: { showLabel?: boolean }) {
   const current = usePalette();
   return (
     <div
@@ -13,7 +13,7 @@ export function PalettePicker() {
       aria-label={EXAM.paletteLabel}
       className="flex items-center gap-2"
     >
-      <span className="hidden text-sm font-bold sm:inline">{EXAM.paletteLabel}</span>
+      {showLabel && <span className="hidden text-sm font-bold sm:inline">{EXAM.paletteLabel}</span>}
       {EXAM_PALETTES.map((p) => (
         <button
           key={p}

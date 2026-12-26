@@ -5,11 +5,12 @@ import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { LMS } from "@/constants/labels.vi";
 import { getSupabase } from "@/lib/supabase/client";
+import { useOptionalIdParam } from "@/lib/use-id-param";
 import { AssignmentForm } from "./AssignmentForm";
 
 async function loadFormOptions() {
   const supabase = getSupabase();
-  const [{ data: questions }, { data: classes }, { data: students }] = await Promise.all([
+  const [{ data: questions }, { data: classes }, { data: students }, { data: sessions }] = await Promise.all([
     supabase
       .from("questions")
       .select("id, lesson, session, skill, kind, prompt")
@@ -21,11 +22,31 @@ async function loadFormOptions() {
       .throwOnError(),
     supabase.from("classes").select("id, name").order("created_at").throwOnError(),
     supabase.from("profiles").select("id, full_name, email").eq("role", "student").order("full_name").throwOnError(),
+    supabase
+      .from("class_sessions")
+      .select("id, class_id, lesson, session_no, teach_date")
+      .neq("status", "cancelled")
+      .order("teach_date", { ascending: false })
+      .throwOnError(),
   ]);
-  return { questions, classes, students: students.map((s) => ({ id: s.id, name: s.full_name || s.email })) };
+  const classNames = new Map(classes.map((c) => [c.id, c.name]));
+  return {
+    questions,
+    classes,
+    students: students.map((s) => ({ id: s.id, name: s.full_name || s.email })),
+    sessions: sessions.map((s) => ({
+      id: s.id,
+      classId: s.class_id,
+      className: classNames.get(s.class_id) ?? "",
+      lesson: s.lesson,
+      sessionNo: s.session_no,
+      teachDate: s.teach_date,
+    })),
+  };
 }
 
 export default function NewAssignmentPage() {
+  const sessionId = useOptionalIdParam();
   const { data } = useQuery({ queryKey: ["assignments", "new"], queryFn: loadFormOptions });
   if (!data) return <Loading />;
 
@@ -36,6 +57,8 @@ export default function NewAssignmentPage() {
         questions={data.questions}
         classes={data.classes}
         students={data.students}
+        sessions={data.sessions}
+        initialSessionId={sessionId}
       />
     </section>
   );

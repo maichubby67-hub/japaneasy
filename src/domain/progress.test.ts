@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   accuracyPercent,
+  completionPercent,
   courseProgressPercent,
   isLessonCompleted,
   lessonsTaught,
   nextDeadline,
+  summarizeWork,
   toIsoDate,
+  workAccuracyPercent,
+  workProgress,
 } from "./progress";
 import type { ClassSession, Homework } from "./types";
 
@@ -85,5 +89,33 @@ describe("next deadline", () => {
 describe("toIsoDate", () => {
   it("uses the local calendar date", () => {
     expect(toIsoDate(new Date(2026, 0, 5, 23, 30))).toBe("2026-01-05");
+  });
+});
+
+describe("one homework", () => {
+  const submitted = workProgress({ total: 4, answers: { a: 0, b: "x", c: 1, d: 2 }, score: 3 });
+  const working = workProgress({ total: 4, answers: { a: 0, b: "", c: null }, score: null });
+  const idle = workProgress({ total: 4, answers: null, score: null });
+
+  it("counts choice index 0 as answered and blanks as not", () => {
+    expect([submitted.status, working.status, idle.status]).toEqual(["submitted", "working", "not_started"]);
+    expect([submitted, working, idle].map(completionPercent)).toEqual([100, 25, 0]);
+  });
+  it("shows no accuracy before anything is graded", () => {
+    expect([submitted, working, idle].map(workAccuracyPercent)).toEqual([75, null, null]);
+  });
+  it("divides accuracy by answered questions only", () => {
+    expect(workAccuracyPercent({ answered: 2, correct: 1 })).toBe(50);
+  });
+  it("sums the class", () => {
+    expect(summarizeWork([submitted, working, idle])).toEqual({
+      assigned: 3,
+      submitted: 1,
+      missing: 2,
+      submittedPercent: 33,
+      completionPercent: 42,
+      accuracyPercent: 75,
+    });
+    expect(summarizeWork([]).accuracyPercent).toBeNull();
   });
 });

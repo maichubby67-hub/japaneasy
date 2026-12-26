@@ -6,7 +6,8 @@ import {
   PERCENT,
   SESSIONS_PER_LESSON,
 } from "@/constants/app";
-import type { Attempt, ClassSession, Homework, IsoDate } from "./types";
+import { isAnswered } from "./exams";
+import type { Answer, Attempt, ClassSession, Homework, IsoDate } from "./types";
 
 export type Level = "N5" | "N4";
 
@@ -80,4 +81,61 @@ export function nextDeadline(
     .filter((h) => h.dueDate >= today && !submittedIds.has(h.id))
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   return upcoming[0] ?? null;
+}
+
+/** Share of `total` in whole percent; null when there is nothing to divide by. */
+export function sharePercent(part: number, total: number): number | null {
+  return total === 0 ? null : Math.round((part / total) * PERCENT);
+}
+
+export type WorkStatus = "submitted" | "working" | "not_started";
+
+/** One student's work on one homework. */
+export interface WorkProgress {
+  status: WorkStatus;
+  /** Questions assigned. */
+  total: number;
+  /** Questions answered so far. */
+  answered: number;
+  /** Null until the work is submitted: drafts are not graded. */
+  correct: number | null;
+}
+
+export function workProgress(input: {
+  total: number;
+  answers: Record<string, Answer> | null;
+  /** Correct answers of the submission; null while nothing is submitted. */
+  score: number | null;
+}): WorkProgress {
+  const answered = Object.values(input.answers ?? {}).filter(isAnswered).length;
+  if (input.score !== null) {
+    return { status: "submitted", total: input.total, answered, correct: input.score };
+  }
+  return { status: answered > 0 ? "working" : "not_started", total: input.total, answered, correct: null };
+}
+
+/** Completion = answered / assigned. */
+export function completionPercent(work: Pick<WorkProgress, "answered" | "total">): number {
+  return sharePercent(work.answered, work.total) ?? 0;
+}
+
+/** Accuracy = correct / answered. Unanswered questions never count as wrong; null means N/A. */
+export function workAccuracyPercent(work: Pick<WorkProgress, "answered" | "correct">): number | null {
+  return work.correct === null ? null : sharePercent(work.correct, work.answered);
+}
+
+/** Totals of one homework over all its students. */
+export function summarizeWork(works: readonly WorkProgress[]) {
+  const graded = works.filter((w) => w.correct !== null);
+  const sum = (rows: readonly WorkProgress[], pick: (w: WorkProgress) => number) =>
+    rows.reduce((total, w) => total + pick(w), 0);
+  const submitted = works.filter((w) => w.status === "submitted").length;
+  return {
+    assigned: works.length,
+    submitted,
+    missing: works.length - submitted,
+    submittedPercent: sharePercent(submitted, works.length) ?? 0,
+    completionPercent: sharePercent(sum(works, (w) => w.answered), sum(works, (w) => w.total)) ?? 0,
+    accuracyPercent: sharePercent(sum(graded, (w) => w.correct ?? 0), sum(graded, (w) => w.answered)),
+  };
 }

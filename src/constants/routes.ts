@@ -17,6 +17,8 @@ export const ROUTES = {
   teacherImport: (id: string) => withId("/teacher/imports/review", id),
   teacherAssignments: "/teacher/assignments",
   teacherNewAssignment: "/teacher/assignments/new",
+  /** Homework form opened from a teaching session, which it starts linked to. */
+  teacherNewAssignmentFor: (sessionId: string) => withId("/teacher/assignments/new", sessionId),
   teacherAssignment: (id: string) => withId("/teacher/assignments/detail", id),
   teacherAssignmentPreview: (id: string) => withId("/teacher/assignments/detail/preview", id),
   homework: "/homework",

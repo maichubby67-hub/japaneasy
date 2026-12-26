@@ -5,8 +5,9 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { inputClass, LESSON_OPTIONS } from "@/components/lms/fields";
 import { N4_FIRST_LESSON } from "@/constants/app";
-import { LMS } from "@/constants/labels.vi";
+import { LMS, PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
+import { dayMonth } from "@/domain/calendar";
 import { isFutureDate } from "@/domain/homework";
 import type { AssignmentTarget, Skill } from "@/domain/types";
 import type { Tables } from "@/lib/supabase/database.types";
@@ -21,36 +22,52 @@ export interface BankQuestion {
   prompt: string;
 }
 
+export interface TeachingSessionOption {
+  id: string;
+  classId: string;
+  className: string;
+  lesson: number;
+  sessionNo: number;
+  teachDate: string;
+}
+
 interface Props {
   questions: BankQuestion[];
   classes: { id: string; name: string }[];
   students: { id: string; name: string }[];
+  sessions: TeachingSessionOption[];
+  /** Teaching session the form was opened from; prefills lesson, class and link. */
+  initialSessionId: string | null;
 }
 
 interface FormValues {
   title: string;
   lesson: number;
   dueAt: string; // datetime-local, in the browser's (Vietnam) time zone
+  classSessionId: string;
   questionIds: string[];
   classIds: string[];
   studentIds: string[];
 }
 
-export function AssignmentForm({ questions, classes, students }: Props) {
+export function AssignmentForm({ questions, classes, students, sessions, initialSessionId }: Props) {
   const router = useRouter();
+  const initialSession = sessions.find((s) => s.id === initialSessionId);
   const [error, setError] = useState<string | null>(null);
   const { register, handleSubmit, control, setValue, formState } = useForm<FormValues>({
     defaultValues: {
       title: "",
-      lesson: N4_FIRST_LESSON,
+      lesson: initialSession?.lesson ?? N4_FIRST_LESSON,
       dueAt: "",
+      classSessionId: initialSession?.id ?? "",
       questionIds: [],
-      classIds: [],
+      classIds: initialSession ? [initialSession.classId] : [],
       studentIds: [],
     },
   });
   const lesson = Number(useWatch({ control, name: "lesson" }));
   const picked = useWatch({ control, name: "questionIds" });
+  const lessonSessions = sessions.filter((s) => s.lesson === lesson);
   const forLesson = questions.filter((q) => q.lesson === lesson);
 
   async function onSubmit(values: FormValues) {
@@ -68,6 +85,7 @@ export function AssignmentForm({ questions, classes, students }: Props) {
       title: values.title,
       lesson: Number(values.lesson),
       dueAt,
+      classSessionId: values.classSessionId || null,
       questionIds: values.questionIds,
       targets,
     });
@@ -80,7 +98,7 @@ export function AssignmentForm({ questions, classes, students }: Props) {
       onSubmit={handleSubmit(onSubmit)}
       className="space-y-5"
     >
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <label className="space-y-1">
           <span className="font-bold">{LMS.assignmentTitle}</span>
           <input
@@ -95,7 +113,10 @@ export function AssignmentForm({ questions, classes, students }: Props) {
             className={inputClass}
             {...register("lesson", {
               valueAsNumber: true,
-              onChange: () => setValue("questionIds", []),
+              onChange: () => {
+                setValue("questionIds", []);
+                setValue("classSessionId", "");
+              },
             })}
           >
             {LESSON_OPTIONS.map((n) => (
@@ -116,6 +137,23 @@ export function AssignmentForm({ questions, classes, students }: Props) {
             className={inputClass}
             {...register("dueAt", { required: true })}
           />
+        </label>
+        <label className="space-y-1">
+          <span className="font-bold">{PORTAL.linkSession}</span>
+          <select
+            className={inputClass}
+            {...register("classSessionId")}
+          >
+            <option value="">{PORTAL.noLink}</option>
+            {lessonSessions.map((s) => (
+              <option
+                key={s.id}
+                value={s.id}
+              >
+                {PORTAL.sessionOption(s.className, s.sessionNo, dayMonth(s.teachDate))}
+              </option>
+            ))}
+          </select>
         </label>
       </div>
 

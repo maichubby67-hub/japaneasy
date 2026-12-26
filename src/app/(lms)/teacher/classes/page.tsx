@@ -84,7 +84,7 @@ export default function ClassesPage() {
         <Ribbon n={2}>{LMS.studentsTitle}</Ribbon>
         {students.length === 0 && <p>{LMS.noStudents}</p>}
         <div className="overflow-x-auto">
-        <table className="w-full text-left">
+        <table className="w-full min-w-[40rem] text-left">
           <thead>
             <tr>
               <th className="py-2">{LMS.colName}</th>

@@ -24,6 +24,12 @@ export const FULL_NAME_MAX_LENGTH = 80;
 export const DRAFT_AUTOSAVE_DELAY_MS = 1500;
 export const APP_LOCALE = "vi-VN";
 export const APP_TIME_ZONE = "Asia/Ho_Chi_Minh";
+/** Vietnam has no daylight saving time, so its offset never changes. */
+export const APP_UTC_OFFSET = "+07:00";
+export const DAYS_PER_WEEK = 7;
+export const SESSION_CONTENT_MAX_LENGTH = 300;
+export const MATERIAL_TITLE_MAX_LENGTH = 120;
+export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 
 /** Workbook parts practised after session 1 (grammar + kanji); the rest belong to session 2. */
 export const WORKBOOK_KANJI_PART = "kj";

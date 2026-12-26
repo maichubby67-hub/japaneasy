@@ -3,8 +3,9 @@
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { L, LMS } from "@/constants/labels.vi";
+import { EXAM, LMS } from "@/constants/labels.vi";
 import { navState, STUDENT_LINKS, TEACHER_LINKS } from "@/lib/nav";
+import { PalettePicker } from "../exams/PalettePicker";
 import { SignOutButton, UserMenu } from "./UserMenu";
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 /**
  * Phone (< md): back or logo · page title · menu.
  * iPad portrait (md): logo · nav pills · menu.
- * iPad landscape and laptop (lg+): logo · nav pills · name + sign out, symmetric columns.
+ * Laptop (xl): logo · nav pills · palettes + sign out, on the mint-dot band of /de-thi.
  */
 export function ShellHeader({ role, displayName }: Props) {
   const pathname = usePathname();
@@ -23,7 +24,7 @@ export function ShellHeader({ role, displayName }: Props) {
   const { active, backHref } = navState(links, pathname);
 
   return (
-    <header className="sticker sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-3 md:px-5 md:py-3 lg:grid-cols-[1fr_auto_1fr]">
+    <header className="sticker mint-dots sticky top-2 z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:px-5 md:py-3">
       <div className="justify-self-start">
         {backHref ? (
           <Link
@@ -42,16 +43,16 @@ export function ShellHeader({ role, displayName }: Props) {
         )}
         <span className="hidden items-center gap-2 font-head text-fluid-h2 font-bold md:flex">
           <GraduationCap aria-hidden />
-          {L.appName}
+          {EXAM.appName}
         </span>
       </div>
 
       <span className="truncate text-center font-head text-fluid-h2 font-bold md:hidden">
-        {active?.label ?? L.appName}
+        {active?.label ?? EXAM.appName}
       </span>
       <nav
         aria-label={LMS.mainNav}
-        className="hidden min-w-0 justify-center gap-2 overflow-x-auto md:flex"
+        className="hidden min-w-0 gap-2 overflow-x-auto md:flex"
       >
         {links.map((l) => (
           <Link
@@ -66,11 +67,14 @@ export function ShellHeader({ role, displayName }: Props) {
       </nav>
 
       <div className="flex items-center justify-self-end gap-3">
-        <span className="hidden max-w-24 truncate text-sm font-bold xl:inline">{displayName}</span>
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 xl:flex">
+          <PalettePicker />
+          <span className="hidden max-w-32 truncate rounded-full bg-surface/80 px-3 py-1 text-sm font-bold 2xl:inline">
+            {displayName}
+          </span>
           <SignOutButton />
         </div>
-        <div className="lg:hidden">
+        <div className="xl:hidden">
           <UserMenu
             links={links}
             activeHref={active?.href ?? null}

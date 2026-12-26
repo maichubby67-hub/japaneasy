@@ -110,7 +110,7 @@ export function ExamGate({
           {EXAM.appName}
         </Link>
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <PalettePicker />
+          <PalettePicker showLabel />
           <span className="truncate rounded-full bg-surface/80 px-3 py-1 font-bold">{EXAM.signedInAs(username)}</span>
           <button
             type="button"

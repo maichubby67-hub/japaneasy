@@ -12,7 +12,7 @@ export async function createAssignment(input: CreateAssignmentInput): Promise<Re
   const supabase = getSupabase();
   const parsed = createAssignmentSchema().safeParse(input);
   if (!parsed.success) return { ok: false };
-  const { title, lesson, dueAt, questionIds, targets } = parsed.data;
+  const { title, lesson, dueAt, classSessionId, questionIds, targets } = parsed.data;
 
   const { data: bank } = await supabase.from("questions").select("*").in("id", questionIds);
   const byId = new Map((bank ?? []).map((row) => [row.id, row]));
@@ -20,7 +20,13 @@ export async function createAssignment(input: CreateAssignmentInput): Promise<Re
 
   const { data: assignment, error } = await supabase
     .from("assignments")
-    .insert({ title, lesson, due_at: dueAt.toISOString(), published_at: new Date().toISOString() })
+    .insert({
+      title,
+      lesson,
+      due_at: dueAt.toISOString(),
+      published_at: new Date().toISOString(),
+      class_session_id: classSessionId,
+    })
     .select("id")
     .single();
   if (error || !assignment) return { ok: false };

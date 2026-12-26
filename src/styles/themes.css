@@ -34,6 +34,18 @@
  * page background (--pattern, drawn on a fixed layer behind the page),
  * thin frame lines and the right / wrong / selected colors.
  */
+/*
+ * Calendar and progress colors mean the same thing in every palette:
+ * pink teaching, honey deadline, green complete, coral late.
+ */
+[data-theme^="hoa-"] {
+  --event-teaching: #fadbe3;
+  --event-due: #ffe9b0;
+  --event-complete: #d3ebcb;
+  --event-overdue: #f8c0b4;
+  --bar-answered: #aaa3a5;
+  --bar-correct: #5da653;
+}
 /* Owner picture: white sakura and lace on pink. */
 [data-theme="hoa-sakura"] {
   --bg: #f9d9de;
@@ -212,6 +224,10 @@
   --good-line: #6fb07d;
   --bad: #6b3040;
   --bad-line: #d98a9c;
+  --event-teaching: #6b4553;
+  --event-due: #6a5420;
+  --event-complete: #2f5b3c;
+  --event-overdue: #7d3b31;
   --pick: #6a5420;
   --pick-line: #e3b34f;
   --line: #4a525b;

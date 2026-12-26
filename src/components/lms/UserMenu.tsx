@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { LMS } from "@/constants/labels.vi";
 import type { NavLink } from "@/lib/nav";
+import { PalettePicker } from "../exams/PalettePicker";
 import { getSupabase } from "@/lib/supabase/client";
 
 /** RoleGate sends the user to the login page once the session is gone. */
@@ -17,7 +18,7 @@ export function SignOutButton({ className = "" }: { className?: string }) {
     <form action={signOut}>
       <button
         type="submit"
-        className={`pill whitespace-nowrap bg-accent text-sm ${className}`}
+        className={`pill whitespace-nowrap bg-surface text-sm ${className}`}
       >
         <LogOut
           size={18}
@@ -67,7 +68,7 @@ export function UserMenu({ links, activeHref, displayName }: Props) {
             className="fixed inset-0 z-40 cursor-default"
             onClick={close}
           />
-          <div className="sticker pop absolute right-0 top-full z-50 mt-3 w-64 space-y-3 p-4">
+          <div className="sticker pop absolute right-0 top-full z-50 mt-3 w-88 max-w-[calc(100vw-2rem)] space-y-3 p-4">
             <div className="font-bold">{displayName}</div>
             <nav
               aria-label={LMS.mainNav}
@@ -85,6 +86,7 @@ export function UserMenu({ links, activeHref, displayName }: Props) {
                 </Link>
               ))}
             </nav>
+            <PalettePicker />
             <SignOutButton className="w-full justify-center" />
           </div>
         </>
