@@ -1,16 +1,14 @@
-import { redirect } from "next/navigation";
-import { ROUTES } from "@/constants/routes";
-import { getViewer, homeFor } from "@/lib/auth";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
-
-export const dynamic = "force-dynamic";
+import ExamsLayout from "./de-thi/layout";
+import ExamsPage from "./de-thi/page";
 
 /**
- * Entry point: send each person to their real, database-backed home so they
- * never land on the mock prototype (whose progress is not saved anywhere).
+ * Home page: the same backend-free exam and homework page as /de-thi (owner's
+ * decision). Teachers reach the Supabase portal directly at /login or /teacher.
  */
-export default async function Home() {
-  if (!isSupabaseConfigured()) redirect(ROUTES.prototype);
-  const viewer = await getViewer();
-  redirect(viewer ? homeFor(viewer.profile) : ROUTES.login);
+export default function Home() {
+  return (
+    <ExamsLayout>
+      <ExamsPage />
+    </ExamsLayout>
+  );
 }
