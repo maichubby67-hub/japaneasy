@@ -1,9 +1,10 @@
 /**
- * Japanese text with furigana stored as plain data, rendered with <ruby>.
+ * Japanese text with reading help stored as plain data, rendered with <ruby>.
  *
  * Notation:
- *   {漢字|かんじ}  a base text with its reading
- *   [[...]]        an underlined span (e.g. the word a kanji question asks about)
+ *   {漢字|かんじ}          a base text with its reading
+ *   《{食|た}べます|tabemasu》  a word with its romaji
+ *   [[...]]                an underlined span (e.g. the word a kanji question asks about)
  *
  * Example: "[[{見|み}ます]]" or "{毎月|まいつき}、{映画|えいが}を[[見ます]]。"
  */
@@ -13,30 +14,45 @@ export interface FuriganaSegment {
   underline?: boolean;
 }
 
-const TOKEN = /\[\[|\]\]|\{([^{}|]+)\|([^{}|]+)\}/gu;
+/** Segments that share one romaji line; words without romaji come as they are. */
+export interface FuriganaWord {
+  segments: FuriganaSegment[];
+  romaji?: string;
+}
 
-export function parseFurigana(source: string): FuriganaSegment[] {
-  const segments: FuriganaSegment[] = [];
+const TOKEN = /\[\[|\]\]|《|\|([^|《》{}]+)》|\{([^{}|]+)\|([^{}|]+)\}/gu;
+
+export function parseWords(source: string): FuriganaWord[] {
+  const words: FuriganaWord[] = [];
+  let segments: FuriganaSegment[] = [];
   let underline = false;
   let last = 0;
-  const pushText = (text: string) => {
-    if (text) segments.push(underline ? { text, underline } : { text });
+  const push = (segment: FuriganaSegment) => {
+    if (segment.text) segments.push(underline ? { ...segment, underline } : segment);
+  };
+  const endWord = (romaji?: string) => {
+    if (segments.length > 0) words.push(romaji ? { segments, romaji } : { segments });
+    segments = [];
   };
   for (const m of source.matchAll(TOKEN)) {
-    pushText(source.slice(last, m.index));
+    push({ text: source.slice(last, m.index) });
     last = m.index + m[0].length;
     if (m[0] === "[[") underline = true;
     else if (m[0] === "]]") underline = false;
-    else
-      segments.push(
-        underline ? { text: m[1], reading: m[2], underline } : { text: m[1], reading: m[2] },
-      );
+    else if (m[0] === "《") endWord();
+    else if (m[1]) endWord(m[1]);
+    else push({ text: m[2], reading: m[3] });
   }
-  pushText(source.slice(last));
-  return segments;
+  push({ text: source.slice(last) });
+  endWord();
+  return words;
 }
 
-/** The text without readings or underline marks, e.g. for answers and aria labels. */
+export function parseFurigana(source: string): FuriganaSegment[] {
+  return parseWords(source).flatMap((w) => w.segments);
+}
+
+/** The text without readings, romaji or underline marks, e.g. for answers and aria labels. */
 export function plainText(source: string): string {
   return parseFurigana(source)
     .map((s) => s.text)

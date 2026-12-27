@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFurigana, plainText } from "./furigana";
+import { parseFurigana, parseWords, plainText } from "./furigana";
 import {
   buildGroupResult,
   gradeGroup,
@@ -131,6 +131,23 @@ describe("inline prompts and furigana", () => {
       { text: "。" },
     ]);
     expect(plainText("{山|やま}へ{行|い}きます")).toBe("山へ行きます");
+  });
+
+  it("parses words with romaji", () => {
+    const source = "＿＿《は|wa》 [[《{食|た}べます|tabemasu》]]";
+    expect(parseWords(source)).toEqual([
+      { segments: [{ text: "＿＿" }] },
+      { segments: [{ text: "は" }], romaji: "wa" },
+      { segments: [{ text: " " }] },
+      {
+        segments: [
+          { text: "食", reading: "た", underline: true },
+          { text: "べます", underline: true },
+        ],
+        romaji: "tabemasu",
+      },
+    ]);
+    expect(plainText(source)).toBe("＿＿は 食べます");
   });
 });
 

@@ -7,7 +7,7 @@ import { correctAnswerText } from "./grading";
 import { sharePercent, type WorkProgress } from "./progress";
 import type { SnapshotQuestionSchema } from "./schemas";
 import type { WorkbookQuestion } from "./homework-exercises";
-import { blankKeyText, isBlankCorrect, itemBlanks, type WorkbookAnswer, type WorkbookItem } from "./workbook";
+import { blankKeyLabel, isBlankCorrect, itemBlanks, type WorkbookAnswer, type WorkbookItem } from "./workbook";
 
 export type AssignedQuestion = z.infer<typeof SnapshotQuestionSchema> | WorkbookQuestion;
 
@@ -185,7 +185,7 @@ function itemTexts(item: WorkbookItem, answer: WorkbookAnswer): { given: string[
       key: [item.choices[item.correctIndex]],
     };
   }
-  return { given: Array.isArray(answer) ? answer : [], key: itemBlanks(item).map(blankKeyText) };
+  return { given: Array.isArray(answer) ? answer : [], key: itemBlanks(item).map(blankKeyLabel) };
 }
 
 /** Which answer boxes are right, in the same order as `answerTexts`; null when the question is graded as a whole. */

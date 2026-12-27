@@ -146,6 +146,7 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
                 number={position + 1}
                 answer={revealed ? keyAnswer(content.items[0]) : undefined}
                 revealed={revealed}
+                isKey={revealed}
                 tally={isTallied ? choiceTally(content.items[0], shownAnswers) : null}
               />
             )}

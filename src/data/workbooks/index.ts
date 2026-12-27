@@ -5,9 +5,10 @@ import { WorkbookSchema, type Workbook, type WorkbookPart } from "@/domain/workb
 import bai2 from "./bai-2.json";
 import bai26 from "./bai-26.json";
 import bai27 from "./bai-27.json";
+import bai28 from "./bai-28.json";
 
 /** All workbooks, sorted by lesson. Add a new lesson file here. */
-export const WORKBOOKS: readonly Workbook[] = [bai2, bai26, bai27]
+export const WORKBOOKS: readonly Workbook[] = [bai2, bai26, bai27, bai28]
   .map((w) => WorkbookSchema.parse(w))
   .sort((a, b) => a.lesson - b.lesson);
 

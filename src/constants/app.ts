@@ -49,8 +49,8 @@ export const FREEZE_DELAY_MS = 24 * 60 * 60 * 1000;
 /** Supabase returns at most this many rows per request. */
 export const DB_PAGE_ROWS = 1000;
 
-/** Choices with more characters than this get a line of their own. */
-export const LONG_CHOICE_LENGTH = 14;
+/** Choices with more characters than this (readings not counted) get a line of their own. */
+export const LONG_CHOICE_LENGTH = 10;
 
 // Entering a class by picking a name (no email)
 /** Students without an email get an address here that can never receive mail (RFC 2606). */

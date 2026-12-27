@@ -10,11 +10,11 @@
         {
           "id": "2-renshuu_B_1",
           "title": "Renshuu B – Bài 1",
-          "instruction": "Nhìn tranh, dùng これ／それ／あれ theo vị trí đồ vật (gần người nói → これ, gần người nghe → それ, xa cả hai → あれ) rồi trả lời.",
+          "instruction": "Nhìn tranh, dùng 《これ|kore》／《それ|sore》／《あれ|are》 theo vị trí đồ vật (gần người nói → 《これ|kore》, gần người nghe → 《それ|sore》, xa cả hai → 《あれ|are》) rồi trả lời.",
           "examples": [
-            "例1：これは {雑誌|ざっし}です。",
-            "例2：それは ノートです。",
-            "例3：あれは {辞書|じしょ}です。"
+            "《{例|れい}|rei》1：《これ|kore》《は|wa》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+            "《{例|れい}|rei》2：《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+            "《{例|れい}|rei》3：《あれ|are》《は|wa》 《{辞書|じしょ}|jisho》《です|desu》。"
           ],
           "images": [
             {
@@ -27,7 +27,7 @@
             {
               "id": "2-renshuu_B_1-1",
               "kind": "blanks",
-              "prompt": "＿＿は かばんです。",
+              "prompt": "＿＿《は|wa》 《かばん|kaban》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -37,14 +37,15 @@
                   ],
                   "patterns": [
                     "それ"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_1-2",
               "kind": "blanks",
-              "prompt": "＿＿は かぎです。",
+              "prompt": "＿＿《は|wa》 《かぎ|kagi》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -54,14 +55,15 @@
                   ],
                   "patterns": [
                     "これ"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_1-3",
               "kind": "blanks",
-              "prompt": "＿＿は テレビです。",
+              "prompt": "＿＿《は|wa》 《テレビ|terebi》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -71,7 +73,8 @@
                   ],
                   "patterns": [
                     "あれ"
-                  ]
+                  ],
+                  "keyText": "《あれ|are》"
                 }
               ]
             }
@@ -80,26 +83,26 @@
         {
           "id": "2-renshuu_B_2",
           "title": "Renshuu B – Bài 2",
-          "instruction": "Nhìn tranh, hỏi 「これは ～ですか」 với từ gợi ý và trả lời はい／いいえ.",
+          "instruction": "Nhìn tranh, hỏi 「《これ|kore》《は|wa》 ～《です|desu》《か|ka》」 với từ gợi ý và trả lời 《はい|hai》／《いいえ|iie》.",
           "examples": [
-            "例：{本|ほん}→ これは 本ですか。……はい、本です。",
-            "例：{手帳|てちょう}→ これは 手帳ですか。……いいえ、本です。"
+            "《{例|れい}|rei》：《{本|ほん}|hon》→ 《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》。……《はい|hai》、《{本|ほん}|hon》《です|desu》。",
+            "《{例|れい}|rei》：《{手帳|てちょう}|techou》→ 《これ|kore》《は|wa》 《{手帳|てちょう}|techou》《です|desu》《か|ka》。……《いいえ|iie》、《{本|ほん}|hon》《です|desu》。"
           ],
           "wordBox": [
             {
-              "text": "{時計|とけい} đồng hồ",
+              "text": "《{時計|とけい}|tokei》 đồng hồ",
               "used": false
             },
             {
-              "text": "ラジオ radio",
+              "text": "《ラジオ|rajio》 radio",
               "used": false
             },
             {
-              "text": "{鉛筆|えんぴつ} bút chì",
+              "text": "《{鉛筆|えんぴつ}|enpitsu》 bút chì",
               "used": false
             },
             {
-              "text": "いす ghế",
+              "text": "《いす|isu》 ghế",
               "used": false
             }
           ],
@@ -114,7 +117,7 @@
             {
               "id": "2-renshuu_B_2-1",
               "kind": "blanks",
-              "prompt": "{時計|とけい}：これは 時計ですか。",
+              "prompt": "《{時計|とけい}|tokei》：《これ|kore》《は|wa》 《{時計|とけい}|tokei》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -126,14 +129,15 @@
                   "patterns": [
                     "はい、{時計|とけい}です。",
                     "はい、とけいです。"
-                  ]
+                  ],
+                  "keyText": "《はい|hai》、《{時計|とけい}|tokei》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_2-2",
               "kind": "blanks",
-              "prompt": "ラジオ：これは ラジオですか。",
+              "prompt": "《ラジオ|rajio》：《これ|kore》《は|wa》 《ラジオ|rajio》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -143,14 +147,15 @@
                   ],
                   "patterns": [
                     "いいえ、カメラです。"
-                  ]
+                  ],
+                  "keyText": "《いいえ|iie》、《カメラ|kamera》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_2-3",
               "kind": "blanks",
-              "prompt": "{鉛筆|えんぴつ}：これは 鉛筆ですか。",
+              "prompt": "《{鉛筆|えんぴつ}|enpitsu》：《これ|kore》《は|wa》 《{鉛筆|えんぴつ}|enpitsu》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -162,14 +167,15 @@
                   "patterns": [
                     "いいえ、ボールペンです。",
                     "いいえ、シャープペンシルです。"
-                  ]
+                  ],
+                  "keyText": "《いいえ|iie》、《ボールペン|boorupen》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_2-4",
               "kind": "blanks",
-              "prompt": "いす：これは いすですか。",
+              "prompt": "《いす|isu》：《これ|kore》《は|wa》 《いす|isu》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -179,7 +185,8 @@
                   ],
                   "patterns": [
                     "はい、いすです。"
-                  ]
+                  ],
+                  "keyText": "《はい|hai》、《いす|isu》《です|desu》。"
                 }
               ]
             }
@@ -188,9 +195,9 @@
         {
           "id": "2-renshuu_B_3",
           "title": "Renshuu B – Bài 3",
-          "instruction": "Nhìn tranh và trả lời 「これは 何[なん]ですか」.",
+          "instruction": "Nhìn tranh và trả lời 「《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》」.",
           "examples": [
-            "例：これは {何|なん}ですか。……{本|ほん}です。"
+            "《{例|れい}|rei》：《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。……《{本|ほん}|hon》《です|desu》。"
           ],
           "images": [
             {
@@ -203,7 +210,7 @@
             {
               "id": "2-renshuu_B_3-1",
               "kind": "blanks",
-              "prompt": "これは {何|なん}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -215,14 +222,15 @@
                   "patterns": [
                     "{時計|とけい}です。",
                     "{時計|とけい}"
-                  ]
+                  ],
+                  "keyText": "《{時計|とけい}|tokei》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_3-2",
               "kind": "blanks",
-              "prompt": "これは {何|なん}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -234,14 +242,15 @@
                   "patterns": [
                     "カメラです。",
                     "カメラ"
-                  ]
+                  ],
+                  "keyText": "《カメラ|kamera》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_3-3",
               "kind": "blanks",
-              "prompt": "これは {何|なん}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -255,14 +264,15 @@
                     "ボールペンです。",
                     "ボールペン",
                     "シャープペンシルです。"
-                  ]
+                  ],
+                  "keyText": "《ボールペン|boorupen》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_3-4",
               "kind": "blanks",
-              "prompt": "これは {何|なん}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
@@ -274,7 +284,8 @@
                   "patterns": [
                     "いすです。",
                     "いす"
-                  ]
+                  ],
+                  "keyText": "《いす|isu》《です|desu》。"
                 }
               ]
             }
@@ -283,15 +294,15 @@
         {
           "id": "2-renshuu_B_4",
           "title": "Renshuu B – Bài 4",
-          "instruction": "Hỏi câu hỏi lựa chọn 「A ですか、B ですか」 rồi trả lời bằng đáp án đúng (trong ngoặc).",
+          "instruction": "Hỏi câu hỏi lựa chọn 「A 《です|desu》《か|ka》、B 《です|desu》《か|ka》」 rồi trả lời bằng đáp án đúng (trong ngoặc).",
           "examples": [
-            "シャープペンシル・ボールペン（ボールペン）→ これは シャープペンシルですか、ボールペンですか。……ボールペンです。"
+            "《シャープペンシル|shaapupenshiru》・《ボールペン|boorupen》（《ボールペン|boorupen》）→ 《これ|kore》《は|wa》 《シャープペンシル|shaapupenshiru》《です|desu》《か|ka》、《ボールペン|boorupen》《です|desu》《か|ka》。……《ボールペン|boorupen》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-renshuu_B_4-1",
               "kind": "blanks",
-              "prompt": "{本|ほん}・{雑誌|ざっし}（本）",
+              "prompt": "《{本|ほん}|hon》・《{雑誌|ざっし}|zasshi》（《{本|ほん}|hon》）",
               "inline": false,
               "blanks": [
                 {
@@ -303,7 +314,8 @@
                   "patterns": [
                     "これは {本|ほん}ですか、{雑誌|ざっし}ですか。",
                     "これ{本|ほん}ですか、{雑誌|ざっし}ですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》、《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -312,14 +324,15 @@
                   ],
                   "patterns": [
                     "{本|ほん}です。"
-                  ]
+                  ],
+                  "keyText": "《{本|ほん}|hon》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_4-2",
               "kind": "blanks",
-              "prompt": "「い」・「り」（「り」）",
+              "prompt": "「《い|i》」・「《り|ri》」（「《り|ri》」）",
               "inline": false,
               "blanks": [
                 {
@@ -329,7 +342,8 @@
                   ],
                   "patterns": [
                     "これは「い」ですか、「り」ですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》「《い|i》」《です|desu》《か|ka》、「《り|ri》」《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -338,7 +352,8 @@
                   ],
                   "patterns": [
                     "「り」です。"
-                  ]
+                  ],
+                  "keyText": "「《り|ri》」《です|desu》。"
                 }
               ]
             },
@@ -355,7 +370,8 @@
                   ],
                   "patterns": [
                     "これは「１」ですか、「７」ですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》「１」《です|desu》《か|ka》、「７」《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -364,14 +380,15 @@
                   ],
                   "patterns": [
                     "「７」です。"
-                  ]
+                  ],
+                  "keyText": "「７」《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_4-4",
               "kind": "blanks",
-              "prompt": "「シ」・「ツ」（「シ」）",
+              "prompt": "「《シ|shi》」・「《ツ|tsu》」（「《シ|shi》」）",
               "inline": false,
               "blanks": [
                 {
@@ -381,7 +398,8 @@
                   ],
                   "patterns": [
                     "これは「シ」ですか、「ツ」ですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》「《シ|shi》」《です|desu》《か|ka》、「《ツ|tsu》」《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -390,7 +408,8 @@
                   ],
                   "patterns": [
                     "「シ」です。"
-                  ]
+                  ],
+                  "keyText": "「《シ|shi》」《です|desu》。"
                 }
               ]
             }
@@ -399,9 +418,9 @@
         {
           "id": "2-renshuu_B_5",
           "title": "Renshuu B – Bài 5",
-          "instruction": "Nhìn tranh, hỏi 「それは 何の ～ですか」 rồi trả lời.",
+          "instruction": "Nhìn tranh, hỏi 「《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 ～《です|desu》《か|ka》」 rồi trả lời.",
           "examples": [
-            "例：かぎ → それは {何|なん}の かぎですか。……{車|くるま}の かぎです。"
+            "《{例|れい}|rei》：《かぎ|kagi》 → 《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《かぎ|kagi》《です|desu》《か|ka》。……《{車|くるま}|kuruma》《の|no》 《かぎ|kagi》《です|desu》。"
           ],
           "images": [
             {
@@ -414,7 +433,7 @@
             {
               "id": "2-renshuu_B_5-1",
               "kind": "blanks",
-              "prompt": "{雑誌|ざっし}",
+              "prompt": "《{雑誌|ざっし}|zasshi》",
               "inline": false,
               "blanks": [
                 {
@@ -430,7 +449,8 @@
                     "それは なんの {雑誌|ざっし}ですか。",
                     "それ{何|なに|なん}の {雑誌|ざっし}ですか。",
                     "それなんの {雑誌|ざっし}ですか。"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -441,7 +461,8 @@
                   "patterns": [
                     "{車|くるま}の {雑誌|ざっし}です。",
                     "くるまの {雑誌|ざっし}です。"
-                  ]
+                  ],
+                  "keyText": "《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。"
                 }
               ]
             },
@@ -460,7 +481,8 @@
                   "patterns": [
                     "それは {何|なに|なん}の CDですか。",
                     "それ{何|なに|なん}の CDですか。"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 CD《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -471,14 +493,15 @@
                   "patterns": [
                     "{日本語|にほんご}の CDです。",
                     "にほんごの CDです。"
-                  ]
+                  ],
+                  "keyText": "《{日本語|にほんご}|nihongo》《の|no》 CD《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_5-3",
               "kind": "blanks",
-              "prompt": "{雑誌|ざっし}",
+              "prompt": "《{雑誌|ざっし}|zasshi》",
               "inline": false,
               "blanks": [
                 {
@@ -490,7 +513,8 @@
                   "patterns": [
                     "それは {何|なに|なん}の {雑誌|ざっし}ですか。",
                     "それ{何|なに|なん}の {雑誌|ざっし}ですか。"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -499,14 +523,15 @@
                   ],
                   "patterns": [
                     "カメラの {雑誌|ざっし}です。"
-                  ]
+                  ],
+                  "keyText": "《カメラ|kamera》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_5-4",
               "kind": "blanks",
-              "prompt": "{本|ほん}",
+              "prompt": "《{本|ほん}|hon》",
               "inline": false,
               "blanks": [
                 {
@@ -518,7 +543,8 @@
                   "patterns": [
                     "それは {何|なに|なん}の {本|ほん}ですか。",
                     "それ{何|なに|なん}の {本|ほん}ですか。"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{本|ほん}|hon》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -527,7 +553,8 @@
                   ],
                   "patterns": [
                     "{日本語|にほんご}の {本|ほん}です。"
-                  ]
+                  ],
+                  "keyText": "《{日本語|にほんご}|nihongo》《の|no》 《{本|ほん}|hon》《です|desu》。"
                 }
               ]
             }
@@ -536,9 +563,9 @@
         {
           "id": "2-renshuu_B_6",
           "title": "Renshuu B – Bài 6",
-          "instruction": "Nhìn tên ghi trên đồ vật, hỏi 「これは だれの ～ですか」 rồi trả lời.",
+          "instruction": "Nhìn tên ghi trên đồ vật, hỏi 「《これ|kore》《は|wa》 《だれ|dare》《の|no》 ～《です|desu》《か|ka》」 rồi trả lời.",
           "examples": [
-            "例：これは だれの ノートですか。……カリナさんの ノートです。"
+            "《{例|れい}|rei》：《これ|kore》《は|wa》 《だれ|dare》《の|no》 《ノート|nooto》《です|desu》《か|ka》。……《カリナさん|karina-san》《の|no》 《ノート|nooto》《です|desu》。"
           ],
           "images": [
             {
@@ -563,7 +590,8 @@
                   "patterns": [
                     "これは だれの かばんですか。",
                     "これだれの かばんですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《だれ|dare》《の|no》 《かばん|kaban》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -574,7 +602,8 @@
                   "patterns": [
                     "{山田|やまだ}さんの かばんです。",
                     "やまださんの かばんです。"
-                  ]
+                  ],
+                  "keyText": "《{山田|やまだ}さん|yamada-san》《の|no》 《かばん|kaban》《です|desu》。"
                 }
               ]
             },
@@ -593,7 +622,8 @@
                   "patterns": [
                     "これは だれの カメラですか。",
                     "これだれの カメラですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《だれ|dare》《の|no》 《カメラ|kamera》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -602,7 +632,8 @@
                   ],
                   "patterns": [
                     "サントスさんの カメラです。"
-                  ]
+                  ],
+                  "keyText": "《サントスさん|santosu-san》《の|no》 《カメラ|kamera》《です|desu》。"
                 }
               ]
             },
@@ -625,7 +656,8 @@
                     "これは だれの かさですか。",
                     "これだれの {傘|かさ}ですか。",
                     "これだれの かさですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《だれ|dare》《の|no》 《{傘|かさ}|kasa》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -636,7 +668,8 @@
                   "patterns": [
                     "{佐藤|さとう}さんの {傘|かさ}です。",
                     "さとうさんの {傘|かさ}です。"
-                  ]
+                  ],
+                  "keyText": "《{佐藤|さとう}さん|satou-san》《の|no》 《{傘|かさ}|kasa》《です|desu》。"
                 }
               ]
             },
@@ -659,7 +692,8 @@
                     "これは だれの てちょうですか。",
                     "これだれの {手帳|てちょう}ですか。",
                     "これだれの てちょうですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《だれ|dare》《の|no》 《{手帳|てちょう}|techou》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -668,7 +702,8 @@
                   ],
                   "patterns": [
                     "ワットさんの {手帳|てちょう}です。"
-                  ]
+                  ],
+                  "keyText": "《ワットさん|watto-san》《の|no》 《{手帳|てちょう}|techou》《です|desu》。"
                 }
               ]
             }
@@ -677,10 +712,10 @@
         {
           "id": "2-renshuu_B_7",
           "title": "Renshuu B – Bài 7",
-          "instruction": "Hỏi 「これは ～さんのですか」 theo tên gợi ý, nhìn tranh rồi trả lời はい／いいえ.",
+          "instruction": "Hỏi 「《これ|kore》《は|wa》 ～《さん|san》《の|no》《です|desu》《か|ka》」 theo tên gợi ý, nhìn tranh rồi trả lời 《はい|hai》／《いいえ|iie》.",
           "examples": [
-            "カリナさん → これは カリナさんのですか。……はい、カリナさんのです。",
-            "ミラーさん → これは ミラーさんのですか。……いいえ、ミラーさんのじゃありません。"
+            "《カリナさん|karina-san》 → 《これ|kore》《は|wa》 《カリナさん|karina-san》《の|no》《です|desu》《か|ka》。……《はい|hai》、《カリナさん|karina-san》《の|no》《です|desu》。",
+            "《ミラーさん|miraa-san》 → 《これ|kore》《は|wa》 《ミラーさん|miraa-san》《の|no》《です|desu》《か|ka》。……《いいえ|iie》、《ミラーさん|miraa-san》《の|no》《じゃ|ja》《ありません|arimasen》。"
           ],
           "images": [
             {
@@ -693,7 +728,7 @@
             {
               "id": "2-renshuu_B_7-1",
               "kind": "blanks",
-              "prompt": "ワンさん",
+              "prompt": "《ワンさん|wan-san》",
               "inline": false,
               "blanks": [
                 {
@@ -705,7 +740,8 @@
                   "patterns": [
                     "これは ワンさんのですか。",
                     "これワンさんのですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《ワンさん|wan-san》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -714,14 +750,15 @@
                   ],
                   "patterns": [
                     "いいえ、ワンさんのじゃありません。"
-                  ]
+                  ],
+                  "keyText": "《いいえ|iie》、《ワンさん|wan-san》《の|no》《じゃ|ja》《ありません|arimasen》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_7-2",
               "kind": "blanks",
-              "prompt": "サントスさん",
+              "prompt": "《サントスさん|santosu-san》",
               "inline": false,
               "blanks": [
                 {
@@ -733,7 +770,8 @@
                   "patterns": [
                     "これは サントスさんのですか。",
                     "これサントスさんのですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《サントスさん|santosu-san》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -742,14 +780,15 @@
                   ],
                   "patterns": [
                     "はい、サントスさんのです。"
-                  ]
+                  ],
+                  "keyText": "《はい|hai》、《サントスさん|santosu-san》《の|no》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_7-3",
               "kind": "blanks",
-              "prompt": "{佐藤|さとう}さん",
+              "prompt": "《{佐藤|さとう}さん|satou-san》",
               "inline": false,
               "blanks": [
                 {
@@ -761,7 +800,8 @@
                   "patterns": [
                     "これは {佐藤|さとう}さんのですか。",
                     "これ{佐藤|さとう}さんのですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《{佐藤|さとう}さん|satou-san》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -770,14 +810,15 @@
                   ],
                   "patterns": [
                     "はい、{佐藤|さとう}さんのです。"
-                  ]
+                  ],
+                  "keyText": "《はい|hai》、《{佐藤|さとう}さん|satou-san》《の|no》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-renshuu_B_7-4",
               "kind": "blanks",
-              "prompt": "ワットさん",
+              "prompt": "《ワットさん|watto-san》",
               "inline": false,
               "blanks": [
                 {
@@ -789,7 +830,8 @@
                   "patterns": [
                     "これは ワットさんのですか。",
                     "これワットさんのですか。"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《ワットさん|watto-san》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -798,7 +840,8 @@
                   ],
                   "patterns": [
                     "はい、ワットさんのです。"
-                  ]
+                  ],
+                  "keyText": "《はい|hai》、《ワットさん|watto-san》《の|no》《です|desu》。"
                 }
               ]
             }
@@ -807,9 +850,9 @@
         {
           "id": "2-renshuu_B_8",
           "title": "Renshuu B – Bài 8",
-          "instruction": "Nhìn tranh, hỏi 「この ～は だれのですか」 rồi trả lời.",
+          "instruction": "Nhìn tranh, hỏi 「《この|kono》 ～《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》」 rồi trả lời.",
           "examples": [
-            "この ノートは だれのですか。……カリナさんのです。"
+            "《この|kono》 《ノート|nooto》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。……《カリナさん|karina-san》《の|no》《です|desu》。"
           ],
           "images": [
             {
@@ -834,7 +877,8 @@
                   "patterns": [
                     "この かばんは だれのですか。",
                     "この かばんだれのですか。"
-                  ]
+                  ],
+                  "keyText": "《この|kono》 《かばん|kaban》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -845,7 +889,8 @@
                   "patterns": [
                     "{山田|やまだ}さんのです。",
                     "やまださんのです。"
-                  ]
+                  ],
+                  "keyText": "《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。"
                 }
               ]
             },
@@ -864,7 +909,8 @@
                   "patterns": [
                     "この カメラは だれのですか。",
                     "この カメラだれのですか。"
-                  ]
+                  ],
+                  "keyText": "《この|kono》 《カメラ|kamera》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -873,7 +919,8 @@
                   ],
                   "patterns": [
                     "サントスさんのです。"
-                  ]
+                  ],
+                  "keyText": "《サントスさん|santosu-san》《の|no》《です|desu》。"
                 }
               ]
             },
@@ -896,7 +943,8 @@
                     "この かさは だれのですか。",
                     "この {傘|かさ}だれのですか。",
                     "この かさだれのですか。"
-                  ]
+                  ],
+                  "keyText": "《この|kono》 《{傘|かさ}|kasa》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -907,7 +955,8 @@
                   "patterns": [
                     "{佐藤|さとう}さんのです。",
                     "さとうさんのです。"
-                  ]
+                  ],
+                  "keyText": "《{佐藤|さとう}さん|satou-san》《の|no》《です|desu》。"
                 }
               ]
             },
@@ -930,7 +979,8 @@
                     "この てちょうは だれのですか。",
                     "この {手帳|てちょう}だれのですか。",
                     "この てちょうだれのですか。"
-                  ]
+                  ],
+                  "keyText": "《この|kono》 《{手帳|てちょう}|techou》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。"
                 },
                 {
                   "mode": "sentence",
@@ -939,7 +989,435 @@
                   ],
                   "patterns": [
                     "ワットさんのです。"
-                  ]
+                  ],
+                  "keyText": "《ワットさん|watto-san》《の|no》《です|desu》。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc",
+      "title": "Dịch câu",
+      "groups": [
+        {
+          "id": "2-DC1",
+          "title": "Mẫu câu",
+          "instruction": "Dịch sang tiếng Nhật. Có thể gõ kanji hoặc kana; đúng trợ từ và cách chia là được điểm.",
+          "items": [
+            {
+              "id": "2-DC1-1",
+              "kind": "blanks",
+              "prompt": "Đây là quyển từ điển.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは 辞書です",
+                    "これは じしょです",
+                    "これ辞書です",
+                    "これじしょです"
+                  ],
+                  "patterns": [
+                    "これは {辞書|じしょ}です",
+                    "これは じしょです",
+                    "これ{辞書|じしょ}です",
+                    "これじしょです"
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《{辞書|じしょ}|jisho》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC1-2",
+              "kind": "blanks",
+              "prompt": "Đó là cái ô của tôi.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは わたしの 傘です",
+                    "それは わたしの かさです",
+                    "それは 私の 傘です",
+                    "それわたしの 傘です",
+                    "それわたしの かさです",
+                    "それ私の 傘です"
+                  ],
+                  "patterns": [
+                    "それは わたしの {傘|かさ}です",
+                    "それは わたしの かさです",
+                    "それは {私|わたし}の {傘|かさ}です",
+                    "それわたしの {傘|かさ}です",
+                    "それわたしの かさです",
+                    "それ{私|わたし}の {傘|かさ}です"
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《わたし|watashi》《の|no》 《{傘|かさ}|kasa》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC1-3",
+              "kind": "blanks",
+              "prompt": "Quyển sách này là của tôi.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この 本は わたしのです",
+                    "この ほんは わたしのです",
+                    "この 本は 私のです",
+                    "この 本わたしのです",
+                    "この ほんわたしのです",
+                    "この 本私のです"
+                  ],
+                  "patterns": [
+                    "この {本|ほん}は わたしのです",
+                    "この ほんは わたしのです",
+                    "この {本|ほん}は {私|わたし}のです",
+                    "この {本|ほん}わたしのです",
+                    "この ほんわたしのです",
+                    "この {本|ほん}{私|わたし}のです",
+                    "この {本私|ほんわたし}のです"
+                  ],
+                  "keyText": "《この|kono》 《{本|ほん}|hon》《は|wa》 《わたし|watashi》《の|no》《です|desu》"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-DC2",
+          "title": "Ví dụ",
+          "instruction": "Dịch sang tiếng Nhật. Có thể gõ kanji hoặc kana; đúng trợ từ và cách chia là được điểm. Ô thứ nhất là câu hỏi, ô thứ hai là câu trả lời.",
+          "items": [
+            {
+              "id": "2-DC2-1",
+              "kind": "blanks",
+              "prompt": "Đây có phải là bút bi không? …Vâng, phải.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは ボールペンですか",
+                    "これボールペンですか"
+                  ],
+                  "patterns": [
+                    "これは ボールペンですか",
+                    "これボールペンですか"
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《ボールペン|boorupen》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "はい、そうです"
+                  ],
+                  "patterns": [
+                    "はい、そうです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《はい|hai》、《そう|sou》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-2",
+              "kind": "blanks",
+              "prompt": "Đó có phải là quyển vở không? …Không, (đây là) quyển sổ tay.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは ノートですか",
+                    "それノートですか"
+                  ],
+                  "patterns": [
+                    "それは ノートですか",
+                    "それノートですか"
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《ノート|nooto》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いいえ、手帳です",
+                    "いいえ、てちょうです",
+                    "いいえ、これは 手帳です",
+                    "いいえ、これは てちょうです",
+                    "いいえ、これ手帳です",
+                    "いいえ、これてちょうです"
+                  ],
+                  "patterns": [
+                    "いいえ、{手帳|てちょう}です",
+                    "いいえ、てちょうです",
+                    "いいえ、これは {手帳|てちょう}です",
+                    "いいえ、これは てちょうです",
+                    "いいえ、これ{手帳|てちょう}です",
+                    "いいえ、これてちょうです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《いいえ|iie》、《{手帳|てちょう}|techou》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-3",
+              "kind": "blanks",
+              "prompt": "Đó là cái gì? …Đây là danh thiếp.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何ですか",
+                    "それは なんですか",
+                    "それ何ですか",
+                    "それなんですか"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}ですか",
+                    "それは なんですか",
+                    "それ{何|なに|なん}ですか",
+                    "それなんですか"
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "名刺です",
+                    "めいしです",
+                    "これは 名刺です",
+                    "これは めいしです",
+                    "これ名刺です",
+                    "これめいしです"
+                  ],
+                  "patterns": [
+                    "{名刺|めいし}です",
+                    "めいしです",
+                    "これは {名刺|めいし}です",
+                    "これは めいしです",
+                    "これ{名刺|めいし}です",
+                    "これめいしです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《{名刺|めいし}|meishi》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-4",
+              "kind": "blanks",
+              "prompt": "Đây là “9” hay là “7”? …Là “9”.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは 「9」ですか、「7」ですか",
+                    "これは 「きゅう」ですか、「なな」ですか",
+                    "これは 「きゅう」ですか、「しち」ですか",
+                    "これ「9」ですか、「7」ですか",
+                    "これ「きゅう」ですか、「なな」ですか",
+                    "これ「きゅう」ですか、「しち」ですか"
+                  ],
+                  "patterns": [
+                    "これは 「9」ですか、「7」ですか",
+                    "これは 「きゅう」ですか、「なな」ですか",
+                    "これは 「きゅう」ですか、「しち」ですか",
+                    "これ「9」ですか、「7」ですか",
+                    "これ「きゅう」ですか、「なな」ですか",
+                    "これ「きゅう」ですか、「しち」ですか"
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 「9」《です|desu》《か|ka》、「7」《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "「9」です",
+                    "「きゅう」です"
+                  ],
+                  "patterns": [
+                    "「9」です",
+                    "「きゅう」です"
+                  ],
+                  "prefix": "……",
+                  "keyText": "「9」《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-5",
+              "kind": "blanks",
+              "prompt": "Đó là tạp chí gì? …Tạp chí về máy vi tính.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "それは 何の 雑誌ですか",
+                    "それは なんの ざっしですか",
+                    "それ何の 雑誌ですか",
+                    "それなんの ざっしですか"
+                  ],
+                  "patterns": [
+                    "それは {何|なに|なん}の {雑誌|ざっし}ですか",
+                    "それは なんの ざっしですか",
+                    "それ{何|なに|なん}の {雑誌|ざっし}ですか",
+                    "それなんの ざっしですか"
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "コンピューターの 雑誌です",
+                    "コンピューターの ざっしです",
+                    "これは コンピューターの 雑誌です",
+                    "これは コンピューターの ざっしです",
+                    "これコンピューターの 雑誌です",
+                    "これコンピューターの ざっしです"
+                  ],
+                  "patterns": [
+                    "コンピューターの {雑誌|ざっし}です",
+                    "コンピューターの ざっしです",
+                    "これは コンピューターの {雑誌|ざっし}です",
+                    "これは コンピューターの ざっしです",
+                    "これコンピューターの {雑誌|ざっし}です",
+                    "これコンピューターの ざっしです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《コンピューター|konpyuutaa》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-6",
+              "kind": "blanks",
+              "prompt": "Kia là cái cặp sách của ai? …(Đó là cái cặp sách) của chị Sato.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "あれは だれの かばんですか",
+                    "あれだれの かばんですか"
+                  ],
+                  "patterns": [
+                    "あれは だれの かばんですか",
+                    "あれだれの かばんですか"
+                  ],
+                  "keyText": "《あれ|are》《は|wa》 《だれ|dare》《の|no》 《かばん|kaban》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "佐藤さんの かばんです",
+                    "さとうさんの かばんです",
+                    "佐藤さんのです",
+                    "さとうさんのです",
+                    "あれは 佐藤さんの かばんです",
+                    "あれは さとうさんの かばんです",
+                    "あれ佐藤さんの かばんです",
+                    "あれさとうさんの かばんです"
+                  ],
+                  "patterns": [
+                    "{佐藤|さとう}さんの かばんです",
+                    "さとうさんの かばんです",
+                    "{佐藤|さとう}さんのです",
+                    "さとうさんのです",
+                    "あれは {佐藤|さとう}さんの かばんです",
+                    "あれは さとうさんの かばんです",
+                    "あれ{佐藤|さとう}さんの かばんです",
+                    "あれさとうさんの かばんです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《{佐藤|さとう}さん|satou-san》《の|no》 《かばん|kaban》《です|desu》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-7",
+              "kind": "blanks",
+              "prompt": "Cái này có phải là của anh không, anh Miller? …Không, không phải là của tôi.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "これは ミラーさんのですか",
+                    "これミラーさんのですか"
+                  ],
+                  "patterns": [
+                    "これは ミラーさんのですか",
+                    "これミラーさんのですか"
+                  ],
+                  "keyText": "《これ|kore》《は|wa》 《ミラーさん|miraa-san》《の|no》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "いいえ、わたしのじゃ ありません",
+                    "いいえ、わたしのでは ありません",
+                    "いいえ、私のじゃ ありません",
+                    "いいえ、私のでは ありません",
+                    "いいえ、わたしのでありません",
+                    "いいえ、私のでありません"
+                  ],
+                  "patterns": [
+                    "いいえ、わたしのじゃ ありません",
+                    "いいえ、わたしのでは ありません",
+                    "いいえ、{私|わたし}のじゃ ありません",
+                    "いいえ、{私|わたし}のでは ありません",
+                    "いいえ、わたしのでありません",
+                    "いいえ、{私|わたし}のでありません"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《いいえ|iie》、《わたし|watashi》《の|no》《じゃ|ja》 《ありません|arimasen》"
+                }
+              ]
+            },
+            {
+              "id": "2-DC2-8",
+              "kind": "blanks",
+              "prompt": "Chiếc chìa khóa này là của ai? …(Chiếc chìa khóa đó) là của tôi.",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "この かぎは だれのですか",
+                    "この かぎだれのですか"
+                  ],
+                  "patterns": [
+                    "この かぎは だれのですか",
+                    "この かぎだれのですか"
+                  ],
+                  "keyText": "《この|kono》 《かぎ|kagi》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》"
+                },
+                {
+                  "mode": "sentence",
+                  "keys": [
+                    "わたしのです",
+                    "私のです",
+                    "その かぎは わたしのです",
+                    "その かぎわたしのです"
+                  ],
+                  "patterns": [
+                    "わたしのです",
+                    "{私|わたし}のです",
+                    "その かぎは わたしのです",
+                    "その かぎわたしのです"
+                  ],
+                  "prefix": "……",
+                  "keyText": "《わたし|watashi》《の|no》《です|desu》"
                 }
               ]
             }
@@ -956,50 +1434,50 @@
           "title": "Mondai 4",
           "instruction": "Chọn từ đúng trong ngoặc.",
           "examples": [
-            "それは（{何|なん}）ですか。……{本|ほん}です。"
+            "《それ|sore》《は|wa》（《{何|なん}|nan》）《です|desu》《か|ka》。……《{本|ほん}|hon》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-mondai_4-1",
               "kind": "choice",
-              "prompt": "ミラーさんは（　　）ですか。……28{歳|さい}です。",
+              "prompt": "《ミラーさん|miraa-san》《は|wa》（　　）《です|desu》《か|ka》。……28《{歳|さい}|sai》《です|desu》。",
               "choices": [
-                "どなた",
-                "{何歳|なんさい}",
-                "{何|なん}"
+                "《どなた|donata》",
+                "《{何歳|なんさい}|nansai》",
+                "《{何|なん}|nan》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-mondai_4-2",
               "kind": "choice",
-              "prompt": "ワンさんは（　　）ですか。……いいえ、{違|ちが}います。",
+              "prompt": "《ワンさん|wan-san》《は|wa》（　　）《です|desu》《か|ka》。……《いいえ|iie》、《{違|ちが}います|chigaimasu》。",
               "choices": [
-                "だれ",
-                "{先生|せんせい}",
-                "{何|なん}"
+                "《だれ|dare》",
+                "《{先生|せんせい}|sensei》",
+                "《{何|なん}|nan》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-mondai_4-3",
               "kind": "choice",
-              "prompt": "それは（　　）の {雑誌|ざっし}ですか。……カメラの 雑誌です。",
+              "prompt": "《それ|sore》《は|wa》（　　）《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。……《カメラ|kamera》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
               "choices": [
-                "イーさん",
-                "だれ",
-                "{何|なん}"
+                "《イーさん|ii-san》",
+                "《だれ|dare》",
+                "《{何|なん}|nan》"
               ],
               "correctIndex": 2
             },
             {
               "id": "2-mondai_4-4",
               "kind": "choice",
-              "prompt": "これは（　　）のですか。……はい、わたしのです。",
+              "prompt": "《これ|kore》《は|wa》（　　）《の|no》《です|desu》《か|ka》。……《はい|hai》、《わたし|watashi》《の|no》《です|desu》。",
               "choices": [
-                "わたし",
-                "あなた",
-                "あの{人|ひと}"
+                "《わたし|watashi》",
+                "《あなた|anata》",
+                "《あの|ano》《{人|ひと}|hito》"
               ],
               "correctIndex": 1
             }
@@ -1008,9 +1486,9 @@
         {
           "id": "2-mondai_5",
           "title": "Mondai 5",
-          "instruction": "Nhìn tranh, điền これ／それ／あれ.",
+          "instruction": "Nhìn tranh, điền 《これ|kore》／《それ|sore》／《あれ|are》.",
           "examples": [
-            "（これ）は かぎです。"
+            "（《これ|kore》）《は|wa》 《かぎ|kagi》《です|desu》。"
           ],
           "images": [
             {
@@ -1023,7 +1501,7 @@
             {
               "id": "2-mondai_5-1",
               "kind": "blanks",
-              "prompt": "（　　）は ラジオです。",
+              "prompt": "（　　）《は|wa》 《ラジオ|rajio》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1033,14 +1511,15 @@
                   ],
                   "patterns": [
                     "それ"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》"
                 }
               ]
             },
             {
               "id": "2-mondai_5-2",
               "kind": "blanks",
-              "prompt": "（　　）は テレビです。",
+              "prompt": "（　　）《は|wa》 《テレビ|terebi》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1050,14 +1529,15 @@
                   ],
                   "patterns": [
                     "あれ"
-                  ]
+                  ],
+                  "keyText": "《あれ|are》"
                 }
               ]
             },
             {
               "id": "2-mondai_5-3",
               "kind": "blanks",
-              "prompt": "（　　）は {辞書|じしょ}です。",
+              "prompt": "（　　）《は|wa》 《{辞書|じしょ}|jisho》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1067,7 +1547,8 @@
                   ],
                   "patterns": [
                     "これ"
-                  ]
+                  ],
+                  "keyText": "《これ|kore》"
                 }
               ]
             }
@@ -1078,13 +1559,13 @@
           "title": "Mondai 6",
           "instruction": "Điền từ nghi vấn thích hợp vào ngoặc.",
           "examples": [
-            "あの {人|ひと}は（だれ）ですか。……ミラーさんです。"
+            "《あの|ano》 《{人|ひと}|hito》《は|wa》（《だれ|dare》）《です|desu》《か|ka》。……《ミラーさん|miraa-san》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-mondai_6-1",
               "kind": "blanks",
-              "prompt": "それは（　　）ですか。……カメラです。",
+              "prompt": "《それ|sore》《は|wa》（　　）《です|desu》《か|ka》。……《カメラ|kamera》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1094,14 +1575,15 @@
                   ],
                   "patterns": [
                     "{何|なに|なん}"
-                  ]
+                  ],
+                  "keyText": "《{何|なん}|nan》"
                 }
               ]
             },
             {
               "id": "2-mondai_6-2",
               "kind": "blanks",
-              "prompt": "それは（　　）の CDですか。……{韓国語|かんこくご}の CDです。",
+              "prompt": "《それ|sore》《は|wa》（　　）《の|no》 CD《です|desu》《か|ka》。……《{韓国語|かんこくご}|kankokugo》《の|no》 CD《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1114,14 +1596,15 @@
                     "{何|なに|なん}{語|ご}",
                     "{何語|なにご}",
                     "なにご"
-                  ]
+                  ],
+                  "keyText": "《{何|なに}{語|ご}|nanigo》"
                 }
               ]
             },
             {
               "id": "2-mondai_6-3",
               "kind": "blanks",
-              "prompt": "これは（　　）の {鉛筆|えんぴつ}ですか。……{木村|きむら}さんの 鉛筆です。",
+              "prompt": "《これ|kore》《は|wa》（　　）《の|no》 《{鉛筆|えんぴつ}|enpitsu》《です|desu》《か|ka》。……《{木村|きむら}さん|kimura-san》《の|no》 《{鉛筆|えんぴつ}|enpitsu》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1131,7 +1614,8 @@
                   ],
                   "patterns": [
                     "だれ"
-                  ]
+                  ],
+                  "keyText": "《だれ|dare》"
                 }
               ]
             }
@@ -1142,13 +1626,13 @@
           "title": "Mondai 7 – Sắp xếp câu",
           "instruction": "Sắp xếp các từ thành câu đúng.",
           "examples": [
-            "は／本／です／これ → これは {本|ほん}です。"
+            "《は|wa》／《{本|ほん}|hon》／《です|desu》／《これ|kore》 → 《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-mondai_7-1",
               "kind": "blanks",
-              "prompt": "です／それ／は／の／わたし／かぎ",
+              "prompt": "《です|desu》／《それ|sore》／《は|wa》／《の|no》／《わたし|watashi》／《かぎ|kagi》",
               "inline": false,
               "blanks": [
                 {
@@ -1160,14 +1644,15 @@
                   "patterns": [
                     "それは わたしの かぎです。",
                     "それわたしの かぎです。"
-                  ]
+                  ],
+                  "keyText": "《それ|sore》《は|wa》 《わたし|watashi》《の|no》 《かぎ|kagi》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-mondai_7-2",
               "kind": "blanks",
-              "prompt": "の／です／ミラーさん／{辞書|じしょ}／は／この",
+              "prompt": "《の|no》／《です|desu》／《ミラーさん|miraa-san》／《{辞書|じしょ}|jisho》／《は|wa》／《この|kono》",
               "inline": false,
               "blanks": [
                 {
@@ -1179,14 +1664,15 @@
                   "patterns": [
                     "この {辞書|じしょ}は ミラーさんのです。",
                     "この {辞書|じしょ}ミラーさんのです。"
-                  ]
+                  ],
+                  "keyText": "《この|kono》 《{辞書|じしょ}|jisho》《は|wa》 《ミラーさん|miraa-san》《の|no》《です|desu》。"
                 }
               ]
             },
             {
               "id": "2-mondai_7-3",
               "kind": "blanks",
-              "prompt": "だれ／その／の／か／{傘|かさ}／です／は",
+              "prompt": "《だれ|dare》／《その|sono》／《の|no》／《か|ka》／《{傘|かさ}|kasa》／《です|desu》／《は|wa》",
               "inline": false,
               "blanks": [
                 {
@@ -1198,15 +1684,16 @@
                   "patterns": [
                     "その {傘|かさ}は だれのですか。",
                     "その {傘|かさ}だれのですか。"
-                  ]
+                  ],
+                  "keyText": "《その|sono》 《{傘|かさ}|kasa》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。"
                 }
               ],
-              "note": "Đáp án có thể là その傘はだれのですか。"
+              "note": "Đáp án có thể là 《その|sono》《{傘|かさ}|kasa》《は|wa》《だれ|dare》《の|no》《です|desu》《か|ka》。"
             },
             {
               "id": "2-mondai_7-4",
               "kind": "blanks",
-              "prompt": "あれ／です／{先生|せんせい}／{机|つくえ}／の／は",
+              "prompt": "《あれ|are》／《です|desu》／《{先生|せんせい}|sensei》／《{机|つくえ}|tsukue》／《の|no》／《は|wa》",
               "inline": false,
               "blanks": [
                 {
@@ -1218,7 +1705,8 @@
                   "patterns": [
                     "あれは {先生|せんせい}の {机|つくえ}です。",
                     "あれ{先生|せんせい}の {机|つくえ}です。"
-                  ]
+                  ],
+                  "keyText": "《あれ|are》《は|wa》 《{先生|せんせい}|sensei》《の|no》 《{机|つくえ}|tsukue》《です|desu》。"
                 }
               ]
             }
@@ -1229,13 +1717,13 @@
           "title": "Mondai 8 – Hội thoại",
           "instruction": "Điền câu chào hỏi thích hợp vào chỗ trống.",
           "examples": [
-            "{山田|やまだ}：はい。どなたですか。サントス：{408|よんまるはち}の サントスです。"
+            "《{山田|やまだ}|yamada》：《はい|hai》。《どなた|donata》《です|desu》《か|ka》。《サントス|santosu》：{408|よんまるはち}《の|no》 《サントス|santosu》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-mondai_8-1",
               "kind": "blanks",
-              "prompt": "サントス：これから（　　）。どうぞ よろしく。",
+              "prompt": "《サントス|santosu》：《これから|korekara》（　　）。《どうぞ|douzo》 《よろしく|yoroshiku》。",
               "inline": true,
               "blanks": [
                 {
@@ -1247,14 +1735,15 @@
                   "patterns": [
                     "お{世話|せわ}になります",
                     "おせわになります"
-                  ]
+                  ],
+                  "keyText": "《お{世話|せわ}|osewa》《に|ni》《なります|narimasu》"
                 }
               ]
             },
             {
               "id": "2-mondai_8-2",
               "kind": "blanks",
-              "prompt": "サントス：あのう、これ、お{土産|みやげ}です。山田：（　　）。",
+              "prompt": "《サントス|santosu》：《あのう|anou》、《これ|kore》、《お{土産|みやげ}|omiyage》《です|desu》。《{山田|やまだ}|yamada》：（　　）。",
               "inline": true,
               "blanks": [
                 {
@@ -1264,15 +1753,16 @@
                   ],
                   "patterns": [
                     "どうぞ"
-                  ]
+                  ],
+                  "keyText": "《どうぞ|douzo》"
                 }
               ],
-              "note": "Câu này của サントス: đưa quà."
+              "note": "Câu này của 《サントス|santosu》: đưa quà."
             },
             {
               "id": "2-mondai_8-3",
               "kind": "blanks",
-              "prompt": "山田：えっ、{何|なん}ですか。サントス：コーヒーです。山田：（　　）。",
+              "prompt": "《{山田|やまだ}|yamada》：《えっ|e》、《{何|なん}|nan》《です|desu》《か|ka》。《サントス|santosu》：《コーヒー|koohii》《です|desu》。《{山田|やまだ}|yamada》：（　　）。",
               "inline": true,
               "blanks": [
                 {
@@ -1282,9 +1772,575 @@
                   ],
                   "patterns": [
                     "ありがとうございます"
+                  ],
+                  "keyText": "《ありがとうございます|arigatougozaimasu》"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lt",
+      "title": "Luyện tập mẫu câu",
+      "groups": [
+        {
+          "id": "2-LT1",
+          "title": "Bài 1 (I): Tên đồ vật",
+          "instruction": "Nhìn tranh ①–⑫, viết tên đồ vật bằng tiếng Nhật.",
+          "examples": [
+            "《れい|rei》：（《じしょ|jisho》）"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/b2-lt1a.png",
+              "width": 992,
+              "height": 960
+            }
+          ],
+          "items": [
+            {
+              "id": "2-LT1-1",
+              "kind": "blanks",
+              "prompt": "①（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "本",
+                    "ほん"
+                  ],
+                  "keyText": "《{本|ほん}|hon》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-2",
+              "kind": "blanks",
+              "prompt": "②（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "机",
+                    "つくえ"
+                  ],
+                  "keyText": "《{机|つくえ}|tsukue》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-3",
+              "kind": "blanks",
+              "prompt": "③（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "名刺",
+                    "めいし"
+                  ],
+                  "keyText": "《{名刺|めいし}|meishi》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-4",
+              "kind": "blanks",
+              "prompt": "④（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "新聞",
+                    "しんぶん"
+                  ],
+                  "keyText": "《{新聞|しんぶん}|shinbun》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-5",
+              "kind": "blanks",
+              "prompt": "⑤（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "かばん"
+                  ],
+                  "keyText": "《かばん|kaban》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-6",
+              "kind": "blanks",
+              "prompt": "⑥（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "雑誌",
+                    "ざっし"
+                  ],
+                  "keyText": "《{雑誌|ざっし}|zasshi》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-7",
+              "kind": "blanks",
+              "prompt": "⑦（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "鉛筆",
+                    "えんぴつ"
+                  ],
+                  "keyText": "《{鉛筆|えんぴつ}|enpitsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-8",
+              "kind": "blanks",
+              "prompt": "⑧（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "車",
+                    "くるま"
+                  ],
+                  "keyText": "《{車|くるま}|kuruma》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-9",
+              "kind": "blanks",
+              "prompt": "⑨（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "カメラ"
+                  ],
+                  "keyText": "《カメラ|kamera》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-10",
+              "kind": "blanks",
+              "prompt": "⑩（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "テレビ"
+                  ],
+                  "keyText": "《テレビ|terebi》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-11",
+              "kind": "blanks",
+              "prompt": "⑪（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ラジオ"
+                  ],
+                  "keyText": "《ラジオ|rajio》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT1-12",
+              "kind": "blanks",
+              "prompt": "⑫（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ノート"
+                  ],
+                  "keyText": "《ノート|nooto》"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-LT2",
+          "title": "Bài 1 (II): Đoán đồ vật",
+          "instruction": "Tranh chỉ vẽ một phần. Đoán và viết tên đồ vật ①–⑦.",
+          "examples": [
+            "《れい|rei》：（《ボールペン|boorupen》）"
+          ],
+          "images": [
+            {
+              "src": "/workbooks/bai-2/b2-lt1b.png",
+              "width": 992,
+              "height": 480
+            }
+          ],
+          "items": [
+            {
+              "id": "2-LT2-1",
+              "kind": "blanks",
+              "prompt": "①（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "傘",
+                    "かさ"
+                  ],
+                  "keyText": "《{傘|かさ}|kasa》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-2",
+              "kind": "blanks",
+              "prompt": "②（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "いす"
+                  ],
+                  "keyText": "《いす|isu》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-3",
+              "kind": "blanks",
+              "prompt": "③（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "カード",
+                    "テレホンカード"
+                  ],
+                  "keyText": "《カード|kaado》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-4",
+              "kind": "blanks",
+              "prompt": "④（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "かぎ"
+                  ],
+                  "keyText": "《かぎ|kagi》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-5",
+              "kind": "blanks",
+              "prompt": "⑤（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "時計",
+                    "とけい"
+                  ],
+                  "keyText": "《{時計|とけい}|tokei》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-6",
+              "kind": "blanks",
+              "prompt": "⑥（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "手帳",
+                    "てちょう"
+                  ],
+                  "keyText": "《{手帳|てちょう}|techou》"
+                }
+              ]
+            },
+            {
+              "id": "2-LT2-7",
+              "kind": "blanks",
+              "prompt": "⑦（　　）",
+              "inline": true,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "CD",
+                    "シーディー"
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "2-LT3",
+          "title": "Bài 2: Phân loại câu hỏi",
+          "instruction": "Xếp câu hỏi vào nhóm 1, 2 hoặc 3. Nhóm 1: ～《は|wa》～《です|desu》《か|ka》, trả lời bằng 《はい|hai》／《いいえ|iie》. Nhóm 2: có từ để hỏi (《{何|なん}|nan》、《だれ|dare》…). Nhóm 3: câu hỏi lựa chọn ～《です|desu》《か|ka》、～《です|desu》《か|ka》.",
+          "examples": [
+            "《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》。→ 1"
+          ],
+          "items": [
+            {
+              "id": "2-LT3-1",
+              "kind": "choice",
+              "prompt": "《これ|kore》《は|wa》 《あなた|anata》《の|no》 《{本|ほん}|hon》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 0
+            },
+            {
+              "id": "2-LT3-2",
+              "kind": "choice",
+              "prompt": "《あれ|are》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-LT3-3",
+              "kind": "choice",
+              "prompt": "《{太郎|たろう}ちゃん|tarou-chan》《は|wa》 《{何歳|なんさい}|nansai》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-LT3-4",
+              "kind": "choice",
+              "prompt": "《ワットさん|watto-san》《は|wa》 《イギリス{人|じん}|igirisujin》《です|desu》《か|ka》、《アメリカ{人|じん}|amerikajin》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "2-LT3-5",
+              "kind": "choice",
+              "prompt": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-LT3-6",
+              "kind": "choice",
+              "prompt": "《この|kono》 《{傘|かさ}|kasa》《は|wa》 《だれ|dare》《の|no》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-LT3-7",
+              "kind": "choice",
+              "prompt": "《これ|kore》《は|wa》 「1」《です|desu》《か|ka》、「7」《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 2
+            },
+            {
+              "id": "2-LT3-8",
+              "kind": "choice",
+              "prompt": "《あの|ano》 《{方|かた}|kata》《は|wa》 《どなた|donata》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 1
+            },
+            {
+              "id": "2-LT3-9",
+              "kind": "choice",
+              "prompt": "《それ|sore》《は|wa》 《タワポンさん|tawapon-san》《の|no》 《{手帳|てちょう}|techou》《です|desu》《か|ka》。",
+              "choices": [
+                "1",
+                "2",
+                "3"
+              ],
+              "correctIndex": 0
+            }
+          ]
+        },
+        {
+          "id": "2-LT4",
+          "title": "Bài 3: Kiểm tra ngữ pháp",
+          "instruction": "Chọn đáp án đúng.",
+          "examples": [
+            "A：《これ|kore》《は|wa》 《{鉛筆|えんぴつ}|enpitsu》《です|desu》《か|ka》。　B：《はい|hai》、《{鉛筆|えんぴつ}|enpitsu》《です|desu》。"
+          ],
+          "items": [
+            {
+              "id": "2-LT4-1",
+              "kind": "choice",
+              "prompt": "A：《これ|kore》《は|wa》 《{何|なん}|nan》《です|desu》《か|ka》。　B：（　　）",
+              "choices": [
+                "《{本|ほん}|hon》《です|desu》。",
+                "《はい|hai》、《{本|ほん}|hon》《です|desu》。"
+              ],
+              "correctIndex": 0,
+              "note": "Câu hỏi có từ để hỏi thì không trả lời bằng 《はい|hai》／《いいえ|iie》."
+            },
+            {
+              "id": "2-LT4-2",
+              "kind": "choice",
+              "prompt": "A：《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》。　B：（　　）",
+              "choices": [
+                "《いいえ|iie》、《{本|ほん}|hon》《じゃ|ja》 《ありません|arimasen》。",
+                "《{本|ほん}|hon》《じゃ|ja》 《ありません|arimasen》。"
+              ],
+              "correctIndex": 0,
+              "note": "Câu hỏi có/không thì trả lời bằng 《はい|hai》／《いいえ|iie》."
+            },
+            {
+              "id": "2-LT4-3",
+              "kind": "choice",
+              "prompt": "A：《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。　B：（　　）《{雑誌|ざっし}|zasshi》《です|desu》。",
+              "choices": [
+                "《{車|くるま}|kuruma》《の|no》",
+                "《わたし|watashi》《の|no》"
+              ],
+              "correctIndex": 0,
+              "note": "《{何|なん}|nan》《の|no》 hỏi về nội dung; 《だれ|dare》《の|no》 mới hỏi về chủ sở hữu."
+            },
+            {
+              "id": "2-LT4-4",
+              "kind": "choice",
+              "prompt": "A：《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》、《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。　B：（　　）",
+              "choices": [
+                "《はい|hai》、《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "《{雑誌|ざっし}|zasshi》《です|desu》。"
+              ],
+              "correctIndex": 1,
+              "note": "Câu hỏi lựa chọn: trả lời thẳng vế được chọn."
+            },
+            {
+              "id": "2-LT4-5",
+              "kind": "choice",
+              "prompt": "A：《それ|sore》《は|wa》 《だれ|dare》《の|no》 《カメラ|kamera》《です|desu》《か|ka》。　B：（　　）《です|desu》。",
+              "choices": [
+                "《わたし|watashi》",
+                "《わたし|watashi》《の|no》"
+              ],
+              "correctIndex": 1,
+              "note": "《わたし|watashi》《の|no》 = của tôi."
+            },
+            {
+              "id": "2-LT4-6",
+              "kind": "choice",
+              "prompt": "A：《あれ|are》《は|wa》（　　）《です|desu》《か|ka》。　B：《{手帳|てちょう}|techou》《です|desu》。",
+              "choices": [
+                "《{何|なん}|nan》",
+                "《だれ|dare》"
+              ],
+              "correctIndex": 0,
+              "note": "Hỏi đồ vật dùng 《{何|なん}|nan》."
+            },
+            {
+              "id": "2-LT4-7",
+              "kind": "choice",
+              "prompt": "A：《あれ|are》《は|wa》（　　）《かばん|kaban》《です|desu》《か|ka》。　B：《{田中|たなか}さん|tanaka-san》《の|no》《です|desu》。",
+              "choices": [
+                "《だれ|dare》《の|no》",
+                "《{何|なん}|nan》《の|no》"
+              ],
+              "correctIndex": 0,
+              "note": "Câu trả lời là chủ sở hữu nên hỏi 《だれ|dare》《の|no》."
+            },
+            {
+              "id": "2-LT4-8",
+              "kind": "choice",
+              "prompt": "A：《カリナさん|karina-san》《は|wa》 《{学生|がくせい}|gakusei》《です|desu》《か|ka》。　B：《はい|hai》、（　　）《です|desu》。",
+              "choices": [
+                "《そう|sou》",
+                "《カリナさん|karina-san》"
+              ],
+              "correctIndex": 0,
+              "note": "《はい|hai》、《そう|sou》《です|desu》 = vâng, đúng vậy."
+            },
+            {
+              "id": "2-LT4-9",
+              "kind": "choice",
+              "prompt": "（　　）《は|wa》 《わたし|watashi》《の|no》《です|desu》。",
+              "choices": [
+                "《あの|ano》",
+                "《あれ|are》"
+              ],
+              "correctIndex": 1,
+              "note": "《あの|ano》 phải đi kèm danh từ; 《あれ|are》 đứng một mình."
+            },
+            {
+              "id": "2-LT4-10",
+              "kind": "choice",
+              "prompt": "（　　）《{傘|かさ}|kasa》《は|wa》 《わたし|watashi》《の|no》《です|desu》。",
+              "choices": [
+                "《この|kono》",
+                "《これ|kore》"
+              ],
+              "correctIndex": 0,
+              "note": "《この|kono》 + danh từ."
             }
           ]
         }
@@ -1299,7 +2355,7 @@
           "title": "Fukushuu A – 1",
           "instruction": "Viết tên đồ vật trong tranh.",
           "examples": [
-            "{手帳|てちょう}"
+            "《{手帳|てちょう}|techou》"
           ],
           "images": [
             {
@@ -1329,7 +2385,8 @@
                   "patterns": [
                     "{時計|とけい}",
                     "とけい"
-                  ]
+                  ],
+                  "keyText": "《{時計|とけい}|tokei》"
                 }
               ]
             },
@@ -1346,7 +2403,8 @@
                   ],
                   "patterns": [
                     "カメラ"
-                  ]
+                  ],
+                  "keyText": "《カメラ|kamera》"
                 }
               ]
             },
@@ -1363,7 +2421,8 @@
                   ],
                   "patterns": [
                     "いす"
-                  ]
+                  ],
+                  "keyText": "《いす|isu》"
                 }
               ]
             },
@@ -1382,7 +2441,8 @@
                   "patterns": [
                     "{雑誌|ざっし}",
                     "ざっし"
-                  ]
+                  ],
+                  "keyText": "《{雑誌|ざっし}|zasshi》"
                 }
               ]
             },
@@ -1401,7 +2461,8 @@
                   "patterns": [
                     "{本|ほん}",
                     "ほん"
-                  ]
+                  ],
+                  "keyText": "《{本|ほん}|hon》"
                 }
               ]
             },
@@ -1418,7 +2479,8 @@
                   ],
                   "patterns": [
                     "ノート"
-                  ]
+                  ],
+                  "keyText": "《ノート|nooto》"
                 }
               ]
             },
@@ -1435,7 +2497,8 @@
                   ],
                   "patterns": [
                     "かばん"
-                  ]
+                  ],
+                  "keyText": "《かばん|kaban》"
                 }
               ]
             },
@@ -1452,7 +2515,8 @@
                   ],
                   "patterns": [
                     "コンピューター"
-                  ]
+                  ],
+                  "keyText": "《コンピューター|konpyuutaa》"
                 }
               ]
             },
@@ -1471,7 +2535,8 @@
                   "patterns": [
                     "{傘|かさ}",
                     "かさ"
-                  ]
+                  ],
+                  "keyText": "《{傘|かさ}|kasa》"
                 }
               ]
             }
@@ -1480,15 +2545,15 @@
         {
           "id": "2-fukushuu_2",
           "title": "Fukushuu A – 2",
-          "instruction": "Điền trợ từ vào ngoặc (は／も／の).",
+          "instruction": "Điền trợ từ vào ngoặc (《は|wa》／《も|mo》／《の|no》).",
           "examples": [
-            "あの{方|かた}（は）どなたですか。"
+            "《あの|ano》《{方|かた}|kata》（《は|wa》）《どなた|donata》《です|desu》《か|ka》。"
           ],
           "items": [
             {
               "id": "2-fukushuu_2-1",
               "kind": "blanks",
-              "prompt": "サントスさんは ブラジル{人|じん}です。マリアさん（　）ブラジル人ですか。",
+              "prompt": "《サントスさん|santosu-san》《は|wa》 《ブラジル{人|じん}|burajirujin》《です|desu》。《マリアさん|maria-san》（　）《ブラジル{人|じん}|burajirujin》《です|desu》《か|ka》。",
               "inline": true,
               "blanks": [
                 {
@@ -1498,14 +2563,15 @@
                   ],
                   "patterns": [
                     "も"
-                  ]
+                  ],
+                  "keyText": "《も|mo》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_2-2",
               "kind": "blanks",
-              "prompt": "B：はい、マリアさん（　）ブラジル人です。",
+              "prompt": "B：《はい|hai》、《マリアさん|maria-san》（　）《ブラジル{人|じん}|burajirujin》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1515,14 +2581,15 @@
                   ],
                   "patterns": [
                     "も"
-                  ]
+                  ],
+                  "keyText": "《も|mo》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_2-3",
               "kind": "blanks",
-              "prompt": "A：ミラーさん（　）ブラジル人ですか。",
+              "prompt": "A：《ミラーさん|miraa-san》（　）《ブラジル{人|じん}|burajirujin》《です|desu》《か|ka》。",
               "inline": true,
               "blanks": [
                 {
@@ -1532,14 +2599,15 @@
                   ],
                   "patterns": [
                     "も"
-                  ]
+                  ],
+                  "keyText": "《も|mo》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_2-4",
               "kind": "blanks",
-              "prompt": "B：いいえ、ミラーさん（　）ブラジル人じゃ ありません。",
+              "prompt": "B：《いいえ|iie》、《ミラーさん|miraa-san》（　）《ブラジル{人|じん}|burajirujin》《じゃ|ja》 《ありません|arimasen》。",
               "inline": true,
               "blanks": [
                 {
@@ -1549,14 +2617,15 @@
                   ],
                   "patterns": [
                     "は"
-                  ]
+                  ],
+                  "keyText": "《は|wa》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_2-5",
               "kind": "blanks",
-              "prompt": "グプタさんは IMC（　）{社員|しゃいん}です。",
+              "prompt": "《グプタさん|guputa-san》《は|wa》 IMC（　）《{社員|しゃいん}|shain》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1566,7 +2635,8 @@
                   ],
                   "patterns": [
                     "の"
-                  ]
+                  ],
+                  "keyText": "《の|no》"
                 }
               ]
             }
@@ -1577,7 +2647,7 @@
           "title": "Fukushuu A – 3",
           "instruction": "Nhìn tranh, chọn từ chỉ định đúng.",
           "examples": [
-            "（これ）（このかばん）"
+            "（《これ|kore》）（《この|kono》《かばん|kaban》）"
           ],
           "images": [
             {
@@ -1590,7 +2660,7 @@
             {
               "id": "2-fukushuu_3-1",
               "kind": "blanks",
-              "prompt": "それ（　　　）",
+              "prompt": "《それ|sore》（　　　）",
               "inline": true,
               "blanks": [
                 {
@@ -1602,14 +2672,15 @@
                   "patterns": [
                     "そのかばん",
                     "その かばん"
-                  ]
+                  ],
+                  "keyText": "《その|sono》《かばん|kaban》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_3-2",
               "kind": "blanks",
-              "prompt": "（　　　） あのかばん",
+              "prompt": "（　　　） 《あの|ano》《かばん|kaban》",
               "inline": true,
               "blanks": [
                 {
@@ -1619,7 +2690,8 @@
                   ],
                   "patterns": [
                     "あれ"
-                  ]
+                  ],
+                  "keyText": "《あれ|are》"
                 }
               ]
             }
@@ -1630,13 +2702,13 @@
           "title": "Fukushuu A – 4",
           "instruction": "Điền vào chỗ trống để hoàn thành câu trả lời/câu hỏi.",
           "examples": [
-            "ミラーさんは {会社員|かいしゃいん}ですか。……はい、会社員です。"
+            "《ミラーさん|miraa-san》《は|wa》 《{会社員|かいしゃいん}|kaishain》《です|desu》《か|ka》。……《はい|hai》、《{会社員|かいしゃいん}|kaishain》《です|desu》。"
           ],
           "items": [
             {
               "id": "2-fukushuu_4-1",
               "kind": "blanks",
-              "prompt": "カリナさんは {学生|がくせい}ですか。……はい、＿＿＿。",
+              "prompt": "《カリナさん|karina-san》《は|wa》 《{学生|がくせい}|gakusei》《です|desu》《か|ka》。……《はい|hai》、＿＿＿。",
               "inline": true,
               "blanks": [
                 {
@@ -1648,14 +2720,15 @@
                   "patterns": [
                     "{学生|がくせい}です",
                     "{学生|がくせい}"
-                  ]
+                  ],
+                  "keyText": "《{学生|がくせい}|gakusei》《です|desu》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_4-2",
               "kind": "blanks",
-              "prompt": "ワンさんも 学生ですか。……いいえ、＿＿＿。",
+              "prompt": "《ワンさん|wan-san》《も|mo》 《{学生|がくせい}|gakusei》《です|desu》《か|ka》。……《いいえ|iie》、＿＿＿。",
               "inline": true,
               "blanks": [
                 {
@@ -1669,14 +2742,15 @@
                     "{学生|がくせい}じゃ ありません",
                     "{学生|がくせい}じゃありません",
                     "{学生|がくせい}ではありません"
-                  ]
+                  ],
+                  "keyText": "《{学生|がくせい}|gakusei》《じゃ|ja》 《ありません|arimasen》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_4-3",
               "kind": "blanks",
-              "prompt": "あの{方|かた}は＿＿＿。……{山田|やまだ}さんです。",
+              "prompt": "《あの|ano》《{方|かた}|kata》《は|wa》＿＿＿。……《{山田|やまだ}さん|yamada-san》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1688,14 +2762,15 @@
                   "patterns": [
                     "どなたですか",
                     "だれですか"
-                  ]
+                  ],
+                  "keyText": "《どなた|donata》《です|desu》《か|ka》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_4-4",
               "kind": "blanks",
-              "prompt": "この {傘|かさ}は＿＿＿。……ミラーさんのです。",
+              "prompt": "《この|kono》 《{傘|かさ}|kasa》《は|wa》＿＿＿。……《ミラーさん|miraa-san》《の|no》《です|desu》。",
               "inline": true,
               "blanks": [
                 {
@@ -1705,7 +2780,8 @@
                   ],
                   "patterns": [
                     "だれのですか"
-                  ]
+                  ],
+                  "keyText": "《だれ|dare》《の|no》《です|desu》《か|ka》"
                 }
               ]
             }
@@ -1716,125 +2792,125 @@
           "title": "Fukushuu A – 5 (Nối câu)",
           "instruction": "Nối câu hỏi với câu trả lời a–i (mỗi đáp án dùng một lần; còn thừa 1 câu).",
           "examples": [
-            "これは 本ですか。→ d"
+            "《これ|kore》《は|wa》 《{本|ほん}|hon》《です|desu》《か|ka》。→ d"
           ],
           "items": [
             {
               "id": "2-fukushuu_5-1",
               "kind": "choice",
-              "prompt": "あの {人|ひと}は だれですか。",
+              "prompt": "《あの|ano》 《{人|ひと}|hito》《は|wa》 《だれ|dare》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 5
             },
             {
               "id": "2-fukushuu_5-2",
               "kind": "choice",
-              "prompt": "これは ノートですか、{雑誌|ざっし}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《ノート|nooto》《です|desu》《か|ka》、《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 0
             },
             {
               "id": "2-fukushuu_5-3",
               "kind": "choice",
-              "prompt": "それは {何|なん}の 雑誌ですか。",
+              "prompt": "《それ|sore》《は|wa》 《{何|なん}|nan》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 7
             },
             {
               "id": "2-fukushuu_5-4",
               "kind": "choice",
-              "prompt": "{山田|やまだ}さんは おいくつですか。",
+              "prompt": "《{山田|やまだ}さん|yamada-san》《は|wa》 《おいくつ|oikutsu》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-fukushuu_5-5",
               "kind": "choice",
-              "prompt": "あの 人は 山田さんですか。",
+              "prompt": "《あの|ano》 《{人|ひと}|hito》《は|wa》 《{山田|やまだ}さん|yamada-san》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 2
             },
             {
               "id": "2-fukushuu_5-6",
               "kind": "choice",
-              "prompt": "これは だれの {時計|とけい}ですか。",
+              "prompt": "《これ|kore》《は|wa》 《だれ|dare》《の|no》 《{時計|とけい}|tokei》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 4
             },
             {
               "id": "2-fukushuu_5-7",
               "kind": "choice",
-              "prompt": "ワットさんは {学生|がくせい}ですか。",
+              "prompt": "《ワットさん|watto-san》《は|wa》 《{学生|がくせい}|gakusei》《です|desu》《か|ka》。",
               "choices": [
-                "a. それは ノートです。",
-                "b. {38|さんじゅうはち}{歳|さい}です。",
-                "c. はい、{山田|やまだ}さんです。",
-                "d. はい、それは {本|ほん}です。",
-                "e. 山田さんのです。",
-                "f. 山田さんです。",
-                "g. いいえ、{先生|せんせい}です。",
-                "h. {車|くるま}の 雑誌です。",
-                "i. はい、わたしのです。"
+                "a. 《それ|sore》《は|wa》 《ノート|nooto》《です|desu》。",
+                "b. {38|さんじゅうはち}《{歳|さい}|sai》《です|desu》。",
+                "c. 《はい|hai》、《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "d. 《はい|hai》、《それ|sore》《は|wa》 《{本|ほん}|hon》《です|desu》。",
+                "e. 《{山田|やまだ}さん|yamada-san》《の|no》《です|desu》。",
+                "f. 《{山田|やまだ}さん|yamada-san》《です|desu》。",
+                "g. 《いいえ|iie》、《{先生|せんせい}|sensei》《です|desu》。",
+                "h. 《{車|くるま}|kuruma》《の|no》 《{雑誌|ざっし}|zasshi》《です|desu》。",
+                "i. 《はい|hai》、《わたし|watashi》《の|no》《です|desu》。"
               ],
               "correctIndex": 6
             }
@@ -1845,86 +2921,86 @@
           "title": "Fukushuu A – 6",
           "instruction": "Chọn từ đúng trong ngoặc.",
           "examples": [
-            "（この、これ）は {本|ほん}です。→ これ"
+            "（《この|kono》、《これ|kore》）《は|wa》 《{本|ほん}|hon》《です|desu》。→ 《これ|kore》"
           ],
           "items": [
             {
               "id": "2-fukushuu_6-1",
               "kind": "choice",
-              "prompt": "それは（　　）のかばんですか。",
+              "prompt": "《それ|sore》《は|wa》（　　）《の|no》《かばん|kaban》《です|desu》《か|ka》。",
               "choices": [
-                "だれ",
-                "{何|なん}"
+                "《だれ|dare》",
+                "《{何|なん}|nan》"
               ],
               "correctIndex": 0
             },
             {
               "id": "2-fukushuu_6-2",
               "kind": "choice",
-              "prompt": "……（　　）です。",
+              "prompt": "……（　　）《です|desu》。",
               "choices": [
-                "わたし",
-                "わたしの"
+                "《わたし|watashi》",
+                "《わたし|watashi》《の|no》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-fukushuu_6-3",
               "kind": "choice",
-              "prompt": "（　　）は {何|なん}の CDですか。……{日本語|にほんご}の CDです。",
+              "prompt": "（　　）《は|wa》 《{何|なん}|nan》《の|no》 CD《です|desu》《か|ka》。……《{日本語|にほんご}|nihongo》《の|no》 CD《です|desu》。",
               "choices": [
-                "その",
-                "それ"
+                "《その|sono》",
+                "《それ|sore》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-fukushuu_6-4",
               "kind": "choice",
-              "prompt": "（　　）{傘|かさ}は あなたのですか。",
+              "prompt": "（　　）《{傘|かさ}|kasa》《は|wa》 《あなた|anata》《の|no》《です|desu》《か|ka》。",
               "choices": [
-                "この",
-                "これ"
+                "《この|kono》",
+                "《これ|kore》"
               ],
               "correctIndex": 0
             },
             {
               "id": "2-fukushuu_6-5",
               "kind": "choice",
-              "prompt": "……いいえ、（　　）のじゃ ありません。",
+              "prompt": "……《いいえ|iie》、（　　）《の|no》《じゃ|ja》 《ありません|arimasen》。",
               "choices": [
-                "あなた",
-                "わたし"
+                "《あなた|anata》",
+                "《わたし|watashi》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-fukushuu_6-6",
               "kind": "choice",
-              "prompt": "これは（　　）ですか。……はい、それは 新聞です。",
+              "prompt": "《これ|kore》《は|wa》（　　）《です|desu》《か|ka》。……《はい|hai》、《それ|sore》《は|wa》 《{新聞|しんぶん}|shinbun》《です|desu》。",
               "choices": [
-                "{新聞|しんぶん}",
-                "{何|なん}"
+                "《{新聞|しんぶん}|shinbun》",
+                "《{何|なん}|nan》"
               ],
               "correctIndex": 0
             },
             {
               "id": "2-fukushuu_6-7",
               "kind": "choice",
-              "prompt": "あの {人|ひと}は（　　）ですか。……{佐藤|さとう}さんです。",
+              "prompt": "《あの|ano》 《{人|ひと}|hito》《は|wa》（　　）《です|desu》《か|ka》。……《{佐藤|さとう}さん|satou-san》《です|desu》。",
               "choices": [
-                "{何|なん}",
-                "だれ"
+                "《{何|なん}|nan》",
+                "《だれ|dare》"
               ],
               "correctIndex": 1
             },
             {
               "id": "2-fukushuu_6-8",
               "kind": "choice",
-              "prompt": "テレーザちゃんは（　　）ですか。……9{歳|さい}です。",
+              "prompt": "《テレーザちゃん|tereeza-chan》《は|wa》（　　）《です|desu》《か|ka》。……9《{歳|さい}|sai》《です|desu》。",
               "choices": [
-                "だれ",
-                "{何歳|なんさい}"
+                "《だれ|dare》",
+                "《{何歳|なんさい}|nansai》"
               ],
               "correctIndex": 1
             }
@@ -1935,13 +3011,13 @@
           "title": "Fukushuu A – 7",
           "instruction": "Viết cách đọc số tuổi bằng hiragana.",
           "examples": [
-            "グプタさんは 42{歳|さい}です。→ よんじゅうにさい"
+            "《グプタさん|guputa-san》《は|wa》 42《{歳|さい}|sai》《です|desu》。→ 《よんじゅうにさい|yonjuunisai》"
           ],
           "items": [
             {
               "id": "2-fukushuu_7-1",
               "kind": "blanks",
-              "prompt": "イーさんは 35{歳|さい}です。",
+              "prompt": "《イーさん|ii-san》《は|wa》 35《{歳|さい}|sai》《です|desu》。",
               "inline": false,
               "blanks": [
                 {
@@ -1951,14 +3027,15 @@
                   ],
                   "patterns": [
                     "さんじゅうごさい"
-                  ]
+                  ],
+                  "keyText": "《さんじゅうごさい|sanjuugosai》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_7-2",
               "kind": "blanks",
-              "prompt": "{太郎|たろう}ちゃんは 8{歳|さい}です。",
+              "prompt": "《{太郎|たろう}ちゃん|tarou-chan》《は|wa》 8《{歳|さい}|sai》《です|desu》。",
               "inline": false,
               "blanks": [
                 {
@@ -1968,14 +3045,15 @@
                   ],
                   "patterns": [
                     "はっさい"
-                  ]
+                  ],
+                  "keyText": "《はっさい|hassai》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_7-3",
               "kind": "blanks",
-              "prompt": "ワンさんは 29{歳|さい}です。",
+              "prompt": "《ワンさん|wan-san》《は|wa》 29《{歳|さい}|sai》《です|desu》。",
               "inline": false,
               "blanks": [
                 {
@@ -1985,14 +3063,15 @@
                   ],
                   "patterns": [
                     "にじゅうきゅうさい"
-                  ]
+                  ],
+                  "keyText": "《にじゅうきゅうさい|nijuukyuusai》"
                 }
               ]
             },
             {
               "id": "2-fukushuu_7-4",
               "kind": "blanks",
-              "prompt": "カリナさんは 24{歳|さい}です。",
+              "prompt": "《カリナさん|karina-san》《は|wa》 24《{歳|さい}|sai》《です|desu》。",
               "inline": false,
               "blanks": [
                 {
@@ -2002,7 +3081,8 @@
                   ],
                   "patterns": [
                     "にじゅうよんさい"
-                  ]
+                  ],
+                  "keyText": "《にじゅうよんさい|nijuuyonsai》"
                 }
               ]
             }
@@ -2016,44 +3096,473 @@
             {
               "id": "2-fukushuu_8-1",
               "kind": "blanks",
-              "prompt": "あなたは {学生|がくせい}ですか。",
+              "prompt": "《あなた|anata》《は|wa》 《{学生|がくせい}|gakusei》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
                   "mode": "contains",
                   "keys": [],
                   "required": [],
-                  "model": "Chấp nhận はい、学生です／いいえ、学生じゃありません hoặc nghề nghiệp đúng ngữ pháp"
+                  "model": "Chấp nhận はい、学生です／いいえ、学生じゃありません hoặc nghề nghiệp đúng ngữ pháp",
+                  "keyText": "Chấp nhận 《はい|hai》、《{学生|がくせい}|gakusei》《です|desu》／《いいえ|iie》、《{学生|がくせい}|gakusei》《じゃ|ja》《ありません|arimasen》 hoặc nghề nghiệp đúng ngữ pháp"
                 }
               ]
             },
             {
               "id": "2-fukushuu_8-2",
               "kind": "blanks",
-              "prompt": "お{名前|なまえ}は？",
+              "prompt": "《お{名前|なまえ}|onamae》《は|wa》？",
               "inline": false,
               "blanks": [
                 {
                   "mode": "contains",
                   "keys": [],
                   "required": [],
-                  "model": "Chấp nhận 「(tên)です」"
+                  "model": "Chấp nhận 「(tên)です」",
+                  "keyText": "Chấp nhận 「(tên)《です|desu》」"
                 }
               ]
             },
             {
               "id": "2-fukushuu_8-3",
               "kind": "blanks",
-              "prompt": "おいくつですか。",
+              "prompt": "《おいくつ|oikutsu》《です|desu》《か|ka》。",
               "inline": false,
               "blanks": [
                 {
                   "mode": "contains",
                   "keys": [],
                   "required": [],
-                  "model": "Chấp nhận 「(số)歳です」"
+                  "model": "Chấp nhận 「(số)歳です」",
+                  "keyText": "Chấp nhận 「(số)《{歳|さい}|sai》《です|desu》」"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kj",
+      "title": "Kanji (Look and Learn)",
+      "groups": [
+        {
+          "id": "2-KT",
+          "title": "Kanji: gõ cách đọc",
+          "instruction": "Gõ cách đọc bằng hiragana của từ gạch chân.",
+          "items": [
+            {
+              "id": "2-KT-1",
+              "kind": "blanks",
+              "prompt": "《りんご|ringo》《を|o》 [[一つ]] 《ください|kudasai》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ひとつ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ひとつ|hitotsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-2",
+              "kind": "blanks",
+              "prompt": "《ノート|nooto》《を|o》 [[二つ]] 《{買|か}います|kaimasu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ふたつ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ふたつ|futatsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-3",
+              "kind": "blanks",
+              "prompt": "《コーヒー|koohii》《を|o》 [[三つ]] 《ください|kudasai》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "みっつ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《みっつ|mittsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-4",
+              "kind": "blanks",
+              "prompt": "《いす|isu》《が|ga》 [[四つ]] 《あります|arimasu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "よっつ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《よっつ|yottsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-5",
+              "kind": "blanks",
+              "prompt": "《いま|ima》 [[五時]]《です|desu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ごじ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ごじ|goji》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-6",
+              "kind": "blanks",
+              "prompt": "《わたし|watashi》《は|wa》 [[六時]]《に|ni》 《{起|お}きます|okimasu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ろくじ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ろくじ|rokuji》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-7",
+              "kind": "blanks",
+              "prompt": "《みかん|mikan》《を|o》 [[七つ]] 《{食|た}べました|tabemashita》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ななつ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ななつ|nanatsu》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-8",
+              "kind": "blanks",
+              "prompt": "[[八時]]《から|kara》 《{働|はたら}きます|hatarakimasu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "はちじ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《はちじ|hachiji》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-9",
+              "kind": "blanks",
+              "prompt": "[[九時]]《に|ni》 《{寝|ね}ます|nemasu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "くじ"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《くじ|kuji》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-10",
+              "kind": "blanks",
+              "prompt": "《この|kono》 《{傘|かさ}|kasa》《は|wa》 [[千円]]《です|desu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "せんえん"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《せんえん|sen'en》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-11",
+              "kind": "blanks",
+              "prompt": "[[百円]]《の|no》 《ボールペン|boorupen》《です|desu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "ひゃくえん"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《ひゃくえん|hyakuen》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-12",
+              "kind": "blanks",
+              "prompt": "《この|kono》 《{時計|とけい}|tokei》《は|wa》 [[一万円]]《です|desu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "いちまんえん"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《いちまんえん|ichiman'en》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-13",
+              "kind": "blanks",
+              "prompt": "[[目]]《が|ga》 《{大|おお}きい|ookii》《です|desu》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "め"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《め|me》"
+                }
+              ]
+            },
+            {
+              "id": "2-KT-14",
+              "kind": "blanks",
+              "prompt": "[[口]]《を|o》 《{開|あ}けて|akete》 《ください|kudasai》。",
+              "inline": false,
+              "blanks": [
+                {
+                  "mode": "exact",
+                  "keys": [
+                    "くち"
+                  ],
+                  "prefix": "→",
+                  "keyText": "《くち|kuchi》"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2-KC",
+          "title": "Kanji: chọn chữ đúng",
+          "instruction": "Chọn chữ kanji đúng cho từ gạch chân. Để ý bộ và nét giống nhau.",
+          "items": [
+            {
+              "id": "2-KC-1",
+              "kind": "choice",
+              "prompt": "[[《ひとつ|hitotsu》]] 《ください|kudasai》。",
+              "choices": [
+                "一つ",
+                "二つ",
+                "三つ",
+                "十つ"
+              ],
+              "correctIndex": 0,
+              "note": "一 (NHẤT): một nét ngang"
+            },
+            {
+              "id": "2-KC-2",
+              "kind": "choice",
+              "prompt": "《いま|ima》 [[《ごじ|goji》]]《です|desu》。",
+              "choices": [
+                "五時",
+                "互時",
+                "王時",
+                "正時"
+              ],
+              "correctIndex": 0,
+              "note": "五 (NGŨ). 互 là \"lẫn nhau\", 王 là \"vua\""
+            },
+            {
+              "id": "2-KC-3",
+              "kind": "choice",
+              "prompt": "[[《ろくじ|rokuji》]]《に|ni》 《{起|お}きます|okimasu》。",
+              "choices": [
+                "大時",
+                "六時",
+                "穴時",
+                "立時"
+              ],
+              "correctIndex": 1,
+              "note": "六 (LỤC): nét chấm trên, hai nét xòe dưới"
+            },
+            {
+              "id": "2-KC-4",
+              "kind": "choice",
+              "prompt": "[[《しち|shichi》]]《じ|ji》《に|ni》 《{帰|かえ}ります|kaerimasu》。",
+              "choices": [
+                "匕",
+                "士",
+                "七",
+                "千"
+              ],
+              "correctIndex": 2,
+              "note": "七 (THẤT)"
+            },
+            {
+              "id": "2-KC-5",
+              "kind": "choice",
+              "prompt": "[[《はちじ|hachiji》]]《から|kara》 《{働|はたら}きます|hatarakimasu》。",
+              "choices": [
+                "入時",
+                "八時",
+                "人時",
+                "六時"
+              ],
+              "correctIndex": 1,
+              "note": "八 (BÁT): hai nét tách rời. 人, 入 thì chạm nhau"
+            },
+            {
+              "id": "2-KC-6",
+              "kind": "choice",
+              "prompt": "[[《きゅう|kyuu》]]《ひゃくえん|hyakuen》《です|desu》。",
+              "choices": [
+                "丸",
+                "力",
+                "刀",
+                "九"
+              ],
+              "correctIndex": 3,
+              "note": "九 (CỬU). 丸 có thêm nét chấm"
+            },
+            {
+              "id": "2-KC-7",
+              "kind": "choice",
+              "prompt": "《いま|ima》 [[《じゅうじ|juuji》]]《です|desu》。",
+              "choices": [
+                "十時",
+                "千時",
+                "士時",
+                "土時"
+              ],
+              "correctIndex": 0,
+              "note": "十 (THẬP). 千 có thêm nét phẩy trên"
+            },
+            {
+              "id": "2-KC-8",
+              "kind": "choice",
+              "prompt": "[[《よじ|yoji》]]《に|ni》 《{終|お}わります|owarimasu》。",
+              "choices": [
+                "西時",
+                "匹時",
+                "四時",
+                "円時"
+              ],
+              "correctIndex": 2,
+              "note": "四 (TỨ). 西 là \"phía tây\""
+            },
+            {
+              "id": "2-KC-9",
+              "kind": "choice",
+              "prompt": "《これ|kore》《は|wa》 [[《ひゃくえん|hyakuen》]]《です|desu》。",
+              "choices": [
+                "白円",
+                "百円",
+                "自円",
+                "目円"
+              ],
+              "correctIndex": 1,
+              "note": "百 (BÁCH) = 一 + 白"
+            },
+            {
+              "id": "2-KC-10",
+              "kind": "choice",
+              "prompt": "[[《せんえん|sen'en》]]《の|no》 《{傘|かさ}|kasa》《です|desu》。",
+              "choices": [
+                "干円",
+                "十円",
+                "千円",
+                "牛円"
+              ],
+              "correctIndex": 2,
+              "note": "千 (THIÊN): nét trên là nét phẩy. 干 nét trên nằm ngang"
+            },
+            {
+              "id": "2-KC-11",
+              "kind": "choice",
+              "prompt": "《この|kono》 《カメラ|kamera》《は|wa》 3[[《まん|man》]]《{円|えん}|en》《です|desu》。",
+              "choices": [
+                "方",
+                "万",
+                "刀",
+                "力"
+              ],
+              "correctIndex": 1,
+              "note": "万 (VẠN). 方 có thêm nét chấm trên"
+            },
+            {
+              "id": "2-KC-12",
+              "kind": "choice",
+              "prompt": "500[[《えん|en》]]《です|desu》。",
+              "choices": [
+                "内",
+                "同",
+                "円",
+                "用"
+              ],
+              "correctIndex": 2,
+              "note": "円 (VIÊN): yên, tròn"
+            },
+            {
+              "id": "2-KC-13",
+              "kind": "choice",
+              "prompt": "[[《め|me》]]《が|ga》 《{痛|いた}い|itai》《です|desu》。",
+              "choices": [
+                "日",
+                "目",
+                "自",
+                "貝"
+              ],
+              "correctIndex": 1,
+              "note": "目 (MỤC): hai nét ngang bên trong. 日 chỉ có một"
+            },
+            {
+              "id": "2-KC-14",
+              "kind": "choice",
+              "prompt": "[[《くち|kuchi》]]《を|o》 《{開|あ}けて|akete》 《ください|kudasai》。",
+              "choices": [
+                "回",
+                "日",
+                "口",
+                "田"
+              ],
+              "correctIndex": 2,
+              "note": "口 (KHẨU)"
             }
           ]
         }

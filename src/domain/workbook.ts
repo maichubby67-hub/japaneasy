@@ -32,6 +32,8 @@ export const BlankSchema = z.object({
   required: z.array(z.string().min(1)).optional(),
   /** Model answer for contains-blanks, shown after submitting. */
   model: z.string().optional(),
+  /** The key in furigana notation, when it has readings to show. Never used for grading. */
+  keyText: z.string().optional(),
   /** Symbol shown before a standalone box, e.g. "→" or "……". */
   prefix: z.string().optional(),
 });
@@ -249,7 +251,12 @@ export function lessonScore(partScores: readonly number[]): number {
   return Math.round(partScores.reduce((a, b) => a + b, 0) / partScores.length);
 }
 
-/** The key as shown on the results screen. */
+/** The key as shown on the results screen, in furigana notation. */
+export function blankKeyLabel(blank: Blank): string {
+  return blank.keyText ?? blankKeyText(blank);
+}
+
+/** The key as a student would type it. */
 export function blankKeyText(blank: Blank): string {
   return blank.mode === "contains" ? (blank.model ?? blank.required?.join(" … ") ?? "") : blank.keys[0];
 }
@@ -288,7 +295,7 @@ export function wrongBoxes(
     itemBlanks(item).forEach((blank, b) => {
       if (isBlankCorrect(blank, given[b])) return;
       const text = (given[b] ?? "").trim();
-      out.push({ number: i + 1, item, box: b, given: text || null, key: blankKeyText(blank) });
+      out.push({ number: i + 1, item, box: b, given: text || null, key: blankKeyLabel(blank) });
     });
   });
   return out;
@@ -375,7 +382,7 @@ export function buildGroupResult(
 
 /** Feedback for one box after submitting. */
 export function boxFeedback(blank: Blank, given: string | undefined) {
-  return { correct: isBlankCorrect(blank, given), key: blankKeyText(blank) };
+  return { correct: isBlankCorrect(blank, given), key: blankKeyLabel(blank) };
 }
 
 const INLINE_MARKER = /＿+|（[\s　]*）/gu;

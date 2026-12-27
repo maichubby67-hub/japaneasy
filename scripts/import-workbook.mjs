@@ -2,16 +2,16 @@
 // Convert the teacher's homework JSON (furigana as HTML <ruby>) into a
 // workbook data file for /de-thi (furigana as plain notation, see
 // src/domain/furigana.ts). Sentence answers get reading-aware patterns built
-// with kuromoji, so a student may type each word in kanji or in kana.
+// with kuromoji, so a student may type each word in kanji or in kana. Missing
+// furigana, and romaji for the first lessons, come from annotate-workbook.mjs.
 // Check readings in the output by hand: the source files have had wrong
 // furigana before (e.g. 時 read as とき).
 //
 // Usage: node scripts/import-workbook.mjs <input.json> <output.json>
 import { readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import path from "node:path";
-import kuromoji from "kuromoji";
 import { toHiragana } from "wanakana";
+import { annotateWorkbook } from "./annotate-workbook.mjs";
+import { tokenizer, tokenPieces } from "./japanese.mjs";
 
 const [input, output] = process.argv.slice(2);
 if (!input || !output) {
@@ -20,8 +20,6 @@ if (!input || !output) {
 }
 
 const src = JSON.parse(readFileSync(input, "utf8"));
-const require = createRequire(import.meta.url);
-const dicPath = path.join(path.dirname(require.resolve("kuromoji/package.json")), "dict");
 
 const RUBY = /<ruby>([^<]*)<rt>([^<]*)<\/rt><\/ruby>/g;
 
@@ -68,27 +66,7 @@ function collectRuby(node, dict) {
   return dict;
 }
 
-const tokenizer = await new Promise((resolve, reject) =>
-  kuromoji.builder({ dicPath }).build((err, t) => (err ? reject(err) : resolve(t))),
-);
 const rubyDict = collectRuby(src, new Map());
-
-const KANJI = /[\u4e00-\u9fff々]/u;
-const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Split one token into kana text and kanji pieces with their readings. */
-function tokenPieces(surface, reading) {
-  const parts = surface.split(/([\u4e00-\u9fff々]+)/u).filter(Boolean);
-  if (!parts.some((x) => KANJI.test(x))) return [{ text: surface }];
-  const re = new RegExp(
-    `^${parts.map((x) => (KANJI.test(x) ? "(.+?)" : escape(toHiragana(x)))).join("")}$`,
-    "u",
-  );
-  const m = reading && re.exec(reading);
-  if (!m) return [{ text: surface, readings: reading ? [reading] : [] }];
-  let g = 1;
-  return parts.map((x) => (KANJI.test(x) ? { text: x, readings: [m[g++]] } : { text: x }));
-}
 
 function withKnownReadings(piece) {
   if (!piece.readings) return piece;
@@ -174,6 +152,6 @@ const parts = Object.entries(src.parts).map(([id, title]) => ({
   groups: src.exercises.filter((e) => e.part === id).map(group),
 }));
 
-const workbook = { id: `bai-${src.lesson}`, lesson: src.lesson, title: `Bài ${src.lesson}`, parts };
+const workbook = annotateWorkbook({ id: `bai-${src.lesson}`, lesson: src.lesson, title: `Bài ${src.lesson}`, parts });
 writeFileSync(output, `${JSON.stringify(workbook, null, 2)}\n`);
 console.log(`Wrote ${output}: ${parts.map((p) => `${p.id}=${p.groups.length}`).join(", ")}`);

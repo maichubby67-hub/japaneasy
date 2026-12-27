@@ -15,6 +15,7 @@ import {
   type WorkbookGroup,
   type WorkbookItem,
 } from "@/domain/workbook";
+import { plainText } from "@/domain/furigana";
 import { withBasePath } from "@/lib/base-path";
 import { JaText } from "./JaText";
 
@@ -97,9 +98,20 @@ function BlankInput({
   );
 }
 
-function KeyLine({ blank, value, label }: { blank: Blank; value: string; label?: string }) {
+function KeyLine({
+  blank,
+  value,
+  label,
+  isKey = false,
+}: {
+  blank: Blank;
+  value: string;
+  label?: string;
+  /** The box holds the key: repeat it below when it has readings to show. */
+  isKey?: boolean;
+}) {
   const { correct, key } = boxFeedback(blank, value);
-  if (correct) return null;
+  if (correct && !(isKey && blank.keyText)) return null;
   return (
     <p className="text-base text-sage">
       <span className="font-bold">{label ?? EXAM.keyIs}</span> <JaText text={key} />
@@ -111,7 +123,10 @@ function Note({ item, locked }: { item: WorkbookItem; locked: boolean }) {
   if (!locked || !("note" in item) || !item.note) return null;
   return (
     <p className="text-base text-muted">
-      <span className="font-bold">{EXAM.explanation}</span> {item.note}
+      <span className="font-bold">{EXAM.explanation}</span> <JaText
+        text={item.note}
+        mixed
+      />
     </p>
   );
 }
@@ -121,6 +136,7 @@ export function ItemCard({
   number,
   answer,
   locked,
+  isKey = false,
   tally,
   onAnswer,
 }: {
@@ -128,6 +144,8 @@ export function ItemCard({
   number: number;
   answer: WorkbookAnswer | undefined;
   locked: boolean;
+  /** Live class: the answer shown is the key itself. */
+  isKey?: boolean;
   /** Live class: how many students picked each choice. */
   tally?: readonly number[] | null;
   onAnswer: (a: WorkbookAnswer) => void;
@@ -139,7 +157,7 @@ export function ItemCard({
           <span className="shrink-0 text-muted">{number}.</span>
           <JaText text={item.prompt} />
         </p>
-        <div className={`grid gap-2 ${item.choices.some((c) => c.length > LONG_CHOICE_LENGTH) ? "" : "@md:grid-cols-2 @3xl:grid-cols-4"}`}>
+        <div className={`grid gap-2 ${item.choices.some((c) => plainText(c).length > LONG_CHOICE_LENGTH) ? "" : "@md:grid-cols-2 @3xl:grid-cols-4"}`}>
           {item.choices.map((c, i) => {
             const picked = answer === i;
             const tone = locked
@@ -225,7 +243,7 @@ export function ItemCard({
                     lang="ja"
                     className="shrink-0 text-muted"
                   >
-                    {blank.prefix}
+                    <JaText text={blank.prefix} />
                   </span>
                 )}
                 <BlankInput
@@ -242,6 +260,7 @@ export function ItemCard({
                 <KeyLine
                   blank={blank}
                   value={values[i]}
+                  isKey={isKey}
                 />
               )}
             </div>
@@ -255,6 +274,7 @@ export function ItemCard({
               key={i}
               blank={blank}
               value={values[i]}
+              isKey={isKey}
               label={multi ? EXAM.boxKey(i + 1) : undefined}
             />
           ))}
@@ -273,8 +293,9 @@ export function ConjugationTable({
   numberOf,
   answers,
   locked,
+  isKey = false,
   onAnswer,
-}: Pick<GroupViewProps, "group" | "numberOf" | "answers" | "locked" | "onAnswer">) {
+}: Pick<GroupViewProps, "group" | "numberOf" | "answers" | "locked" | "onAnswer"> & { isKey?: boolean }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-separate border-spacing-x-2 border-spacing-y-1 text-lg">
@@ -288,7 +309,7 @@ export function ConjugationTable({
                   lang="ja"
                   className="text-left text-base font-bold text-muted"
                 >
-                  {c}
+                  <JaText text={c} />
                 </th>
               ))}
             </tr>
@@ -339,6 +360,7 @@ export function ConjugationTable({
                         <KeyLine
                           blank={cell.blank}
                           value={values[i]}
+                          isKey={isKey}
                         />
                       )}
                     </td>
@@ -419,7 +441,14 @@ export function WorkbookGroupView(props: GroupViewProps) {
     >
       <header className="space-y-3 border-b border-[color:var(--line)] bg-[color:var(--petal)]/40 p-4 md:p-5">
         <h2 className="font-head text-fluid-h2">{group.title}</h2>
-        {group.instruction && <p>{group.instruction}</p>}
+        {group.instruction && (
+          <p>
+            <JaText
+              text={group.instruction}
+              mixed
+            />
+          </p>
+        )}
         <ExerciseContext group={group} />
       </header>
 
