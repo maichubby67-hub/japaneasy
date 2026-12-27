@@ -24,7 +24,7 @@ export interface Exam {
   questions: Question[];
 }
 
-/** Username typed on the login screen: trimmed, length-limited, no password. */
+/** Username older versions asked for, before the class login. */
 export const UsernameSchema = z
   .string()
   .trim()
@@ -44,7 +44,8 @@ const AnswerSchema = z.union([
  * Apps Script that emails the teacher and appends a row to the Sheet.
  */
 export const ExamResultSchema = z.object({
-  username: UsernameSchema,
+  /** Whose result it is: the profile id (a typed username in older versions). */
+  username: z.string().min(1),
   examId: z.string().min(1),
   answers: z.record(z.string(), AnswerSchema),
   /** Number of correct answers (open workbook questions are not counted). */
@@ -157,6 +158,11 @@ export function parseStoredResults(raw: string | null): ExamResult[] {
     const parsed = ExamResultSchema.safeParse(item);
     return parsed.success ? [parsed.data] : [];
   });
+}
+
+/** Hand the results kept under one name to another; everyone else's stay as they are. */
+export function reassignResults(results: readonly ExamResult[], from: string, to: string): ExamResult[] {
+  return results.map((r) => (r.username === from ? { ...r, username: to } : r));
 }
 
 /** Parse the stored username; null if missing or invalid. */

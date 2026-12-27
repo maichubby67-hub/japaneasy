@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { CheckCircle2, RotateCcw, Send, XCircle } from "lucide-react";
 import { LONG_CHOICE_LENGTH } from "@/constants/app";
@@ -16,7 +17,7 @@ import {
   type WorkbookItem,
 } from "@/domain/workbook";
 import { plainText } from "@/domain/furigana";
-import { withBasePath } from "@/lib/base-path";
+import { workbookImageQuery } from "@/lib/workbooks";
 import { JaText } from "./JaText";
 
 export interface GroupViewProps {
@@ -375,18 +376,39 @@ export function ConjugationTable({
   );
 }
 
+/** A textbook picture from private storage; its place is kept while the link loads. */
+function ExerciseImage({ image, alt }: { image: NonNullable<WorkbookGroup["images"]>[number]; alt: string }) {
+  const { data: url } = useQuery(workbookImageQuery(image.src));
+  const className = "h-auto w-full max-w-5xl rounded-xl border border-[color:var(--line)]";
+  if (!url) {
+    return (
+      <div
+        className={className}
+        style={{ aspectRatio: `${image.width} / ${image.height}` }}
+      />
+    );
+  }
+  return (
+    <Image
+      src={url}
+      width={image.width}
+      height={image.height}
+      alt={alt}
+      unoptimized
+      className={className}
+    />
+  );
+}
+
 /** What a question needs from its exercise: pictures, examples and the word box. */
 export function ExerciseContext({ group }: { group: WorkbookGroup }) {
   return (
     <>
       {group.images?.map((img, i) => (
-        <Image
+        <ExerciseImage
           key={img.src}
-          src={withBasePath(img.src)}
-          width={img.width}
-          height={img.height}
+          image={img}
           alt={EXAM.exerciseImage(i + 1)}
-          className="h-auto w-full max-w-5xl rounded-xl border border-[color:var(--line)]"
         />
       ))}
       {(group.examples || group.wordBox) && (

@@ -32,11 +32,12 @@ import {
   type LiveTeacherState,
 } from "@/domain/live-class";
 import { groupResultId, mainClasses, WorkbookGroupSchema } from "@/domain/workbook";
-import { freezeExercises, groupBank } from "@/lib/exercise-bank";
+import { freezeExercises, groupBank, workbookIdsOf } from "@/lib/exercise-bank";
 import { rowToQuestion } from "@/lib/questions";
 import type { Json } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
 import { callFunction } from "@/lib/supabase/functions";
+import { loadWorkbookOutlines, loadWorkbooks } from "./workbooks";
 import { useLiveChannel } from "./live-channel";
 
 const OPEN_STATUSES = ["waiting", "active", "paused"] as const;
@@ -47,9 +48,9 @@ const SINGLE_PREFIX = "question:";
 
 export async function loadLiveSetup(today: IsoDate) {
   const supabase = getSupabase();
-  const [{ WORKBOOKS }, { data: singles }, { data: allClasses }, { data: sessions }, { data: open }] =
+  const [outlines, { data: singles }, { data: allClasses }, { data: sessions }, { data: open }] =
     await Promise.all([
-      import("@/data/workbooks"),
+      loadWorkbookOutlines(),
       supabase
         .from("questions")
         .select("id, lesson, prompt")
@@ -72,7 +73,7 @@ export async function loadLiveSetup(today: IsoDate) {
     title: BANK.singleQuestions,
     exercises: own.map((q) => ({ id: `${SINGLE_PREFIX}${q.id}`, title: q.prompt, questions: 1 })),
   }));
-  const workbookParts = groupBank(WORKBOOKS, []).flatMap(({ lesson, parts }): ExercisePart[] =>
+  const workbookParts = groupBank(outlines, []).flatMap(({ lesson, parts }): ExercisePart[] =>
     parts.map((p) => ({ ...p, lesson })),
   );
   return {
@@ -91,11 +92,12 @@ export async function loadLiveSetup(today: IsoDate) {
 
 async function loadContents(refs: readonly string[]): Promise<LiveContent[]> {
   const singleIds = refs.filter((r) => r.startsWith(SINGLE_PREFIX)).map((r) => r.slice(SINGLE_PREFIX.length));
-  const { WORKBOOKS } = await import("@/data/workbooks");
-  const groups = WORKBOOKS.flatMap((w) =>
+  const exerciseRefs = refs.filter((r) => !r.startsWith(SINGLE_PREFIX));
+  const workbooks = await loadWorkbooks(workbookIdsOf(exerciseRefs));
+  const groups = workbooks.flatMap((w) =>
     w.parts.flatMap((p) => p.groups.filter((g) => refs.includes(groupResultId(w, p, g)))),
   );
-  const questions = await freezeExercises(refs.filter((r) => !r.startsWith(SINGLE_PREFIX)));
+  const questions = await freezeExercises(exerciseRefs);
   // Both lists are in textbook order, so the n-th exercise belongs to the n-th group.
   const exercises = [...Map.groupBy(questions, (q) => q.exerciseId).values()].flatMap((own, i) =>
     own.map((q): LiveContent => ({ ...groups[i], items: [{ ...q.item, id: q.id }] })),

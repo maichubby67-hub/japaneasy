@@ -85,7 +85,7 @@ export const WorkbookGroupSchema = z.object({
   wordBox: z.array(z.object({ text: JaText, used: z.boolean() })).optional(),
   /** Column headers of a conjugation table. */
   columns: z.array(z.string()).optional(),
-  /** Textbook pictures for the exercise, served from /public. */
+  /** Textbook pictures for the exercise: "/workbooks/<path in WORKBOOK_IMAGE_BUCKET>". */
   images: z
     .array(
       z.object({
@@ -301,13 +301,46 @@ export function wrongBoxes(
   return out;
 }
 
+/** A lesson without its questions and answers: enough for lists, progress and picking homework. */
+export const WorkbookOutlineSchema = WorkbookSchema.pick({ id: true, lesson: true, title: true }).extend({
+  parts: z.array(
+    WorkbookPartSchema.pick({ id: true, title: true }).extend({
+      groups: z.array(
+        WorkbookGroupSchema.pick({ id: true, title: true }).extend({ questions: z.number().int().positive() }),
+      ),
+    }),
+  ),
+});
+export type WorkbookOutline = z.infer<typeof WorkbookOutlineSchema>;
+
+export function workbookOutline({ id, lesson, title, parts }: Workbook): WorkbookOutline {
+  return {
+    id,
+    lesson,
+    title,
+    parts: parts.map((part) => ({
+      id: part.id,
+      title: part.title,
+      groups: part.groups.map((group) => ({ id: group.id, title: group.title, questions: group.items.length })),
+    })),
+  };
+}
+
+interface HasId {
+  id: string;
+}
+/** What progress needs to know; whole workbooks and outlines both fit. */
+interface PartShape extends HasId {
+  groups: readonly HasId[];
+}
+
 /** Result id for one part, stored as ExamResult.examId: "bai-26/rb". */
-export function partResultId(workbook: Workbook, part: WorkbookPart): string {
+export function partResultId(workbook: HasId, part: HasId): string {
   return `${workbook.id}/${part.id}`;
 }
 
 /** Result id for one exercise: "bai-26/rb/26-RB1". Exercises are submitted one by one. */
-export function groupResultId(workbook: Workbook, part: WorkbookPart, group: WorkbookGroup): string {
+export function groupResultId(workbook: HasId, part: HasId, group: HasId): string {
   return `${partResultId(workbook, part)}/${group.id}`;
 }
 
@@ -332,8 +365,8 @@ export interface Progress {
 
 /** Progress of one part from the latest result of each exercise. */
 export function partProgress(
-  workbook: Workbook,
-  part: WorkbookPart,
+  workbook: HasId,
+  part: PartShape,
   latest: (resultId: string) => WorkbookGrade | undefined,
 ): Progress {
   const grades = part.groups.map((g) => latest(groupResultId(workbook, part, g)));
@@ -348,7 +381,7 @@ export function partProgress(
 
 /** Lesson progress: exercises submitted, and the lesson score once all are done. */
 export function lessonProgress(
-  workbook: Workbook,
+  workbook: HasId & { parts: readonly PartShape[] },
   latest: (resultId: string) => WorkbookGrade | undefined,
 ): { submitted: number; total: number; score: number | null } {
   const parts = workbook.parts.map((p) => partProgress(workbook, p, latest));
@@ -466,6 +499,6 @@ export function mainClasses<T extends { level: string }>(oldestFirst: readonly T
 }
 
 /** Workbooks whose lesson falls in a level's range. */
-export function workbooksForLevel(workbooks: readonly Workbook[], level: JlptLevel): Workbook[] {
+export function workbooksForLevel<T extends { lesson: number }>(workbooks: readonly T[], level: JlptLevel): T[] {
   return workbooks.filter((w) => w.lesson >= level.first && w.lesson <= level.last);
 }

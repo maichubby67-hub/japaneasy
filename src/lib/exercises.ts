@@ -1,4 +1,4 @@
-// Turns the lesson homework in src/data/workbooks into exercise-bank rows, so
+// Turns the lesson homework in private lesson files (table workbooks) into exercise-bank rows, so
 // homework and the live classroom share one set of questions.
 import { WORKBOOK_SESSION_ONE_PARTS, WORKBOOK_KANJI_PART } from "@/constants/app";
 import {

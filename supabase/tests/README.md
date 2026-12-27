@@ -13,3 +13,5 @@ Run the migrations and permission checks on a throwaway local Postgres, never on
 9. `pins_rls.sql` (private codes: who reads them, limit on wrong guesses, avatars)
 10. `20261230000000_live_classroom_realtime.sql`
 11. `live_rls.sql` (live class: who runs it, listens and answers; repeated and late requests)
+12. `20261231000000_private_workbooks.sql`
+13. `workbooks_rls.sql` (lesson homework and its pictures: class members read, only the admin changes)

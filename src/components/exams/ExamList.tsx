@@ -1,13 +1,15 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { BookOpen, CheckCircle2, FileText } from "lucide-react";
 import Link from "next/link";
 import { EXAM } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { EXAMS } from "@/data/exams";
-import { WORKBOOKS } from "@/data/workbooks";
-import { latestResult } from "@/domain/exams";
-import { JLPT_LEVELS, lessonProgress, workbooksForLevel, type Workbook } from "@/domain/workbook";
+import { latestResult, type ExamResult } from "@/domain/exams";
+import { JLPT_LEVELS, lessonProgress, workbooksForLevel, type WorkbookOutline } from "@/domain/workbook";
+import { workbookOutlinesQuery } from "@/lib/workbooks";
+import { Loading } from "../lms/Loading";
 import { Ribbon } from "../Ribbon";
 import { ExamGate } from "./ExamGate";
 import { ProgressBar } from "./ProgressBar";
@@ -16,7 +18,7 @@ function WorkbookCard({
   workbook: wb,
   lesson,
 }: {
-  workbook: Workbook;
+  workbook: WorkbookOutline;
   lesson: ReturnType<typeof lessonProgress>;
 }) {
   return (
@@ -45,87 +47,89 @@ function WorkbookCard({
   );
 }
 
-export function ExamList() {
+function Lists({ username, results }: { username: string; results: ExamResult[] }) {
+  const { data: workbooks } = useQuery(workbookOutlinesQuery);
+  if (!workbooks) return <Loading />;
   return (
-    <ExamGate>
-      {({ username, results }) => (
-        <>
-          <section>
-            <Ribbon n={1}>{EXAM.workbooksTitle}</Ribbon>
-            <p className="mb-4">{EXAM.workbooksIntro}</p>
-            {JLPT_LEVELS.map((level) => {
-              const books = workbooksForLevel(WORKBOOKS, level);
-              return (
-                <div
-                  key={level.level}
-                  className="mb-6 space-y-3"
-                >
-                  <h3 className="font-head text-xl font-bold">
-                    {EXAM.levelTitle(level.level, level.first, level.last)}
-                  </h3>
-                  {books.length === 0 ? (
-                    <p className="text-muted">{EXAM.noWorkbooksYet}</p>
-                  ) : (
-                    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                      {books.map((wb) => (
-                        <WorkbookCard
-                          key={wb.id}
-                          workbook={wb}
-                          lesson={lessonProgress(wb, (id) => latestResult(results, username, id))}
+    <>
+      <section>
+        <Ribbon n={1}>{EXAM.workbooksTitle}</Ribbon>
+        <p className="mb-4">{EXAM.workbooksIntro}</p>
+        {JLPT_LEVELS.map((level) => {
+          const books = workbooksForLevel(workbooks, level);
+          return (
+            <div
+              key={level.level}
+              className="mb-6 space-y-3"
+            >
+              <h3 className="font-head text-xl font-bold">
+                {EXAM.levelTitle(level.level, level.first, level.last)}
+              </h3>
+              {books.length === 0 ? (
+                <p className="text-muted">{EXAM.noWorkbooksYet}</p>
+              ) : (
+                <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {books.map((wb) => (
+                    <WorkbookCard
+                      key={wb.id}
+                      workbook={wb}
+                      lesson={lessonProgress(wb, (id) => latestResult(results, username, id))}
+                    />
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </section>
+      <section>
+        <Ribbon n={2}>{EXAM.examsTitle}</Ribbon>
+        <p className="mb-4">{EXAM.listIntro}</p>
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {EXAMS.map((exam) => {
+            const last = latestResult(results, username, exam.id);
+            return (
+              <li
+                key={exam.id}
+                className="sticker flex items-center justify-between gap-3 p-5"
+              >
+                <div className="min-w-0">
+                  <h2 className="flex items-center gap-2 font-head text-2xl font-bold">
+                    <FileText aria-hidden />
+                    {exam.title}
+                  </h2>
+                  <p className="text-sm font-bold opacity-80">
+                    {EXAM.questionCount(exam.questions.length)}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1 text-sm">
+                    {last ? (
+                      <>
+                        <CheckCircle2
+                          aria-hidden
+                          size={16}
                         />
-                      ))}
-                    </ul>
+                        {EXAM.lastScore(last.score, last.maxScore)}
+    </>
+                  ) : (
+                    EXAM.notTaken
                   )}
-                </div>
-              );
-            })}
-          </section>
-          <section>
-            <Ribbon n={2}>{EXAM.examsTitle}</Ribbon>
-            <p className="mb-4">{EXAM.listIntro}</p>
-            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {EXAMS.map((exam) => {
-                const last = latestResult(results, username, exam.id);
-                return (
-                  <li
-                    key={exam.id}
-                    className="sticker flex items-center justify-between gap-3 p-5"
-                  >
-                    <div className="min-w-0">
-                      <h2 className="flex items-center gap-2 font-head text-2xl font-bold">
-                        <FileText aria-hidden />
-                        {exam.title}
-                      </h2>
-                      <p className="text-sm font-bold opacity-80">
-                        {EXAM.questionCount(exam.questions.length)}
-                      </p>
-                      <p className="mt-1 flex items-center gap-1 text-sm">
-                        {last ? (
-                          <>
-                            <CheckCircle2
-                              aria-hidden
-                              size={16}
-                            />
-                            {EXAM.lastScore(last.score, last.maxScore)}
-        </>
-                      ) : (
-                        EXAM.notTaken
-                      )}
-                    </p>
-                  </div>
-                  <Link
-                    href={ROUTES.exam(exam.id)}
-                    className={`pill shrink-0 ${last ? "bg-surface" : "bg-primary"}`}
-                  >
-                    {last ? EXAM.retake : EXAM.start}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-        </>
-      )}
-    </ExamGate>
+                </p>
+              </div>
+              <Link
+                href={ROUTES.exam(exam.id)}
+                className={`pill shrink-0 ${last ? "bg-surface" : "bg-primary"}`}
+              >
+                {last ? EXAM.retake : EXAM.start}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+    </>
   );
+}
+
+export function ExamList() {
+  return <ExamGate>{(state) => <Lists {...state} />}</ExamGate>;
 }

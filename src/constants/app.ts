@@ -37,6 +37,8 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 
 /** Workbook parts practised after session 1 (grammar + kanji); the rest belong to session 2. */
 export const WORKBOOK_KANJI_PART = "kj";
+/** Romaji below the text helps beginners up to this lesson (the teacher's rule). */
+export const LAST_ROMAJI_LESSON = 8;
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
 // Progress by teaching session
@@ -86,6 +88,13 @@ export const LIVE_ANSWER_MAX_LENGTH = 300;
 export const PDF_MAX_MB = 30;
 export const BYTES_PER_MB = 1024 * 1024;
 export const PDF_BUCKET = "pdf-imports";
+/** Private storage of the textbook pictures used in lesson homework. */
+export const WORKBOOK_IMAGE_BUCKET = "workbook-images";
+/** Start of every picture path inside a workbook file; the rest is the path in the bucket. */
+export const WORKBOOK_IMAGE_PREFIX = "/workbooks/";
+/** How long an opened picture link works, and how long the page keeps using it. */
+export const WORKBOOK_IMAGE_LINK_SECONDS = 6 * 60 * 60;
+export const WORKBOOK_IMAGE_STALE_MS = 5 * 60 * 60 * 1000;
 /** Below this many text characters per page, a PDF is treated as a scan. */
 export const MIN_TEXT_CHARS_PER_PAGE = 40;
 /** How long the AI service may use the signed link to the uploaded PDF. */
@@ -96,7 +105,7 @@ export const AI_EXTRACTION_MAX_TOKENS = 32000;
 export const OTP_MIN_DIGITS = 6;
 export const OTP_MAX_DIGITS = 10;
 
-// V1 exams (backend-free: answer keys bundled, graded in the browser)
+// Practice exams (answer keys bundled, graded in the browser)
 export const USERNAME_MIN_LENGTH = 2;
 export const USERNAME_MAX_LENGTH = 30;
 /** Final exam score is shown on the Vietnamese 10-point scale. */
@@ -113,6 +122,7 @@ export const EXAM_STORAGE_KEYS = {
   /** Palette of the teacher pages on this device (one of PALETTES). */
   teacherPalette: "japaneasy.v1.palette.teacher",
 } as const;
+
 /** Palettes to choose from on every page; CSS lives under data-theme="hoa-<id>". */
 export const PALETTES = ["cottage", "sakura", "blossom", "gingham", "vine", "meadow", "dots", "slate", "mono"] as const;
 export type Palette = (typeof PALETTES)[number];

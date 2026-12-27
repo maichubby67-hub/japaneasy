@@ -16,21 +16,17 @@ import {
   type WorkbookPart,
 } from "@/domain/workbook";
 import { clearDraft, loadDraft, saveDraft, saveResult } from "@/lib/exam-store";
-import { ExamGate } from "./ExamGate";
 import { ExerciseAside } from "./ExerciseAside";
 import { WorkbookGroupView } from "./WorkbookGroupView";
 
 interface Props {
   workbook: Workbook;
   part: WorkbookPart;
+  username: string;
+  results: ExamResult[];
 }
 
-function Runner({
-  workbook,
-  part,
-  username,
-  results,
-}: Props & { username: string; results: ExamResult[] }) {
+export function WorkbookPartRunner({ workbook, part, username, results }: Props) {
   const draftId = partResultId(workbook, part);
   // Rendered only in the browser (behind ExamGate), so localStorage is available.
   const [answers, setAnswers] = useState<Record<string, WorkbookAnswer>>(() =>
@@ -103,21 +99,5 @@ function Runner({
         })}
       </div>
     </div>
-  );
-}
-
-export function WorkbookPartRunner({ workbook, part }: Props) {
-  return (
-    <ExamGate>
-      {({ username, results }) => (
-        <Runner
-          key={`${workbook.id}/${part.id}:${username}`}
-          workbook={workbook}
-          part={part}
-          username={username}
-          results={results}
-        />
-      )}
-    </ExamGate>
   );
 }

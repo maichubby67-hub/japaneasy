@@ -5,6 +5,7 @@ import {
   ExamResultSchema,
   latestResult,
   parseStoredResults,
+  reassignResults,
   parseStoredUsername,
   scoreOnScale,
   validateExam,
@@ -101,5 +102,13 @@ describe("validateExam", () => {
     };
     expect(validateExam(bad)).toHaveLength(3);
     expect(validateExam(EXAM)).toEqual([]);
+  });
+});
+
+describe("reassignResults", () => {
+  it("moves one name's results and leaves the others alone", () => {
+    const own = { username: "lan", examId: "de-1", answers: {}, score: 1, maxScore: 2, submittedAt: "2026-12-18T10:00:00.000Z" };
+    const other = { ...own, username: "minh" };
+    expect(reassignResults([own, other], "lan", "profile-1")).toEqual([{ ...own, username: "profile-1" }, other]);
   });
 });

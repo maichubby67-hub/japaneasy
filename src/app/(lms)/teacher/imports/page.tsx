@@ -2,13 +2,14 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { LMS } from "@/constants/labels.vi";
+import { BANK, LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { Loading } from "@/components/lms/Loading";
 import { Ribbon } from "@/components/Ribbon";
 import { formatDateTime } from "@/lib/format";
 import { getSupabase } from "@/lib/supabase/client";
 import { UploadForm } from "./UploadForm";
+import { WorkbookUpload } from "./WorkbookUpload";
 
 const TEMPLATE_EXAMPLE = `Bài 27
 1. 日本語が＿＿＿。
@@ -34,7 +35,11 @@ export default function ImportsPage() {
   return (
     <>
       <section className="sticker space-y-4 p-6">
-        <Ribbon n={1}>{LMS.importsTitle}</Ribbon>
+        <Ribbon n={1}>{BANK.uploadTitle}</Ribbon>
+        <WorkbookUpload />
+      </section>
+      <section className="sticker space-y-4 p-6">
+        <Ribbon n={2}>{LMS.importsTitle}</Ribbon>
         <UploadForm />
         <details>
           <summary className="cursor-pointer font-bold">{LMS.importTemplateTitle}</summary>
@@ -44,7 +49,7 @@ export default function ImportsPage() {
         </details>
       </section>
       <section className="sticker space-y-3 p-6">
-        <Ribbon n={2}>{LMS.reviewTitle}</Ribbon>
+        <Ribbon n={3}>{LMS.reviewTitle}</Ribbon>
         {imports.length === 0 && <p>{LMS.importsEmpty}</p>}
         <ul className="space-y-2">
           {imports.map((imp) => (

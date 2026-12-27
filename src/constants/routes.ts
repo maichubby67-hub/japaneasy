@@ -7,7 +7,7 @@ export const ID_PARAM = "id";
 /** Query parameter naming the lesson a page opens on. */
 export const LESSON_PARAM = "bai";
 
-/** Query parameter naming the workbook part a homework form starts with, e.g. "bai-26/rb". */
+/** Query parameter naming a workbook part: "rb" beside the lesson's id, "bai-26/rb" on the homework form. */
 export const PART_PARAM = "phan";
 
 const withId = (path: string, id: string) => `${path}?${ID_PARAM}=${encodeURIComponent(id)}`;
@@ -51,6 +51,7 @@ export const ROUTES = {
   homeworkItem: (id: string) => withId("/homework/item", id),
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,
-  workbook: (id: string) => `/de-thi/bai-tap/${id}`,
-  workbookPart: (id: string, partId: string) => `/de-thi/bai-tap/${id}/${partId}`,
+  workbook: (id: string) => withId("/de-thi/bai-tap", id),
+  workbookPart: (id: string, partId: string) =>
+    `${withId("/de-thi/bai-tap", id)}&${PART_PARAM}=${encodeURIComponent(partId)}`,
 } as const;

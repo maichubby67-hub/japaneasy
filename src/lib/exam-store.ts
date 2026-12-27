@@ -5,12 +5,14 @@ import { EXAM_STORAGE_KEYS } from "@/constants/app";
 import {
   parseStoredResults,
   parseStoredUsername,
+  reassignResults,
   type ExamResult,
 } from "@/domain/exams";
 import { parseDraft, type WorkbookAnswer } from "@/domain/workbook";
 
 /** What the V1 exam flow keeps in this browser. */
 export interface ExamStoreState {
+  /** Name typed on this browser before the class login existed; gone once adopted. */
   username: string | null;
   results: ExamResult[];
 }
@@ -59,13 +61,20 @@ export function useExamStore(): ExamStoreState | null {
   return useSyncExternalStore<ExamStoreState | null>(subscribe, getSnapshot, getServerSnapshot);
 }
 
-export function signIn(username: string) {
-  localStorage.setItem(EXAM_STORAGE_KEYS.username, username);
-  notify();
-}
-
-export function signOut() {
-  localStorage.removeItem(EXAM_STORAGE_KEYS.username);
+/**
+ * The first student to sign in on this browser keeps the results and drafts
+ * saved here under the typed username of older versions.
+ */
+export function adoptUsername(username: string, profileId: string) {
+  const { username: key, results, draftPrefix } = EXAM_STORAGE_KEYS;
+  const own = parseStoredResults(localStorage.getItem(results));
+  localStorage.setItem(results, JSON.stringify(reassignResults(own, username, profileId)));
+  const from = `${draftPrefix}${username}:`;
+  for (const old of Object.keys(localStorage).filter((k) => k.startsWith(from))) {
+    localStorage.setItem(`${draftPrefix}${profileId}:${old.slice(from.length)}`, localStorage.getItem(old) ?? "");
+    localStorage.removeItem(old);
+  }
+  localStorage.removeItem(key);
   notify();
 }
 

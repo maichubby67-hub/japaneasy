@@ -110,6 +110,7 @@ Human-in-the-loop: present the plan or diff first, offer clickable approval opti
 - Fill-in answers: normalize before grading (trim, full-width/half-width, romaji to kana with `wanakana`). Each question stores a list of accepted answers; the teacher can override a grade manually.
 - Word segmentation and readings: use `kuromoji` (or a maintained equivalent). Do not hand-roll a tokenizer.
 - Copyright: do not copy textbook exercises, audio or scripts verbatim, and do not scrape third-party sites (e.g. vnjpclub). Write original questions that target the same grammar point and label them with the lesson number only.
+- Lesson homework copied from the textbooks (owner decision, 2026-12-27) is private: it lives only in the `workbooks` table and the `workbook-images` bucket, readable by class members. Never commit lesson files or their pictures; the teacher uploads a `.zip` (`bai-<n>.json`, `images/bai-<n>/`) on `/teacher/imports`. Check it first with `WORKBOOK_ZIP=<zip> npx vitest run src/lib/workbook-files.test.ts`.
 
 ## Prebuilt Audio Standard (Japanese)
 

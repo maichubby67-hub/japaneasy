@@ -331,6 +331,24 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["session_materials"]["Insert"]>;
         Relationships: [];
       };
+      workbooks: {
+        Row: {
+          id: string;
+          lesson: number;
+          outline: Json;
+          content: Json;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          lesson: number;
+          outline: Json;
+          content: Json;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["workbooks"]["Insert"]>;
+        Relationships: [];
+      };
       exercises: {
         Row: {
           id: string;

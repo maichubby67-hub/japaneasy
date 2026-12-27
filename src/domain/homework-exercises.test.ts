@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WORKBOOKS } from "@/data/workbooks";
+import { SAMPLE_WORKBOOKS } from "@/test/sample-workbooks";
 import {
   buildExercises,
   gradeExercise,
@@ -37,7 +37,7 @@ const right: WorkbookAnswers = { q1: ["あ", "え"], q2: 1 };
 
 describe("answers stay on the server until submitted", () => {
   it("removes every key, reading, model answer and note from every real question", () => {
-    for (const item of WORKBOOKS.flatMap((w) => w.parts).flatMap(partItems)) {
+    for (const item of SAMPLE_WORKBOOKS.flatMap((w) => w.parts).flatMap(partItems)) {
       const open = toPublicItem(item);
       expect(itemBlanks(open).flatMap((b) => [...b.keys, b.patterns, b.required, b.model].filter(Boolean))).toEqual([]);
       expect(itemBlanks(open)).toHaveLength(itemBlanks(item).length);

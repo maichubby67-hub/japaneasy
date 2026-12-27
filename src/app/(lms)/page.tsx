@@ -2,7 +2,6 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GraduationCap } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PaletteButton } from "@/components/exams/PaletteButton";
@@ -171,12 +170,6 @@ export default function EntryPage() {
           <GraduationCap aria-hidden />
           {EXAM.appName}
         </span>
-        <Link
-          href={ROUTES.exams}
-          className="pill bg-surface text-sm"
-        >
-          {ENTRY.exams}
-        </Link>
       </header>
       <main>{content()}</main>
       <PaletteButton />

@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { WORKBOOKS } from "@/data/workbooks";
+import { SAMPLE_WORKBOOKS } from "@/test/sample-workbooks";
 import { partItems, WorkbookItemSchema } from "@/domain/workbook";
 import { exerciseRows, workbookQuestionRows } from "./exercises";
 
-const exercises = exerciseRows(WORKBOOKS);
+const exercises = exerciseRows(SAMPLE_WORKBOOKS);
 const ids = new Map(exercises.map((e, i) => [e.source_ref ?? null, `id-${i}`]));
-const questions = workbookQuestionRows(WORKBOOKS, ids);
+const questions = workbookQuestionRows(SAMPLE_WORKBOOKS, ids);
 
 describe("workbooks to exercise bank", () => {
   it("keeps every exercise and question, each with a unique source_ref", () => {
-    const parts = WORKBOOKS.flatMap((w) => w.parts);
+    const parts = SAMPLE_WORKBOOKS.flatMap((w) => w.parts);
     expect(exercises).toHaveLength(parts.flatMap((p) => p.groups).length);
     expect(questions).toHaveLength(parts.flatMap(partItems).length);
     expect(new Set(exercises.map((e) => e.source_ref)).size).toBe(exercises.length);
@@ -32,6 +32,6 @@ describe("workbooks to exercise bank", () => {
   });
 
   it("refuses to store questions of an exercise that was not saved", () => {
-    expect(() => workbookQuestionRows(WORKBOOKS, new Map())).toThrow(/was not stored/);
+    expect(() => workbookQuestionRows(SAMPLE_WORKBOOKS, new Map())).toThrow(/was not stored/);
   });
 });

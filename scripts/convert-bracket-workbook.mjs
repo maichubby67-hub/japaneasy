@@ -2,13 +2,13 @@
 // Convert the teacher's third homework format ("Bai2_BaiTap_Minna.json":
 // furigana as 漢字[よみ], parts[].exercises[].questions[] with blanks, picture
 // panels and listening tasks) into the input format of import-workbook.mjs.
-// Exercise pictures are copied to public/workbooks/bai-<n>/.
+// Exercise pictures are copied to images/bai-<n>/ beside the output file.
 //
 // Skipped on purpose, and printed: listening tasks without answers
 // (blanks[].answer === null and not free), since they cannot be graded.
 //
 // Usage: node scripts/convert-bracket-workbook.mjs <lesson> <source.json> <out.json>
-//   then: node scripts/import-workbook.mjs <out.json> src/data/workbooks/bai-<n>.json
+//   then: node scripts/import-workbook.mjs <out.json> <folder>/bai-<n>.json
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -20,7 +20,7 @@ if (!lessonArg || !input || !output) {
 const lesson = Number(lessonArg);
 const src = JSON.parse(readFileSync(input, "utf8"));
 const srcDir = path.dirname(input);
-const publicDir = path.join("public", "workbooks", `bai-${lesson}`);
+const imageDir = path.join(path.dirname(output), "images", `bai-${lesson}`);
 
 /** Kanji (or digits) followed by [reading] → HTML ruby for the importer. */
 const BRACKET = /([\u4e00-\u9fff々]+|[0-9０-９]+)\[([^\]]+)\]/gu;
@@ -43,8 +43,8 @@ function pngSize(file) {
 function images(e) {
   return (e.images ?? []).map((name) => {
     const from = path.join(srcDir, src.images[name]);
-    mkdirSync(publicDir, { recursive: true });
-    copyFileSync(from, path.join(publicDir, `${name}.png`));
+    mkdirSync(imageDir, { recursive: true });
+    copyFileSync(from, path.join(imageDir, `${name}.png`));
     return { src: `/workbooks/bai-${lesson}/${name}.png`, ...pngSize(from) };
   });
 }
