@@ -4,17 +4,15 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { Plus, Radio } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FriendImage } from "@/components/lms/Friends";
 import { Loading } from "@/components/lms/Loading";
 import { AllStudentsPanel } from "@/components/portal/AllStudentsPanel";
 import { DeadlineList } from "@/components/portal/DeadlineList";
 import { GoogleCalendarStatus } from "@/components/portal/GoogleCalendarStatus";
 import { HomeworkPanel } from "@/components/portal/HomeworkPanel";
-import { MonthCalendar } from "@/components/portal/MonthCalendar";
 import { SessionForm } from "@/components/portal/SessionForm";
 import { SessionPanel } from "@/components/portal/SessionPanel";
 import { WeekGrid, WeekLegend, type Selection } from "@/components/portal/WeekGrid";
-import { WeekHeading } from "@/components/portal/WeekHeading";
+import { WeekPlanner } from "@/components/portal/WeekPlanner";
 import { LIVE, PORTAL } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { dayOf, weekOf } from "@/domain/calendar";
@@ -119,68 +117,56 @@ export default function TeacherHomePage() {
 
   return (
     <>
-      <section className="planner space-y-4 p-4 md:p-6">
-        <FriendImage
-          name="bunny-babies"
-          className="friend-sway absolute -left-2 -top-1 w-20 md:-left-4 md:-top-3 md:w-28"
-        />
-        <div className="flex flex-wrap items-center gap-3 pl-16 md:pl-20">
-          <WeekHeading
-            days={days}
-            today={today}
-            onShowWeekOf={showWeekOf}
+      <WeekPlanner
+        days={days}
+        today={today}
+        onShowWeekOf={showWeekOf}
+        actions={
+          <>
+            <Link
+              href={ROUTES.teacherLive}
+              className="pill bg-primary px-6 text-lg xl:ml-auto"
+            >
+              <Radio
+                aria-hidden
+                size={20}
+              />
+              {LIVE.start}
+            </Link>
+            <button
+              type="button"
+              className="pill bg-surface text-sm"
+              onClick={() => setPanel({ kind: "form", sessionId: null, day: days.includes(today) ? today : days[0] })}
+            >
+              <Plus
+                aria-hidden
+                size={16}
+              />
+              {PORTAL.addSession}
+            </button>
+          </>
+        }
+        aside={
+          <DeadlineList
+            nearest={week.nearest}
+            onOpen={(id) => setPanel({ kind: "homework", id })}
           />
-          <Link
-            href={ROUTES.teacherLive}
-            className="pill bg-primary px-6 text-lg xl:ml-auto"
-          >
-            <Radio
-              aria-hidden
-              size={20}
-            />
-            {LIVE.start}
-          </Link>
-          <button
-            type="button"
-            className="pill bg-surface text-sm"
-            onClick={() => setPanel({ kind: "form", sessionId: null, day: days.includes(today) ? today : days[0] })}
-          >
-            <Plus
-              aria-hidden
-              size={16}
-            />
-            {PORTAL.addSession}
-          </button>
-        </div>
-        <div className="grid gap-4 xl:grid-cols-[15rem_minmax(0,1fr)]">
-          <aside className="grid content-start gap-4 md:grid-cols-2 xl:grid-cols-1">
-            <MonthCalendar
-              // A new month on screen follows the week; browsing months alone does not move the week.
-              key={days[0]}
-              days={days}
-              today={today}
-              onPickWeek={showWeekOf}
-            />
-            <DeadlineList
-              nearest={week.nearest}
-              onOpen={(id) => setPanel({ kind: "homework", id })}
-            />
-          </aside>
-          <div className="flex min-w-0 flex-col gap-2">
-            <WeekGrid
-              days={days}
-              today={today}
-              week={week}
-              selection={panel?.kind === "form" ? null : panel}
-              onSelect={setPanel}
-            />
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <WeekLegend />
-              <GoogleCalendarStatus />
-            </div>
+        }
+        footer={
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <WeekLegend />
+            <GoogleCalendarStatus />
           </div>
-        </div>
-      </section>
+        }
+      >
+        <WeekGrid
+          days={days}
+          today={today}
+          week={week}
+          selection={panel?.kind === "form" ? null : panel}
+          onSelect={setPanel}
+        />
+      </WeekPlanner>
       <div
         ref={panelRef}
         className="scroll-mt-24 scroll-mb-5"

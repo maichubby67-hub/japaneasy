@@ -109,8 +109,8 @@
   outline: 3px dashed var(--ink);
   outline-offset: 1px;
 }
-/* Same breakpoint as the seven columns (Tailwind xl). */
-@media (min-width: 80rem) {
+/* Same breakpoint as the seven columns (Tailwind lg). */
+@media (min-width: 64rem) {
   .planner-day {
     min-height: 24rem;
   }

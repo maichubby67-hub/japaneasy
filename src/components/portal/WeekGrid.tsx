@@ -94,7 +94,7 @@ export function WeekBoard({
   children: (day: IsoDate) => React.ReactNode;
 }) {
   return (
-    <ol className="planner-board grid flex-1 xl:grid-cols-7">
+    <ol className="planner-board grid flex-1 lg:grid-cols-7">
       {days.map((day, i) => (
         <li
           key={day}
