@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, RotateCcw, Square, Users, WifiOff } from "lucide-react";
+import { Pause, RotateCcw, Square } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Loading } from "@/components/lms/Loading";
@@ -11,6 +11,8 @@ import { useLiveClass, useTeacherLive } from "@/lib/live-class";
 import { ClassPanel } from "./ClassPanel";
 import { LiveQuestion } from "./LiveQuestion";
 import { LiveStage } from "./LiveStage";
+import { OnlineCount } from "./OnlineCount";
+import { SelfPacedControl } from "./SelfPacedControl";
 
 const STRIP_TONE = {
   pending: "bg-surface",
@@ -22,7 +24,7 @@ const STRIP_TONE = {
 /** The teacher's control screen: the question, who has answered, and one main button. */
 export function LiveControl({ sessionId }: { sessionId: string }) {
   const { data: info } = useLiveClass(sessionId);
-  const { state, control, isListening } = useTeacherLive(sessionId);
+  const { state, control, reveal, isListening } = useTeacherLive(sessionId);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [isEnding, setIsEnding] = useState(false);
   const live = state.data;
@@ -71,6 +73,19 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
     );
   }
 
+  if (room.mode === "self_paced") {
+    return (
+      <SelfPacedControl
+        title={title}
+        info={info}
+        live={live}
+        control={control}
+        reveal={reveal}
+        isListening={isListening}
+      />
+    );
+  }
+
   const step = nextStep(live, pickedId);
   // The revealed answer stays on screen until the teacher moves on; a question picked by hand shows right away.
   const isPicked = step.action === "open" && step.questionId === pickedId;
@@ -97,19 +112,11 @@ export function LiveControl({ sessionId }: { sessionId: string }) {
       fitScreen
       status={
         <>
-          <span className="flex shrink-0 items-center gap-2 text-lg">
-            {!isListening && (
-              <WifiOff
-                aria-label={LIVE.reconnecting}
-                size={20}
-              />
-            )}
-            <Users
-              aria-hidden
-              size={20}
-            />
-            {LIVE.online(info.students.filter((s) => connected.includes(s.id)).length, info.students.length)}
-          </span>
+          <OnlineCount
+            students={info.students}
+            connected={connected}
+            isListening={isListening}
+          />
           <ol
             ref={stripRef}
             aria-label={LIVE.questionStrip}

@@ -17,7 +17,7 @@ Single Source of Truth: `INSTRUCTIONS.md` is the shared instruction file for all
 - Lesson completion (per student): a lesson is "completed" when the student has submitted 100% of the exercises assigned for that lesson. Answers do not need to be correct.
 - Instant feedback: when a student submits an exercise, the server grades it immediately and returns the score, which answers were right or wrong, and the correct answers. The score is stored in `attempts` and counts toward the student's accuracy, not toward lesson completion.
 - Deadline: the due date of a homework assignment. The student dashboard shows the nearest upcoming homework deadline.
-- In-class live quiz: teacher opens a question, students answer, teacher closes it and reveals the answer; the teacher console shows who was right or wrong.
+- In-class live quiz, two modes picked when the class is opened. Self-paced (default; owner decision, 2026-12-28): every student does all the picked exercises alone and hands them in one by one; right, wrong and the key show only once the teacher reveals them, which also stops late submissions. Guided: teacher opens a question, students answer, teacher closes it and reveals the answer. The teacher console shows who was right or wrong.
 - All formulas above live in one module (e.g. `src/domain/progress.ts`) with unit tests. Never re-implement them inline in components.
 
 ## Git Workflow Rules
