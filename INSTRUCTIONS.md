@@ -1,4 +1,4 @@
-# Project Instructions - Vibecode LMS
+# Project Instructions - Japaneasy
 
 Single Source of Truth: `INSTRUCTIONS.md` is the shared instruction file for all AI coding agents. `AGENTS.md` (Antigravity) and `CLAUDE.md` (Claude Code) only include this file. Never duplicate rules across `AGENTS.md` and `CLAUDE.md`.
 

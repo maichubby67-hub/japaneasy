@@ -1,6 +1,6 @@
 ---
 name: designer
-description: UI/UX design specialist for the Vibecode LMS. Use to design or restyle screens, components, themes and the mascot placement in the cute sticker style, with shadcn/ui, Tailwind and theme tokens. Checks every change on the target laptop, projector and phone viewports.
+description: UI/UX design specialist for Japaneasy. Use to design or restyle screens, components, themes and the mascot placement in the cute sticker style, with shadcn/ui, Tailwind and theme tokens. Checks every change on the target laptop, projector and phone viewports.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 

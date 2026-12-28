@@ -1,4 +1,4 @@
-# Japaneasy (Vibecode LMS)
+# Japaneasy
 
 LMS for JLPT N5/N4 Japanese classes. Rules for all coding agents: see `INSTRUCTIONS.md`.
 

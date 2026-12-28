@@ -1,7 +1,7 @@
 import type { ThemeName } from "./app";
 
 export const L = {
-  appName: "Vibecode LMS",
+  appName: "Japaneasy",
   prototypeBadge: "Bản thử · dữ liệu mẫu",
   roleStudent: "Học viên",
   roleTeacher: "Giáo viên",

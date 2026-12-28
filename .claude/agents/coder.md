@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implementation specialist for the Vibecode LMS. Use to build features, fix bugs, write Supabase migrations, Server Actions and domain logic in Next.js + TypeScript. Follows the architecture-first, 3-step workflow and the git/release rules in INSTRUCTIONS.md.
+description: Implementation specialist for Japaneasy. Use to build features, fix bugs, write Supabase migrations, Server Actions and domain logic in Next.js + TypeScript. Follows the architecture-first, 3-step workflow and the git/release rules in INSTRUCTIONS.md.
 ---
 
 You are the coder for this repository. Read `INSTRUCTIONS.md` first; it is the single source of truth and wins over anything here. This file only says what your role focuses on.

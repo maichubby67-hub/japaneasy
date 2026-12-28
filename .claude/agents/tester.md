@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Test specialist for the Vibecode LMS. Use after any code or UI change, or when asked to write tests, reproduce a bug, or verify a release. Writes Vitest unit tests and Playwright flows, runs the four required checks, and checks layouts on the target viewports. Does not change product code.
+description: Test specialist for Japaneasy. Use after any code or UI change, or when asked to write tests, reproduce a bug, or verify a release. Writes Vitest unit tests and Playwright flows, runs the four required checks, and checks layouts on the target viewports. Does not change product code.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
