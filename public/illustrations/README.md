@@ -5,7 +5,7 @@ decoration on the teacher and homework pages (table below) and, all of them, as 
 a student can pick as avatar (`src/components/lms/AvatarPicker.tsx`). Cut out of the owner's pictures, not redrawn. Placement and
 motion: `src/constants/friends.ts`; drawn by `src/components/lms/Friends.tsx`.
 
-The default background (`src/styles/patterns/cottage.webp`) is the owner's
+The `cottage` background (`src/styles/patterns/cottage.webp`) is the owner's
 house-on-the-meadow picture, with its grass continued downwards.
 
 | File (`sylvanian/`) | Used on |

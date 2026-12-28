@@ -147,8 +147,8 @@ export const EXAM_STORAGE_KEYS = {
 /** Palettes to choose from on every page; CSS lives under data-theme="hoa-<id>". */
 export const PALETTES = ["cottage", "sakura", "blossom", "gingham", "vine", "meadow", "dots", "slate", "mono"] as const;
 export type Palette = (typeof PALETTES)[number];
-/** The house of the Sylvanian friends, the mascots of the class. */
-export const DEFAULT_PALETTE: Palette = "cottage";
+/** Plain black and white until someone picks a palette (owner decision, 2026-12-28). */
+export const DEFAULT_PALETTE: Palette = "mono";
 export const EXAM_THEME_PREFIX = "hoa-";
 
 // Google Calendar (read by the `calendar-sync` Edge Function)
