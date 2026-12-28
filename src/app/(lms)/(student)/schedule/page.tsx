@@ -7,6 +7,7 @@ import { Loading } from "@/components/lms/Loading";
 import { MaterialLinks } from "@/components/portal/MaterialLinks";
 import {
   EventCard,
+  ReviewCard,
   sessionSticker,
   SessionTopic,
   TEACHING_BOX,
@@ -21,6 +22,7 @@ import { ROUTES } from "@/constants/routes";
 import { dayMonth, dayOf, weekOf, type DeadlineTone } from "@/domain/calendar";
 import type { HomeworkStatus } from "@/domain/homework";
 import type { IsoDate } from "@/domain/types";
+import { loadReviews } from "@/lib/course-schedule";
 import { courseQuery } from "@/lib/student-course";
 import { homeworkQuery } from "@/lib/student-homework";
 import { useProfile } from "@/lib/viewer";
@@ -35,10 +37,14 @@ export default function SchedulePage() {
   const [anchor, setAnchor] = useState<IsoDate>(today);
   const [openId, setOpenId] = useState<string | null>(null);
   const { data: course } = useQuery(courseQuery(profile.class_id, today));
+  const days = weekOf(anchor);
+  const { data: reviews = [] } = useQuery({
+    queryKey: ["calendar", "reviews", days[0]],
+    queryFn: () => loadReviews(days[0], days[days.length - 1]),
+  });
   const { data: homework } = useQuery(homeworkQuery(profile.id));
   if (course === undefined || !homework) return <Loading />;
 
-  const days = weekOf(anchor);
   const sessions = course?.sessions ?? [];
   const open = sessions.find((s) => s.id === openId);
 
@@ -78,6 +84,14 @@ export default function SchedulePage() {
                       content={s.content}
                     />
                   </EventCard>
+                ))}
+              {reviews
+                .filter((r) => r.teachDate === day)
+                .map((r) => (
+                  <ReviewCard
+                    key={r.id}
+                    review={r}
+                  />
                 ))}
               {homework
                 .filter((h) => dayOf(h.due_at) === day)

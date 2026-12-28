@@ -3,6 +3,10 @@ export const N5_FIRST_LESSON = 1;
 export const N4_FIRST_LESSON = 26;
 export const N4_LAST_LESSON = 50;
 export const SESSIONS_PER_LESSON = 2;
+/** The course plans put a review after every fifth lesson... */
+export const LESSONS_PER_REVIEW = 5;
+/** ...and, for N4, the midterm and the final exam after these lessons. */
+export const COURSE_EXAMS_AFTER: ReadonlySet<number> = new Set([40, N4_LAST_LESSON]);
 
 export const LIVE_QUIZ_SECONDS = 20;
 export const MOCK_STUDENT_ANSWER_INTERVAL_MS = 900;

@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, Radio } from "lucide-react";
+import { CalendarRange, Plus, Radio } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Loading } from "@/components/lms/Loading";
@@ -9,18 +9,20 @@ import { AllStudentsPanel } from "@/components/portal/AllStudentsPanel";
 import { DeadlineList } from "@/components/portal/DeadlineList";
 import { GoogleCalendarStatus } from "@/components/portal/GoogleCalendarStatus";
 import { HomeworkPanel } from "@/components/portal/HomeworkPanel";
+import { ReviewPanel } from "@/components/portal/ReviewPanel";
+import { ScheduleForm } from "@/components/portal/ScheduleForm";
 import { SessionForm } from "@/components/portal/SessionForm";
 import { SessionPanel } from "@/components/portal/SessionPanel";
 import { WeekGrid, WeekLegend, type Selection } from "@/components/portal/WeekGrid";
 import { WeekPlanner } from "@/components/portal/WeekPlanner";
-import { LIVE, PORTAL } from "@/constants/labels.vi";
+import { LIVE, PORTAL, SCHEDULE } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { dayOf, weekOf } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
 import { loadWeek } from "@/lib/teacher-calendar";
 
-/** The area below the calendar shows one selected item or the session form; without either, all students. */
-type Panel = Selection | { kind: "form"; sessionId: string | null; day: IsoDate };
+/** The area below the calendar shows one selected item, the session form or the timetable form; without either, all students. */
+type Panel = Selection | { kind: "form"; sessionId: string | null; day: IsoDate } | { kind: "schedule" };
 
 /** Teacher homepage: the teaching week, with the details of what is selected. */
 export default function TeacherHomePage() {
@@ -59,7 +61,12 @@ export default function TeacherHomePage() {
     setPanel({ kind: "session", id });
   }
 
-  function renderPanel(current: Panel, { classes, sessions }: NonNullable<typeof week>) {
+  async function onScheduleChanged(day: IsoDate) {
+    await queryClient.invalidateQueries({ queryKey: ["calendar"] });
+    showWeekOf(day);
+  }
+
+  function renderPanel(current: Panel, { classes, sessions, reviews }: NonNullable<typeof week>) {
     if (current.kind === "homework") {
       const item = homework.find((h) => h.id === current.id);
       return (
@@ -90,6 +97,20 @@ export default function TeacherHomePage() {
         )
       );
     }
+    if (current.kind === "review") {
+      const item = reviews.find((r) => r.id === current.id);
+      return (
+        item && (
+          <ReviewPanel
+            key={item.id}
+            review={item}
+            className={classes.find((c) => c.id === item.classId)?.name ?? ""}
+            onMoved={onScheduleChanged}
+            onRemoved={() => void onScheduleChanged(item.teachDate)}
+          />
+        )
+      );
+    }
     if (classes.length === 0) {
       return (
         <section className="panel space-y-3 p-5">
@@ -101,6 +122,16 @@ export default function TeacherHomePage() {
             {PORTAL.toClasses}
           </Link>
         </section>
+      );
+    }
+    if (current.kind === "schedule") {
+      return (
+        <ScheduleForm
+          classes={classes}
+          today={today}
+          onSaved={onScheduleChanged}
+          onCancel={showAll}
+        />
       );
     }
     return (
@@ -144,6 +175,17 @@ export default function TeacherHomePage() {
               />
               {PORTAL.addSession}
             </button>
+            <button
+              type="button"
+              className="pill bg-surface text-sm"
+              onClick={() => setPanel({ kind: "schedule" })}
+            >
+              <CalendarRange
+                aria-hidden
+                size={16}
+              />
+              {SCHEDULE.open}
+            </button>
           </>
         }
         aside={
@@ -163,7 +205,7 @@ export default function TeacherHomePage() {
           days={days}
           today={today}
           week={week}
-          selection={panel?.kind === "form" ? null : panel}
+          selection={panel?.kind === "form" || panel?.kind === "schedule" ? null : panel}
           onSelect={setPanel}
         />
       </WeekPlanner>

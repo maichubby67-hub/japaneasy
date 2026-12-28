@@ -365,6 +365,9 @@ export const EXAM = {
 /** Usual topic of each session; also written by the calendar-sync function. */
 export const SESSION_TOPICS = { 1: "Ngữ pháp và Kanji", 2: "Nghe, đọc hiểu và kỹ năng khác" } as const;
 
+/** "2027-01-04" -> "04/01/2027" */
+const fullDate = (day: string) => day.split("-").reverse().join("/");
+
 /** Teacher portal: weekly calendar and its detail panels. */
 const vnNumber = new Intl.NumberFormat("vi-VN");
 
@@ -566,6 +569,24 @@ export const PORTAL = {
   linkSession: "Gắn với buổi dạy",
   noLink: "Không gắn",
   sessionOption: (cls: string, session: number, day: string) => `${cls} · Buổi ${session} · ${day}`,
+} as const;
+
+/** Filling the calendar with the lessons of a course. */
+export const SCHEDULE = {
+  open: "Xếp lịch",
+  title: "Xếp lịch cả khóa",
+  startWith: "Bắt đầu từ",
+  from: "Từ ngày",
+  weekdays: "Ngày học trong tuần",
+  session: (lesson: number, session: number) => `Bài ${lesson} · Buổi ${session}`,
+  review: (kind: "review" | "exam", first: number, last: number) =>
+    `${kind === "review" ? "Ôn tập" : "Thi"} Bài ${first}–${last}`,
+  reviewKind: { review: "Ôn tập", exam: "Thi" },
+  lessons: (first: number, last: number) => `Bài ${first}–${last}`,
+  total: (n: number, first: string, last: string) => `${n} buổi · ${fullDate(first)} – ${fullDate(last)}`,
+  moved: (n: number) => `${n} buổi đổi ngày`,
+  moves: "đổi ngày",
+  save: "Đưa lên lịch",
 } as const;
 
 /** Results by teaching session ("Tiến độ"). */

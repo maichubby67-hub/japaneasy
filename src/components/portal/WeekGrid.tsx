@@ -1,11 +1,15 @@
-import { PORTAL } from "@/constants/labels.vi";
+import { PORTAL, SCHEDULE } from "@/constants/labels.vi";
 import { lessonSummary } from "@/data/course-plan";
 import { dayOf, deadlineTone, type DeadlineTone } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
+import type { CalendarReview } from "@/lib/course-schedule";
 import type { CalendarHomework, CalendarSession, CalendarWeek } from "@/lib/teacher-calendar";
 
 /** What is open in the panel below the calendar. */
-export type Selection = { kind: "session"; id: string } | { kind: "homework"; id: string };
+export type Selection =
+  | { kind: "session"; id: string }
+  | { kind: "review"; id: string }
+  | { kind: "homework"; id: string };
 
 export const TONE_BOX: Record<DeadlineTone, string> = {
   due: "bg-[color:var(--event-due)]",
@@ -63,12 +67,14 @@ export function EventCard({
   label?: string;
   /** Left out when a tap leads to another page. */
   selected?: boolean;
-  onSelect: () => void;
+  /** Left out when there is nothing to open. */
+  onSelect?: () => void;
   children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
+      disabled={!onSelect}
       aria-pressed={selected}
       aria-label={label}
       className={`event planner-hand relative w-full p-2.5 text-left text-sm leading-snug ${box}`}
@@ -91,6 +97,31 @@ export function SessionTopic({ lesson, sessionNo, content }: { lesson: number; s
       <span className="block break-words">{lessonSummary(lesson)}</span>
       <span className="block text-xs text-muted">{PORTAL.sessionTopic(sessionNo, content)}</span>
     </>
+  );
+}
+
+/** A review or an exam; the teacher sees the level too, a student has only one. */
+export function ReviewCard({
+  review,
+  level,
+  selected,
+  onSelect,
+}: {
+  review: CalendarReview;
+  level?: string;
+  selected?: boolean;
+  onSelect?: () => void;
+}) {
+  return (
+    <EventCard
+      box={TEACHING_BOX}
+      sticker="sticker-star"
+      title={[level, SCHEDULE.reviewKind[review.kind]].filter(Boolean).join(" · ")}
+      selected={selected}
+      onSelect={onSelect}
+    >
+      <span className="block">{SCHEDULE.lessons(review.firstLesson, review.lastLesson)}</span>
+    </EventCard>
   );
 }
 
@@ -186,6 +217,17 @@ export function WeekGrid({ days, today, week, selection, onSelect }: Props) {
       {(day) => (
         <>
           {week.sessions.filter((s) => s.teachDate === day).map(sessionCard)}
+          {week.reviews
+            .filter((r) => r.teachDate === day)
+            .map((r) => (
+              <ReviewCard
+                key={r.id}
+                review={r}
+                level={r.level}
+                selected={isSelected("review", r.id)}
+                onSelect={() => onSelect({ kind: "review", id: r.id })}
+              />
+            ))}
           {week.homework.filter((h) => dayOf(h.dueAt) === day).map(homeworkCard)}
         </>
       )}

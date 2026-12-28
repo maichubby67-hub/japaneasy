@@ -6,6 +6,7 @@ import { workProgress, type WorkProgress } from "@/domain/progress";
 import { AnswersSchema, ClassSessionFormSchema, type ClassSessionForm } from "@/domain/schemas";
 import type { IsoDate } from "@/domain/types";
 import { JLPT_LEVELS, mainClasses, type JlptLevel } from "@/domain/workbook";
+import { loadReviews, type CalendarReview } from "@/lib/course-schedule";
 import type { Tables } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
 import { callFunction } from "@/lib/supabase/functions";
@@ -53,6 +54,8 @@ export interface LevelDeadline {
 export interface CalendarWeek {
   classes: CalendarClass[];
   sessions: CalendarSession[];
+  /** Reviews and exams this week. */
+  reviews: (CalendarReview & { level: string })[];
   /** Homework due this week. */
   homework: CalendarHomework[];
   /** At most one per level, N5 first. */
@@ -90,7 +93,7 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
   const supabase = getSupabase();
   const first = days[0];
   const last = days[days.length - 1];
-  const [{ data: allClasses }, { data: sessions }, { data: students }] = await Promise.all([
+  const [{ data: allClasses }, { data: sessions }, { data: students }, reviews] = await Promise.all([
     supabase.from("classes").select("id, name, level").order("created_at").throwOnError(),
     supabase
       .from("class_sessions")
@@ -102,6 +105,7 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
       .order("created_at")
       .throwOnError(),
     supabase.from("profiles").select("id, full_name, email, class_id").eq("role", "student").throwOnError(),
+    loadReviews(first, last),
   ]);
 
   const classes = mainClasses(allClasses).map((c) => ({ ...c, name: LMS.classOf(c.level) }));
@@ -194,6 +198,7 @@ export async function loadWeek(days: IsoDate[], today: IsoDate): Promise<Calenda
       materials: materials.filter((m) => m.class_session_id === s.id),
       homework: homeworkFor(linked.filter((a) => a.class_session_id === s.id)),
     })),
+    reviews: reviews.map((r) => ({ ...r, level: classById.get(r.classId)?.level ?? "" })),
     homework: homeworkFor(due),
     nearest: nearestRows.flatMap(({ level, row }) => homeworkFor([row]).map((homework) => ({ level, homework }))),
   };
@@ -204,7 +209,7 @@ export type DayMark = "session" | "deadline";
 /** Which days between `first` and `last` hold something, for the small month calendar. */
 export async function loadDayMarks(first: IsoDate, last: IsoDate): Promise<Map<IsoDate, DayMark>> {
   const supabase = getSupabase();
-  const [{ data: sessions }, { data: due }] = await Promise.all([
+  const [{ data: sessions }, { data: due }, reviews] = await Promise.all([
     supabase
       .from("class_sessions")
       .select("teach_date")
@@ -218,8 +223,10 @@ export async function loadDayMarks(first: IsoDate, last: IsoDate): Promise<Map<I
       .gte("due_at", startOfDay(first))
       .lt("due_at", startOfDay(addDays(last, 1)))
       .throwOnError(),
+    loadReviews(first, last),
   ]);
   return new Map<IsoDate, DayMark>([
+    ...reviews.map((r) => [r.teachDate, "session"] as const),
     ...sessions.map((s) => [s.teach_date, "session"] as const),
     ...due.map((a) => [dayOf(a.due_at), "deadline"] as const),
   ]);

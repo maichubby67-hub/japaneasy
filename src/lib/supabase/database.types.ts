@@ -311,6 +311,28 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["class_sessions"]["Insert"]>;
         Relationships: [];
       };
+      class_reviews: {
+        Row: {
+          id: string;
+          class_id: string;
+          kind: "review" | "exam";
+          first_lesson: number;
+          last_lesson: number;
+          teach_date: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          class_id: string;
+          kind: "review" | "exam";
+          first_lesson: number;
+          last_lesson: number;
+          teach_date: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["class_reviews"]["Insert"]>;
+        Relationships: [];
+      };
       session_materials: {
         Row: {
           id: string;
