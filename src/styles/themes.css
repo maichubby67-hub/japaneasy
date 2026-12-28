@@ -68,7 +68,7 @@
   --medal-second: #d9ccf4;
   --medal-third: #c3dcf0;
 }
-/* The default. Owner picture: a pink house on a flower meadow. */
+/* Owner picture: a pink house on a flower meadow. */
 [data-theme="hoa-cottage"] {
   --bg: #c9dda0;
   --stripe: #eef5e0;
@@ -307,7 +307,7 @@
   --pattern-size: 140px 140px;
   --pattern-position: 0 0;
 }
-/* Black and white only: white page, black text, gray lines. */
+/* The default. Black and white only: white page, black text, gray lines. */
 [data-theme="hoa-mono"] {
   --paper: #ffffff;
   --paper-note: #f5f5f5;
