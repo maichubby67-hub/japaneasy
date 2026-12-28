@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { ProgressBar } from "@/components/exams/ProgressBar";
-import { FLASHCARD_PART } from "@/constants/app";
 import { FLASHCARD } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { DECKS, deckTotals, type Flashcards } from "@/domain/flashcards";
@@ -38,7 +37,7 @@ export function FlashcardTile({
         {decks.map((d) => FLASHCARD.deckKnown(FLASHCARD.decks[d.deck], d.known, d.total)).join(" · ")}
       </p>
       <Link
-        href={ROUTES.workbookPart(workbook.id, FLASHCARD_PART)}
+        href={ROUTES.flashcardsOf(workbook.lesson)}
         className="pill mt-auto self-start bg-primary"
       >
         {FLASHCARD.open}

@@ -43,8 +43,6 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 export const WORKBOOK_KANJI_PART = "kj";
 /** Romaji below the text helps beginners up to this lesson (the teacher's rule). */
 export const LAST_ROMAJI_LESSON = 8;
-/** The flashcards of a lesson, opened like one of its parts. */
-export const FLASHCARD_PART = "flashcard";
 /** Options of a multiple-choice flashcard question. */
 export const FLASHCARD_CHOICES = 4;
 /** Kana a word may have before the front of its card uses the smaller type. */

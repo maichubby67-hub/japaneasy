@@ -49,6 +49,9 @@ export const ROUTES = {
   /** Slides, documents and links of every lesson. */
   materials: "/materials",
   homeworkItem: (id: string) => withId("/homework/item", id),
+  /** Flashcards of every lesson, for the teacher and students alike. */
+  flashcards: "/flashcards",
+  flashcardsOf: (lesson: number) => `/flashcards?${LESSON_PARAM}=${lesson}`,
   exams: "/de-thi",
   exam: (id: string) => `/de-thi/${id}`,
   workbook: (id: string) => withId("/de-thi/bai-tap", id),

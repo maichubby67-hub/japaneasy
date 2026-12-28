@@ -12,11 +12,13 @@ export const TEACHER_LINKS: readonly NavLink[] = [
   { href: ROUTES.teacher, label: LMS.nav.teacher },
   { href: ROUTES.teacherClasses, label: LMS.nav.classes },
   { href: ROUTES.teacherExercises, label: LMS.nav.exercises, also: [ROUTES.teacherImports] },
+  { href: ROUTES.flashcards, label: LMS.nav.flashcards },
   { href: ROUTES.teacherAssignments, label: LMS.nav.assignments },
   { href: ROUTES.teacherProgress, label: LMS.nav.progress },
 ];
 export const STUDENT_LINKS: readonly NavLink[] = [
   { href: ROUTES.homework, label: LMS.nav.homework },
+  { href: ROUTES.flashcards, label: LMS.nav.flashcards },
   { href: ROUTES.schedule, label: LMS.nav.schedule },
   { href: ROUTES.materials, label: LMS.nav.materials },
   { href: ROUTES.exams, label: LMS.nav.exams },

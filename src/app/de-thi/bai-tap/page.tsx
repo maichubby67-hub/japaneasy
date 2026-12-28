@@ -2,12 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { notFound, useSearchParams } from "next/navigation";
-import { FlashcardLesson } from "@/components/flashcards/FlashcardLesson";
 import { ExamGate } from "@/components/exams/ExamGate";
 import { WorkbookOverview } from "@/components/exams/WorkbookOverview";
 import { WorkbookPartRunner } from "@/components/exams/WorkbookPartRunner";
 import { Loading } from "@/components/lms/Loading";
-import { FLASHCARD_PART } from "@/constants/app";
 import { ID_PARAM, PART_PARAM } from "@/constants/routes";
 import type { ExamResult } from "@/domain/exams";
 import { workbookOutline } from "@/domain/workbook";
@@ -24,15 +22,6 @@ function WorkbookContent({ workbookId, partId, username, results }: Props) {
   const { data: workbook } = useQuery(workbookQuery(workbookId));
   if (workbook === undefined) return <Loading />;
   if (!workbook) notFound();
-  if (partId === FLASHCARD_PART && workbook.flashcards) {
-    return (
-      <FlashcardLesson
-        workbook={workbook}
-        flashcards={workbook.flashcards}
-        studentId={username}
-      />
-    );
-  }
   if (!partId) {
     return (
       <WorkbookOverview

@@ -6,6 +6,7 @@ import { EXAM_STORAGE_KEYS, FLASHCARD_SAVE_DELAY_MS, WORKBOOK_IMAGE_BUCKET, WORK
 import {
   CardStatsSchema,
   DECKS,
+  DeckSchema,
   deckTotals,
   kanjiPictures,
   QuizSchema,
@@ -46,6 +47,45 @@ const recordsQuery = (studentId: string, lesson: number) =>
   });
 export { recordsQuery as flashcardRecordsQuery };
 
+const overviewKey = (studentId: string) => ["flashcards", studentId, "overview"];
+
+/** The decks a student has started, by lesson. */
+export const flashcardOverviewQuery = (studentId: string) =>
+  queryOptions({
+    queryKey: overviewKey(studentId),
+    queryFn: async () => {
+      const { data } = await getSupabase()
+        .from("flashcard_progress")
+        .select("lesson, deck, known, total")
+        .eq("student_id", studentId)
+        .throwOnError();
+      return new Map(
+        data.map(({ lesson }) => [
+          lesson,
+          DECKS.flatMap((deck) => data.find((r) => r.lesson === lesson && r.deck === deck) ?? []).map((r) => ({
+            deck: DeckSchema.parse(r.deck),
+            known: r.known,
+            total: r.total,
+          })),
+        ]),
+      );
+    },
+  });
+
+/** Lessons that have flashcards, in lesson order. */
+export const flashcardLessonsQuery = queryOptions({
+  queryKey: ["workbooks", "flashcard-lessons"],
+  queryFn: async () => {
+    const { data } = await getSupabase()
+      .from("workbooks")
+      .select("lesson, title:outline->>title")
+      .not("content->flashcards", "is", null)
+      .order("lesson")
+      .throwOnError();
+    return data;
+  },
+});
+
 /**
  * Save one deck a moment after the last change, and at once when the page is
  * left. Saves of a deck follow each other, so an old one never lands last.
@@ -74,11 +114,12 @@ export function useDeckSaver(studentId: string, lesson: number, deck: Deck, ids:
           cards: record.stats,
           updated_at: new Date().toISOString(),
         });
+      if (!error) void queryClient.invalidateQueries({ queryKey: overviewKey(studentId) });
       // Sent again with the next change, unless a newer one is already waiting.
       if (error) waiting.current ??= record;
       setFailed(Boolean(error));
     });
-  }, [deck, ids, lesson, studentId]);
+  }, [deck, ids, lesson, queryClient, studentId]);
 
   useEffect(() => {
     const onHide = () => {

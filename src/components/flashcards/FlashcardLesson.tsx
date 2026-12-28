@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { ProgressBar } from "@/components/exams/ProgressBar";
 import { Loading } from "@/components/lms/Loading";
 import { PERCENT, WORKBOOK_KANJI_PART } from "@/constants/app";
-import { EXAM, FLASHCARD } from "@/constants/labels.vi";
+import { FLASHCARD } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { DECKS, deckTotals, type Deck, type Flashcards } from "@/domain/flashcards";
 import type { Workbook } from "@/domain/workbook";
@@ -127,14 +127,14 @@ export function FlashcardLesson({ workbook, flashcards, studentId }: LessonProps
       <header className="panel flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:px-5">
         <div>
           <Link
-            href={ROUTES.workbook(workbook.id)}
+            href={ROUTES.flashcards}
             className="flex items-center gap-1 text-sm text-muted"
           >
             <ArrowLeft
               aria-hidden
               size={16}
             />
-            {EXAM.backToWorkbook}
+            {FLASHCARD.backToLessons}
           </Link>
           <h1 className="font-head text-fluid-h2">
             {workbook.title} · {FLASHCARD.title}

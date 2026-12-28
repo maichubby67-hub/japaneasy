@@ -60,7 +60,8 @@ export const FlashcardsSchema = z.object({
 export type Flashcards = z.infer<typeof FlashcardsSchema>;
 
 export const DECKS = ["vocab", "kanji"] as const;
-export type Deck = (typeof DECKS)[number];
+export const DeckSchema = z.enum(DECKS);
+export type Deck = z.infer<typeof DeckSchema>;
 
 const KANJI = /[\u4e00-\u9fff々]/u;
 

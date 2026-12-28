@@ -4,10 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, Folder, Plus } from "lucide-react";
 import Link from "next/link";
 import { Loading } from "@/components/lms/Loading";
-import { BANK } from "@/constants/labels.vi";
+import { BANK, FLASHCARD } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { JLPT_LEVELS } from "@/domain/workbook";
 import { useOptionalLessonParam } from "@/lib/use-id-param";
+import { flashcardLessonsQuery } from "@/lib/flashcards";
 import { loadExerciseBank, type BankLesson } from "@/lib/exercise-bank";
 
 /** A block that stands out from the white panel, on the planner's note paper. */
@@ -92,8 +93,21 @@ function LessonFolders({ lessons }: { lessons: BankLesson[] }) {
 
 /** Second level: the parts of one lesson, each ready to assign. */
 function LessonParts({ current }: { current: BankLesson }) {
+  const { data: withCards } = useQuery(flashcardLessonsQuery);
+  const hasFlashcards = withCards?.some((l) => l.lesson === current.lesson);
   return (
     <div className="grid items-start gap-3 lg:grid-cols-2">
+      {hasFlashcards && (
+        <div className={`flex items-center gap-3 ${BLOCK}`}>
+          <h2 className="flex-1 py-2.5 text-lg font-bold">{FLASHCARD.title}</h2>
+          <Link
+            href={ROUTES.flashcardsOf(current.lesson)}
+            className="pill bg-surface text-sm"
+          >
+            {BANK.open}
+          </Link>
+        </div>
+      )}
       {current.parts.map((part) => (
         <PartCard
           key={part.id}
