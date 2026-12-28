@@ -15,6 +15,7 @@ export const PERCENT = 100;
 export const THEMES = ["sakura", "matcha", "lemon", "sora"] as const;
 export type ThemeName = (typeof THEMES)[number];
 export const DEFAULT_THEME: ThemeName = "sakura";
+/** Keeps the old site name: renaming the key would lose the theme people already picked. */
 export const THEME_STORAGE_KEY = "vibecode-theme";
 
 // Homework assignments and PDF import

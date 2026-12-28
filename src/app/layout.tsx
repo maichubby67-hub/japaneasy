@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { L } from "@/constants/labels.vi";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vibecode LMS",
+  title: L.appName,
   robots: { index: false, follow: false },
   other: {
     "claude:search":
