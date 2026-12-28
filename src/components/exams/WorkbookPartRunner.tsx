@@ -40,6 +40,12 @@ export function WorkbookPartRunner({ workbook, part, username, results }: Props)
     else clearDraft(username, draftId);
   }, [answers, username, draftId]);
 
+  // The exercises load after the page, so the browser cannot jump to the one in the link by itself.
+  useEffect(() => {
+    const target = window.location.hash.slice(1);
+    if (target) document.getElementById(target)?.scrollIntoView();
+  }, []);
+
   const latestOf = (id: string) => latestResult(results, username, id);
   const progress = partProgress(workbook, part, latestOf);
   const numberOf = new Map(partItems(part).map((item, i) => [item.id, i + 1]));

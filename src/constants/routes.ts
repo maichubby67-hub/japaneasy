@@ -57,4 +57,7 @@ export const ROUTES = {
   workbook: (id: string) => withId("/de-thi/bai-tap", id),
   workbookPart: (id: string, partId: string) =>
     `${withId("/de-thi/bai-tap", id)}&${PART_PARAM}=${encodeURIComponent(partId)}`,
+  /** A part opened at one of its exercises. */
+  workbookGroup: (id: string, partId: string, groupId: string) =>
+    `${withId("/de-thi/bai-tap", id)}&${PART_PARAM}=${encodeURIComponent(partId)}#${groupId}`,
 } as const;

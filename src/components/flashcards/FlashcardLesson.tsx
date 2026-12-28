@@ -29,7 +29,12 @@ function VocabDeck({ workbook, flashcards: { vocab }, studentId, record }: Lesso
   const [isQuiz, setIsQuiz] = useState(() => loadQuiz(studentId, workbook.id, ids) !== null);
   /** Word type being learned; null = every word. */
   const [type, setType] = useState<WordType | null>(null);
-  const hasExercises = workbook.parts.some((p) => p.id === WORKBOOK_VOCAB_PART);
+  /** The first exercise of that word type; its title starts with the type ("Danh từ 1"). */
+  const typeExercise =
+    type &&
+    workbook.parts
+      .find((p) => p.id === WORKBOOK_VOCAB_PART)
+      ?.groups.find((g) => g.title.startsWith(FLASHCARD.wordTypes[type]));
   if (isQuiz) {
     return (
       <WordQuiz
@@ -85,12 +90,12 @@ function VocabDeck({ workbook, flashcards: { vocab }, studentId, record }: Lesso
         front={(card) => <VocabFront card={card} />}
         back={(card) => <VocabBack card={card} />}
         exercise={
-          type && !hasExercises
+          type && !typeExercise
             ? undefined
             : ({ className, disabled }) =>
-                type && !disabled ? (
+                typeExercise && !disabled ? (
                   <Link
-                    href={ROUTES.workbookPart(workbook.id, WORKBOOK_VOCAB_PART)}
+                    href={ROUTES.workbookGroup(workbook.id, WORKBOOK_VOCAB_PART, typeExercise.id)}
                     className={className}
                   >
                     {FLASHCARD.exercise}
