@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { DEFAULT_PALETTE, EXAM_STORAGE_KEYS, PALETTES, type Palette } from "@/constants/app";
+import { DEFAULT_PALETTE, EXAM_STORAGE_KEYS, FRIENDS_PALETTE, PALETTES, type Palette } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 
 /** Teacher and student pages remember their palettes separately. */
@@ -42,6 +42,11 @@ export function usePalette(): Palette {
     () => parsePalette(localStorage.getItem(STORAGE_KEYS[area])),
     () => DEFAULT_PALETTE,
   );
+}
+
+/** Whether the palette on screen comes with the moving Sylvanian friends. */
+export function useShowsFriends(): boolean {
+  return usePalette() === FRIENDS_PALETTE;
 }
 
 export function setPalette(area: PaletteArea, palette: Palette) {
