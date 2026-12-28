@@ -1,4 +1,5 @@
 import { PORTAL } from "@/constants/labels.vi";
+import { lessonSummary } from "@/data/course-plan";
 import { dayOf, deadlineTone, type DeadlineTone } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
 import type { CalendarHomework, CalendarSession, CalendarWeek } from "@/lib/teacher-calendar";
@@ -83,6 +84,16 @@ export function EventCard({
   );
 }
 
+/** What a teaching session is about: the lesson's grammar in short, then the kind of session. */
+export function SessionTopic({ lesson, sessionNo, content }: { lesson: number; sessionNo: number; content: string }) {
+  return (
+    <>
+      <span className="block break-words">{lessonSummary(lesson)}</span>
+      <span className="block text-xs text-muted">{PORTAL.sessionTopic(sessionNo, content)}</span>
+    </>
+  );
+}
+
 /** The seven day columns; `children` fills one day. */
 export function WeekBoard({
   days,
@@ -139,7 +150,11 @@ export function WeekGrid({ days, today, week, selection, onSelect }: Props) {
       selected={isSelected("session", s.id)}
       onSelect={() => onSelect({ kind: "session", id: s.id })}
     >
-      <span className="block">{PORTAL.sessionTopic(s.sessionNo, s.content)}</span>
+      <SessionTopic
+        lesson={s.lesson}
+        sessionNo={s.sessionNo}
+        content={s.content}
+      />
     </EventCard>
   );
   // Smaller than a teaching session, right below it.

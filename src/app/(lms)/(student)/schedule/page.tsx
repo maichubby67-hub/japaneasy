@@ -8,6 +8,7 @@ import { MaterialLinks } from "@/components/portal/MaterialLinks";
 import {
   EventCard,
   sessionSticker,
+  SessionTopic,
   TEACHING_BOX,
   TONE_BOX,
   TONE_STICKER,
@@ -15,7 +16,7 @@ import {
   WeekLegend,
 } from "@/components/portal/WeekGrid";
 import { WeekPlanner } from "@/components/portal/WeekPlanner";
-import { LMS, PORTAL, STUDENT } from "@/constants/labels.vi";
+import { LMS, STUDENT } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { dayMonth, dayOf, weekOf, type DeadlineTone } from "@/domain/calendar";
 import type { HomeworkStatus } from "@/domain/homework";
@@ -71,7 +72,11 @@ export default function SchedulePage() {
                     selected={s.id === openId}
                     onSelect={() => setOpenId(s.id === openId ? null : s.id)}
                   >
-                    <span className="block">{PORTAL.sessionTopic(s.sessionNo, s.content)}</span>
+                    <SessionTopic
+                      lesson={s.lesson}
+                      sessionNo={s.sessionNo}
+                      content={s.content}
+                    />
                   </EventCard>
                 ))}
               {homework
