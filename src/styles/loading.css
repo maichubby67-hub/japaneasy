@@ -90,6 +90,8 @@
   --rider: clamp(92px, 7.4vw, 128px);
   position: relative;
   width: calc(100% - var(--rider) * 0.8);
+}
+.loading-road[data-rider] {
   padding-top: calc(var(--rider) * 1.36);
 }
 .loading-bar {

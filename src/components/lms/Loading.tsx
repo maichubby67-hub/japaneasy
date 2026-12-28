@@ -13,6 +13,7 @@ import {
 } from "@/constants/loading";
 import { withBasePath } from "@/lib/base-path";
 import { currentRide, markLoadingEnd } from "@/lib/loading-clock";
+import { useShowsFriends } from "@/lib/palette-store";
 
 function BikeBunny() {
   return (
@@ -56,9 +57,10 @@ function Guest({ rider }: { rider: GuestRider }) {
   );
 }
 
-/** Loading screen: a character travels along the progress bar. `compact` leaves out the tiles, for part of a page. */
+/** Loading screen: a progress bar, with a character travelling along it in the palette of the friends. `compact` leaves out the tiles, for part of a page. */
 export function Loading({ compact = false }: { compact?: boolean }) {
   const [{ elapsed, guest }] = useState(currentRide);
+  const showsRider = useShowsFriends();
   useEffect(() => markLoadingEnd, []);
 
   return (
@@ -110,13 +112,16 @@ export function Loading({ compact = false }: { compact?: boolean }) {
       <div
         aria-hidden
         className="loading-road"
+        data-rider={showsRider || undefined}
       >
         <div className="loading-bar">
           <div className="loading-fill" />
         </div>
-        <div className="loading-ride">
-          {guest === null ? <BikeBunny /> : <Guest rider={GUEST_RIDERS[guest]} />}
-        </div>
+        {showsRider && (
+          <div className="loading-ride">
+            {guest === null ? <BikeBunny /> : <Guest rider={GUEST_RIDERS[guest]} />}
+          </div>
+        )}
       </div>
     </div>
   );
