@@ -2,9 +2,9 @@
 
 import { strFromU8, unzipSync } from "fflate";
 import type { z } from "zod";
-import { WORKBOOK_IMAGE_BUCKET, WORKBOOK_UPLOAD_BATCH } from "@/constants/app";
+import { WORKBOOK_IMAGE_BUCKET, WORKBOOK_UPLOAD_BATCH, WORKBOOK_VOCAB_PART } from "@/constants/app";
 import { flashcardProblems, FlashcardsSchema, kanjiPictures, type Flashcards } from "@/domain/flashcards";
-import { workbookOutline, WorkbookSchema, type Workbook } from "@/domain/workbook";
+import { workbookOutline, WorkbookPartSchema, WorkbookSchema, type Workbook } from "@/domain/workbook";
 import { workbookProblems } from "@/domain/workbook-checks";
 import type { Json } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
@@ -14,10 +14,16 @@ const IMAGE_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg
 /** Pictures sent at the same time. */
 const PARALLEL_UPLOADS = 12;
 
+/** Cards of one lesson with the exercises made from its words (part WORKBOOK_VOCAB_PART). */
+const LessonCardsSchema = FlashcardsSchema.extend({
+  part: WorkbookPartSchema.refine((p) => p.id === WORKBOOK_VOCAB_PART, `id is not ${WORKBOOK_VOCAB_PART}`).optional(),
+});
+type LessonCards = z.infer<typeof LessonCardsSchema>;
+
 export interface WorkbookPackage {
   workbooks: Workbook[];
   /** Flashcards by the id of their lesson, e.g. "bai-2". */
-  flashcards: Map<string, Flashcards>;
+  flashcards: Map<string, LessonCards>;
   /** Pictures by their path in the bucket, e.g. "bai-2/b94a.png". */
   images: Map<string, Uint8Array<ArrayBuffer>>;
   /** What is wrong with the files; nothing is stored unless this is empty. */
@@ -28,6 +34,12 @@ const imagePathsOf = (wb: Workbook) =>
   wb.parts.flatMap((p) => p.groups.flatMap((g) => (g.images ?? []).map((i) => workbookImagePath(i.src))));
 const cardPathsOf = (cards: Flashcards) =>
   cards.kanji.flatMap((c) => kanjiPictures(c).map((i) => workbookImagePath(i.src)));
+
+/** The exercises of a card file must pass the same checks as those of a lesson. */
+function cardProblems(id: string, { part, ...cards }: LessonCards): string[] {
+  const lesson = Number(id.replace("bai-", ""));
+  return [...flashcardProblems(cards), ...(part ? workbookProblems({ id, lesson, title: id, parts: [part] }) : [])];
+}
 
 /**
  * Read a lesson package: a .zip with "bai-<n>.json" lessons, "flashcards/bai-<n>.json"
@@ -75,7 +87,7 @@ export function readWorkbookPackage(zip: Uint8Array): WorkbookPackage | null {
   const flashcards = new Map(
     names.flatMap((name) => {
       const id = /^flashcards\/(bai-\d+)\.json$/u.exec(name)?.[1];
-      const cards = id && read(name, FlashcardsSchema, flashcardProblems, cardPathsOf);
+      const cards = id && read(name, LessonCardsSchema, (value) => cardProblems(id, value), cardPathsOf);
       return id && cards ? [[id, cards] as const] : [];
     }),
   );
@@ -87,6 +99,8 @@ export const packageLessonIds = ({ workbooks, flashcards }: WorkbookPackage): st
   ...new Set([...workbooks.map((wb) => wb.id), ...flashcards.keys()]),
 ];
 
+const isVocabPart = (part: { id: string }) => part.id === WORKBOOK_VOCAB_PART;
+
 /**
  * What each lesson becomes: exercises and flashcards are replaced apart, so
  * uploading one never drops the other. Cards for a lesson that is not in the
@@ -97,8 +111,17 @@ export function mergeLessons({ workbooks, flashcards }: WorkbookPackage, stored:
   const sent = new Map(workbooks.map((wb) => [wb.id, wb]));
   return [...new Set([...sent.keys(), ...flashcards.keys()])].flatMap((id) => {
     const lesson = sent.get(id) ?? old.get(id);
-    const cards = flashcards.get(id) ?? sent.get(id)?.flashcards ?? old.get(id)?.flashcards;
-    return lesson ? [{ ...lesson, ...(cards && { flashcards: cards }) }] : [];
+    if (!lesson) return [];
+    const file = flashcards.get(id);
+    const vocabPart = file?.part ?? [lesson, old.get(id)].flatMap((wb) => wb?.parts ?? []).find(isVocabPart);
+    const cards = (file && { vocab: file.vocab, kanji: file.kanji }) ?? lesson.flashcards ?? old.get(id)?.flashcards;
+    return [
+      {
+        ...lesson,
+        parts: [...(vocabPart ? [vocabPart] : []), ...lesson.parts.filter((p) => !isVocabPart(p))],
+        ...(cards && { flashcards: cards }),
+      },
+    ];
   });
 }
 

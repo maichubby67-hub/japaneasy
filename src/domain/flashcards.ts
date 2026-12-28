@@ -10,9 +10,16 @@ import { parseFurigana, plainText } from "./furigana";
 
 const Text = z.string().min(1);
 
+/** Groups of the word list; phrases are the conversation ("kaiwa") expressions. */
+export const WORD_TYPES = ["noun", "verb", "adjective", "adverb", "phrase"] as const;
+export const WordTypeSchema = z.enum(WORD_TYPES);
+export type WordType = z.infer<typeof WordTypeSchema>;
+
 export const VocabCardSchema = z.object({
   /** The word as written, so progress survives edits to the card. */
   id: Text,
+  /** Missing on cards uploaded before the words were sorted. */
+  type: WordTypeSchema.optional(),
   kana: Text,
   /** The word with its kanji, or empty when it is written in kana. */
   ja: z.string(),
@@ -160,9 +167,12 @@ export function undoSwipe(state: DeckState): DeckState {
   };
 }
 
-/** Learn every card again; the counts stay. */
+/** Learn these cards again; their counts stay, and so do the other cards. */
 export function restartDeck(ids: readonly string[], state: DeckState): DeckState {
-  const stats = Object.fromEntries(Object.entries(state.stats).map(([id, s]) => [id, { ...s, known: false }]));
+  const own = new Set(ids);
+  const stats = Object.fromEntries(
+    Object.entries(state.stats).map(([id, s]) => [id, own.has(id) ? { ...s, known: false } : s]),
+  );
   return { queue: [...ids], stats, last: null };
 }
 

@@ -6,10 +6,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ProgressBar } from "@/components/exams/ProgressBar";
 import { Loading } from "@/components/lms/Loading";
-import { PERCENT, WORKBOOK_KANJI_PART } from "@/constants/app";
+import { PERCENT, WORKBOOK_KANJI_PART, WORKBOOK_VOCAB_PART } from "@/constants/app";
 import { FLASHCARD } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
-import { DECKS, deckTotals, type Deck, type Flashcards } from "@/domain/flashcards";
+import { DECKS, deckTotals, WORD_TYPES, type Deck, type Flashcards, type WordType } from "@/domain/flashcards";
 import type { Workbook } from "@/domain/workbook";
 import { flashcardRecordsQuery, kanjiPicturesQuery, loadQuiz, storeQuiz, useDeckSaver, type DeckRecord } from "@/lib/flashcards";
 import { CardTable } from "./CardTable";
@@ -27,6 +27,9 @@ function VocabDeck({ workbook, flashcards: { vocab }, studentId, record }: Lesso
   const ids = useMemo(() => vocab.map((c) => c.id), [vocab]);
   const { save, failed } = useDeckSaver(studentId, workbook.lesson, "vocab", ids);
   const [isQuiz, setIsQuiz] = useState(() => loadQuiz(studentId, workbook.id, ids) !== null);
+  /** Word type being learned; null = every word. */
+  const [type, setType] = useState<WordType | null>(null);
+  const hasExercises = workbook.parts.some((p) => p.id === WORKBOOK_VOCAB_PART);
   if (isQuiz) {
     return (
       <WordQuiz
@@ -41,25 +44,70 @@ function VocabDeck({ workbook, flashcards: { vocab }, studentId, record }: Lesso
       />
     );
   }
+  const types = WORD_TYPES.filter((t) => vocab.some((c) => c.type === t));
+  const cards = type ? vocab.filter((c) => c.type === type) : vocab;
   return (
-    <DeckView
-      cards={vocab}
-      record={record}
-      saveFailed={failed}
-      onChange={save}
-      front={(card) => <VocabFront card={card} />}
-      back={(card) => <VocabBack card={card} />}
-      exercise={({ className, disabled }) => (
-        <button
-          type="button"
-          className={className}
-          disabled={disabled}
-          onClick={() => setIsQuiz(true)}
+    <>
+      {types.length > 1 && (
+        <div
+          role="group"
+          aria-label={FLASHCARD.typeFilter}
+          className="panel flex flex-wrap gap-2 p-3"
         >
-          {FLASHCARD.exercise}
-        </button>
+          {[null, ...types].map((t) => {
+            const own = deckTotals(
+              vocab.filter((c) => t === null || c.type === t).map((c) => c.id),
+              record.stats,
+            );
+            return (
+              <button
+                key={t ?? "all"}
+                type="button"
+                aria-pressed={type === t}
+                className="choice bg-surface px-3 py-1 text-sm"
+                onClick={() => setType(t)}
+              >
+                {t ? FLASHCARD.wordTypes[t] : FLASHCARD.allTypes}{" "}
+                <span className="text-muted">
+                  {own.known}/{own.total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       )}
-    />
+      <DeckView
+        key={type ?? "all"}
+        cards={cards}
+        record={record}
+        saveFailed={failed}
+        onChange={save}
+        front={(card) => <VocabFront card={card} />}
+        back={(card) => <VocabBack card={card} />}
+        exercise={
+          type && !hasExercises
+            ? undefined
+            : ({ className, disabled }) =>
+                type && !disabled ? (
+                  <Link
+                    href={ROUTES.workbookPart(workbook.id, WORKBOOK_VOCAB_PART)}
+                    className={className}
+                  >
+                    {FLASHCARD.exercise}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className={className}
+                    disabled={disabled}
+                    onClick={() => setIsQuiz(true)}
+                  >
+                    {FLASHCARD.exercise}
+                  </button>
+                )
+        }
+      />
+    </>
   );
 }
 

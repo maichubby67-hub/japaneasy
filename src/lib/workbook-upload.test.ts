@@ -63,4 +63,41 @@ describe("flashcards in a package", () => {
     // Cards without their lesson have nowhere to go.
     expect(mergeLessons(only, [])).toEqual([]);
   });
+
+  describe("exercises made from the words", () => {
+    const part = {
+      id: "tv",
+      title: "Từ vựng",
+      groups: [
+        {
+          id: "26-TV-V1",
+          title: "Động từ",
+          items: [
+            { id: "26-TV-V1-1", kind: "blanks", prompt: "ăn", inline: false, blanks: [{ mode: "sentence", keys: ["食べます", "たべます"], keyText: "{食|た}べます" }] },
+          ],
+        },
+      ],
+    };
+    const zip = (p: unknown) =>
+      readWorkbookPackage(zipSync({ "flashcards/bai-26.json": json({ ...SAMPLE_FLASHCARDS, part: p }), ...pictures }));
+
+    it("puts them first in the lesson and keeps them when the lesson is replaced", () => {
+      const found = zip(part);
+      if (!found) throw new Error("package not read");
+      expect(found.problems).toEqual([]);
+      const [merged] = mergeLessons(found, [plain]);
+      expect(merged.parts.map((p) => p.id)).toEqual(["tv", ...plain.parts.map((p) => p.id)]);
+      expect(merged.flashcards).toEqual(SAMPLE_FLASHCARDS);
+      expect(mergeLessons(found, [merged])).toEqual([merged]);
+      const lesson = readWorkbookPackage(zipSync({ "bai-26.json": json(plain) }));
+      expect(lesson && mergeLessons(lesson, [merged])).toEqual([merged]);
+    });
+
+    it("checks them like the exercises of a lesson", () => {
+      expect(zip({ ...part, id: "rb" })?.problems[0]).toContain("flashcards/bai-26.json: part");
+      const noReading = structuredClone(part);
+      noReading.groups[0].items[0].blanks[0].keyText = "食べます";
+      expect(zip(noReading)?.problems).toContain("flashcards/bai-26.json: no furigana: 食べます");
+    });
+  });
 });

@@ -61,6 +61,8 @@ describe("learning a deck", () => {
     const again = restartDeck(ids, done);
     expect(again.queue).toEqual(ids);
     expect(deckTotals(ids, again.stats)).toEqual({ known: 0, total: 3, flips: 3 });
+    // Only one word type: the other cards stay known.
+    expect(deckTotals(ids, restartDeck(["b"], done).stats).known).toBe(2);
   });
 
   it("counts only cards the lesson still has, hardest first", () => {

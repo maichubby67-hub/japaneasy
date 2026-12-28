@@ -1,6 +1,6 @@
 // Turns the lesson homework in private lesson files (table workbooks) into exercise-bank rows, so
 // homework and the live classroom share one set of questions.
-import { WORKBOOK_SESSION_ONE_PARTS, WORKBOOK_KANJI_PART } from "@/constants/app";
+import { WORKBOOK_KANJI_PART, WORKBOOK_SESSION_ONE_PARTS, WORKBOOK_VOCAB_PART } from "@/constants/app";
 import {
   groupResultId,
   itemPoints,
@@ -60,6 +60,11 @@ function itemPrompt(item: WorkbookItem): string {
   return item.cells.flatMap((c) => ("given" in c ? [c.given] : [])).join(" / ");
 }
 
+function skillOf(partId: string): NonNullable<QuestionInsert["skill"]> {
+  if (partId === WORKBOOK_KANJI_PART) return "kanji";
+  return partId === WORKBOOK_VOCAB_PART ? "vocab" : "grammar";
+}
+
 export function workbookQuestionRows(
   workbooks: readonly Workbook[],
   exerciseIdByRef: ReadonlyMap<string | null, string>,
@@ -72,7 +77,7 @@ export function workbookQuestionRows(
       position,
       lesson: workbook.lesson,
       session: sessionNo,
-      skill: part.id === WORKBOOK_KANJI_PART ? ("kanji" as const) : ("grammar" as const),
+      skill: skillOf(part.id),
       kind: item.kind,
       prompt: itemPrompt(item),
       choices: item.kind === "choice" ? item.choices : null,

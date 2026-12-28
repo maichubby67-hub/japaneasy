@@ -41,6 +41,8 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 
 /** Workbook parts practised after session 1 (grammar + kanji); the rest belong to session 2. */
 export const WORKBOOK_KANJI_PART = "kj";
+/** The words of the lesson as exercises by word type; it comes with the flashcards. */
+export const WORKBOOK_VOCAB_PART = "tv";
 /** Romaji below the text helps beginners up to this lesson (the teacher's rule). */
 export const LAST_ROMAJI_LESSON = 8;
 /** Options of a multiple-choice flashcard question. */
@@ -54,7 +56,12 @@ export const FLASHCARD_TAP_PX = 8;
 export const FLASHCARD_LEAVE_MS = 220;
 /** Progress is saved once the student pauses this long, so quick swiping sends one request. */
 export const FLASHCARD_SAVE_DELAY_MS = 1500;
-export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
+export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set([
+  WORKBOOK_VOCAB_PART,
+  "renshuu",
+  "rb",
+  WORKBOOK_KANJI_PART,
+]);
 
 // Progress by teaching session
 /** A grammar point the class answers below this accuracy is marked for review. */
