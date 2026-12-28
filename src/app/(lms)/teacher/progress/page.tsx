@@ -2,10 +2,11 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { FlashcardStudents } from "@/components/flashcards/FlashcardStudents";
 import { Loading } from "@/components/lms/Loading";
 import { SessionList } from "@/components/portal/SessionList";
 import { SessionResults } from "@/components/portal/SessionResults";
-import { SESSION_PROGRESS } from "@/constants/labels.vi";
+import { FLASHCARD, SESSION_PROGRESS } from "@/constants/labels.vi";
 import { dayOf } from "@/domain/calendar";
 import { JLPT_LEVELS, type JlptLevel } from "@/domain/workbook";
 import { loadSessionProgress } from "@/lib/session-reports";
@@ -15,8 +16,33 @@ const FILTERS: { level: JlptLevel["level"] | null; label: string }[] = [
   ...JLPT_LEVELS.map(({ level }) => ({ level, label: level })),
 ];
 
-/** Results by teaching session: the taught sessions beside the results of the chosen one. */
+type View = keyof typeof FLASHCARD.view;
+const VIEWS: readonly View[] = ["sessions", "flashcards"];
+
 export default function TeacherProgressPage() {
+  const [view, setView] = useState<View>("sessions");
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2">
+        {VIEWS.map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            className="choice bg-surface px-4 py-1.5"
+            onClick={() => setView(v)}
+          >
+            {FLASHCARD.view[v]}
+          </button>
+        ))}
+      </div>
+      {view === "sessions" ? <SessionsProgress /> : <FlashcardStudents />}
+    </div>
+  );
+}
+
+/** Results by teaching session: the taught sessions beside the results of the chosen one. */
+function SessionsProgress() {
   const today = dayOf(new Date());
   const [level, setLevel] = useState<JlptLevel["level"] | null>(null);
   const [pages, setPages] = useState(1);

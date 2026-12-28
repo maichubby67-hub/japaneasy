@@ -15,3 +15,5 @@ Run the migrations and permission checks on a throwaway local Postgres, never on
 11. `live_rls.sql` (live class: who runs it, listens and answers; repeated and late requests)
 12. `20261231000000_private_workbooks.sql`
 13. `workbooks_rls.sql` (lesson homework and its pictures: class members read, only the admin changes)
+14. `20270101000000_flashcard_progress.sql`
+15. `flashcards_rls.sql` (flashcard progress: students keep their own, the class teacher reads it)

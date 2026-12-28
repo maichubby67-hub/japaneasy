@@ -12,7 +12,7 @@ const path = process.env.WORKBOOK_ZIP;
 describe.skipIf(!path)("lesson package", () => {
   it("has no problems", () => {
     const found = readWorkbookPackage(readFileSync(path ?? ""));
-    expect(found?.workbooks.length).toBeGreaterThan(0);
+    expect((found?.workbooks.length ?? 0) + (found?.flashcards.size ?? 0)).toBeGreaterThan(0);
     expect(found?.problems).toEqual([]);
   });
 });

@@ -1,19 +1,23 @@
 "use client";
 
 import { strFromU8, unzipSync } from "fflate";
-import { WORKBOOK_IMAGE_BUCKET } from "@/constants/app";
+import type { z } from "zod";
+import { WORKBOOK_IMAGE_BUCKET, WORKBOOK_UPLOAD_BATCH } from "@/constants/app";
+import { flashcardProblems, FlashcardsSchema, kanjiPictures, type Flashcards } from "@/domain/flashcards";
 import { workbookOutline, WorkbookSchema, type Workbook } from "@/domain/workbook";
 import { workbookProblems } from "@/domain/workbook-checks";
 import type { Json } from "@/lib/supabase/database.types";
 import { getSupabase } from "@/lib/supabase/client";
-import { workbookImagePath } from "@/lib/workbooks";
+import { loadWorkbooks, workbookImagePath } from "@/lib/workbooks";
 
 const IMAGE_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
 /** Pictures sent at the same time. */
-const PARALLEL_UPLOADS = 6;
+const PARALLEL_UPLOADS = 12;
 
 export interface WorkbookPackage {
   workbooks: Workbook[];
+  /** Flashcards by the id of their lesson, e.g. "bai-2". */
+  flashcards: Map<string, Flashcards>;
   /** Pictures by their path in the bucket, e.g. "bai-2/b94a.png". */
   images: Map<string, Uint8Array<ArrayBuffer>>;
   /** What is wrong with the files; nothing is stored unless this is empty. */
@@ -22,10 +26,13 @@ export interface WorkbookPackage {
 
 const imagePathsOf = (wb: Workbook) =>
   wb.parts.flatMap((p) => p.groups.flatMap((g) => (g.images ?? []).map((i) => workbookImagePath(i.src))));
+const cardPathsOf = (cards: Flashcards) =>
+  cards.kanji.flatMap((c) => kanjiPictures(c).map((i) => workbookImagePath(i.src)));
 
 /**
- * Read a lesson package: a .zip with "bai-<n>.json" files and their pictures
- * under "images/bai-<n>/". Null when it holds no lesson at all.
+ * Read a lesson package: a .zip with "bai-<n>.json" lessons, "flashcards/bai-<n>.json"
+ * cards for them, or both, and their pictures under "images/bai-<n>/" and
+ * "images/kanji-<n>/". Null when it holds none of these.
  */
 export function readWorkbookPackage(zip: Uint8Array): WorkbookPackage | null {
   let files: ReturnType<typeof unzipSync>;
@@ -36,40 +43,76 @@ export function readWorkbookPackage(zip: Uint8Array): WorkbookPackage | null {
   }
   const names = Object.keys(files);
   const images = new Map(
-    names.filter((n) => /^images\/bai-\d+\/[\w.-]+$/u.test(n)).map((n) => [n.replace("images/", ""), new Uint8Array(files[n])]),
+    names
+      .filter((n) => /^images\/(?:bai|kanji)-\d+\/[\w.-]+$/u.test(n))
+      .map((n) => [n.replace("images/", ""), new Uint8Array(files[n])]),
   );
   const problems: string[] = [];
+
+  /** One parsed file, or null with its problems noted. */
+  function read<T>(name: string, schema: z.ZodType<T>, check: (value: T) => string[], pictures: (value: T) => string[]) {
+    let raw: unknown;
+    try {
+      raw = JSON.parse(strFromU8(files[name]));
+    } catch {
+      problems.push(`${name}: JSON`);
+      return null;
+    }
+    const parsed = schema.safeParse(raw);
+    if (!parsed.success) {
+      problems.push(...parsed.error.issues.map((i) => `${name}: ${i.path.join(".")} ${i.message}`));
+      return null;
+    }
+    const missing = pictures(parsed.data).filter((path) => !images.has(path));
+    problems.push(...[...check(parsed.data), ...missing].map((p) => `${name}: ${p}`));
+    return parsed.data;
+  }
+
   const workbooks = names
     .filter((n) => /^bai-\d+\.json$/u.test(n))
-    .flatMap((name) => {
-      let raw: unknown;
-      try {
-        raw = JSON.parse(strFromU8(files[name]));
-      } catch {
-        problems.push(`${name}: JSON`);
-        return [];
-      }
-      const parsed = WorkbookSchema.safeParse(raw);
-      if (!parsed.success) {
-        problems.push(...parsed.error.issues.map((i) => `${name}: ${i.path.join(".")} ${i.message}`));
-        return [];
-      }
-      const missing = imagePathsOf(parsed.data).filter((path) => !images.has(path));
-      problems.push(
-        ...workbookProblems(parsed.data).map((p) => `${name}: ${p}`),
-        ...missing.map((path) => `${name}: ${path}`),
-      );
-      return [parsed.data];
-    })
+    .flatMap((name) => read(name, WorkbookSchema, workbookProblems, imagePathsOf) ?? [])
     .sort((a, b) => a.lesson - b.lesson);
-  return workbooks.length + problems.length === 0 ? null : { workbooks, images, problems };
+  const flashcards = new Map(
+    names.flatMap((name) => {
+      const id = /^flashcards\/(bai-\d+)\.json$/u.exec(name)?.[1];
+      const cards = id && read(name, FlashcardsSchema, flashcardProblems, cardPathsOf);
+      return id && cards ? [[id, cards] as const] : [];
+    }),
+  );
+  return workbooks.length + flashcards.size + problems.length === 0 ? null : { workbooks, flashcards, images, problems };
 }
 
-/** Store the lessons and their pictures; lessons already in the bank are replaced. */
-export async function storeWorkbookPackage({ workbooks, images }: WorkbookPackage): Promise<void> {
+/** Lessons of a package, with or without their exercises. */
+export const packageLessonIds = ({ workbooks, flashcards }: WorkbookPackage): string[] => [
+  ...new Set([...workbooks.map((wb) => wb.id), ...flashcards.keys()]),
+];
+
+/**
+ * What each lesson becomes: exercises and flashcards are replaced apart, so
+ * uploading one never drops the other. Cards for a lesson that is not in the
+ * bank are left out.
+ */
+export function mergeLessons({ workbooks, flashcards }: WorkbookPackage, stored: readonly Workbook[]): Workbook[] {
+  const old = new Map(stored.map((wb) => [wb.id, wb]));
+  const sent = new Map(workbooks.map((wb) => [wb.id, wb]));
+  return [...new Set([...sent.keys(), ...flashcards.keys()])].flatMap((id) => {
+    const lesson = sent.get(id) ?? old.get(id);
+    const cards = flashcards.get(id) ?? sent.get(id)?.flashcards ?? old.get(id)?.flashcards;
+    return lesson ? [{ ...lesson, ...(cards && { flashcards: cards }) }] : [];
+  });
+}
+
+/** Store the lessons and their pictures. Returns the lessons whose cards have no lesson to go to. */
+export async function storeWorkbookPackage(found: WorkbookPackage): Promise<string[]> {
   const supabase = getSupabase();
+  const ids = packageLessonIds(found);
+  const lessons = mergeLessons(found, await loadWorkbooks(ids));
+  const orphans = ids.filter((id) => !lessons.some((wb) => wb.id === id));
+  if (orphans.length > 0) return orphans;
+
   // Pictures first, so no lesson is ever shown without them.
-  const paths = [...new Set(workbooks.flatMap(imagePathsOf))];
+  const { workbooks, flashcards, images } = found;
+  const paths = [...new Set([...workbooks.flatMap(imagePathsOf), ...[...flashcards.values()].flatMap(cardPathsOf)])];
   for (let i = 0; i < paths.length; i += PARALLEL_UPLOADS) {
     await Promise.all(
       paths.slice(i, i + PARALLEL_UPLOADS).map(async (path) => {
@@ -84,16 +127,19 @@ export async function storeWorkbookPackage({ workbooks, images }: WorkbookPackag
       }),
     );
   }
-  await supabase
-    .from("workbooks")
-    .upsert(
-      workbooks.map((wb) => ({
-        id: wb.id,
-        lesson: wb.lesson,
-        outline: workbookOutline(wb) as Json,
-        content: wb as unknown as Json,
-        updated_at: new Date().toISOString(),
-      })),
-    )
-    .throwOnError();
+  for (let i = 0; i < lessons.length; i += WORKBOOK_UPLOAD_BATCH) {
+    await supabase
+      .from("workbooks")
+      .upsert(
+        lessons.slice(i, i + WORKBOOK_UPLOAD_BATCH).map((wb) => ({
+          id: wb.id,
+          lesson: wb.lesson,
+          outline: workbookOutline(wb) as Json,
+          content: wb as unknown as Json,
+          updated_at: new Date().toISOString(),
+        })),
+      )
+      .throwOnError();
+  }
+  return [];
 }

@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { inputClass } from "@/components/lms/fields";
 import { BANK } from "@/constants/labels.vi";
-import { readWorkbookPackage, storeWorkbookPackage } from "@/lib/workbook-upload";
+import { packageLessonIds, readWorkbookPackage, storeWorkbookPackage } from "@/lib/workbook-upload";
 
 /** Put lessons copied from the textbooks into the exercise bank, many at a time. */
 export function WorkbookUpload() {
@@ -13,8 +13,9 @@ export function WorkbookUpload() {
   const upload = useMutation({
     mutationFn: async (zip: File) => {
       const found = readWorkbookPackage(new Uint8Array(await zip.arrayBuffer()));
-      if (found && found.problems.length === 0) await storeWorkbookPackage(found);
-      return found;
+      if (!found || found.problems.length > 0) return found;
+      const orphans = await storeWorkbookPackage(found);
+      return { ...found, problems: orphans.map(BANK.uploadNoLesson) };
     },
     onSuccess: () =>
       Promise.all(
@@ -59,7 +60,7 @@ export function WorkbookUpload() {
       >
         {upload.isError && <p>{BANK.uploadFailed}</p>}
         {found === null && <p>{BANK.uploadBadFile}</p>}
-        {found && found.problems.length === 0 && <p>{BANK.uploaded(found.workbooks.length)}</p>}
+        {found && found.problems.length === 0 && <p>{BANK.uploaded(packageLessonIds(found).length)}</p>}
         {found && found.problems.length > 0 && (
           <>
             <p>{BANK.uploadProblems}</p>

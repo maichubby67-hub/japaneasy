@@ -2,6 +2,7 @@ import { toHiragana, toKana } from "wanakana";
 import { z } from "zod";
 import { N4_FIRST_LESSON, N4_LAST_LESSON, N5_FIRST_LESSON, N5_LESSON_COUNT, PERCENT } from "@/constants/app";
 import type { ExamResult } from "./exams";
+import { FlashcardsSchema } from "./flashcards";
 
 /**
  * V1 lesson homework ("workbook"): a lesson split into parts (練習B, 問題,
@@ -112,6 +113,8 @@ export const WorkbookSchema = z.object({
   lesson: z.number().int().positive(),
   title: z.string().min(1),
   parts: z.array(WorkbookPartSchema).min(1),
+  /** Uploaded apart from the lesson; see src/lib/workbook-upload.ts. */
+  flashcards: FlashcardsSchema.optional(),
 });
 export type Workbook = z.infer<typeof WorkbookSchema>;
 

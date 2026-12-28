@@ -39,6 +39,19 @@ export const MATERIAL_KINDS = ["slide", "document", "link"] as const;
 export const WORKBOOK_KANJI_PART = "kj";
 /** Romaji below the text helps beginners up to this lesson (the teacher's rule). */
 export const LAST_ROMAJI_LESSON = 8;
+/** The flashcards of a lesson, opened like one of its parts. */
+export const FLASHCARD_PART = "flashcard";
+/** Options of a multiple-choice flashcard question. */
+export const FLASHCARD_CHOICES = 4;
+/** Kana a word may have before the front of its card uses the smaller type. */
+export const LONG_WORD_LENGTH = 8;
+/** How far a card is dragged before it counts as a swipe, and how little still counts as a tap. */
+export const FLASHCARD_SWIPE_PX = 90;
+export const FLASHCARD_TAP_PX = 8;
+/** How long a swiped card takes to leave (the transition in globals.css). */
+export const FLASHCARD_LEAVE_MS = 220;
+/** Progress is saved once the student pauses this long, so quick swiping sends one request. */
+export const FLASHCARD_SAVE_DELAY_MS = 1500;
 export const WORKBOOK_SESSION_ONE_PARTS: ReadonlySet<string> = new Set(["renshuu", "rb", WORKBOOK_KANJI_PART]);
 
 // Progress by teaching session
@@ -90,6 +103,8 @@ export const BYTES_PER_MB = 1024 * 1024;
 export const PDF_BUCKET = "pdf-imports";
 /** Private storage of the textbook pictures used in lesson homework. */
 export const WORKBOOK_IMAGE_BUCKET = "workbook-images";
+/** Lessons sent to the database in one request. */
+export const WORKBOOK_UPLOAD_BATCH = 10;
 /** Start of every picture path inside a workbook file; the rest is the path in the bucket. */
 export const WORKBOOK_IMAGE_PREFIX = "/workbooks/";
 /** How long an opened picture link works, and how long the page keeps using it. */
@@ -117,6 +132,8 @@ export const EXAM_STORAGE_KEYS = {
   results: "japaneasy.v1.results",
   /** Unsubmitted answers: `${draftPrefix}${username}:${resultId}`. */
   draftPrefix: "japaneasy.v1.draft:",
+  /** A flashcard exercise left halfway: `${flashcardQuizPrefix}${studentId}:${workbookId}`. */
+  flashcardQuizPrefix: "japaneasy.v1.flashcard-quiz:",
   /** Palette the student picked on this device (one of PALETTES). */
   palette: "japaneasy.v1.palette",
   /** Palette of the teacher pages on this device (one of PALETTES). */

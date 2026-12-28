@@ -519,6 +519,32 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["session_reports"]["Insert"]>;
         Relationships: [];
       };
+      flashcard_progress: {
+        Row: {
+          student_id: string;
+          lesson: number;
+          deck: string;
+          known: number;
+          total: number;
+          flips: number;
+          best_score: number | null;
+          cards: Json;
+          updated_at: string;
+        };
+        Insert: {
+          student_id: string;
+          lesson: number;
+          deck: string;
+          known?: number;
+          total: number;
+          flips?: number;
+          best_score?: number | null;
+          cards?: Json;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["flashcard_progress"]["Insert"]>;
+        Relationships: [];
+      };
       study_days: {
         Row: {
           student_id: string;

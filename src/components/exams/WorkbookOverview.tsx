@@ -2,19 +2,23 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { FlashcardTile } from "@/components/flashcards/FlashcardTile";
 import { EXAM } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
 import { latestResult, type ExamResult } from "@/domain/exams";
+import type { Flashcards } from "@/domain/flashcards";
 import { lessonProgress, partProgress, percentScore, type WorkbookOutline } from "@/domain/workbook";
 import { ProgressBar } from "./ProgressBar";
 
 /** The parts of one lesson with progress (exercises submitted) and scores. */
 export function WorkbookOverview({
   workbook,
+  flashcards,
   username,
   results,
 }: {
   workbook: WorkbookOutline;
+  flashcards?: Flashcards;
   username: string;
   results: ExamResult[];
 }) {
@@ -46,6 +50,13 @@ export function WorkbookOverview({
         </p>
       </section>
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {flashcards && (
+          <FlashcardTile
+            workbook={workbook}
+            flashcards={flashcards}
+            studentId={username}
+          />
+        )}
         {workbook.parts.map((part) => {
           const p = partProgress(workbook, part, latestOf);
           return (

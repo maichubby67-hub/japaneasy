@@ -188,6 +188,23 @@ ruby rt {
   transform: rotateY(180deg);
 }
 
+/* A flashcard follows the finger, then leaves to its side (FLASHCARD_LEAVE_MS). */
+.swipe-card {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transform: translateX(var(--swipe-x, 0)) rotate(var(--swipe-turn, 0deg));
+  transition: transform 0.22s, opacity 0.22s;
+}
+.swipe-card[data-state="dragging"] {
+  transition: none;
+  cursor: grabbing;
+}
+.swipe-card[data-state="left"],
+.swipe-card[data-state="right"] {
+  opacity: 0;
+}
+
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
@@ -198,6 +215,7 @@ ruby rt {
 @media (prefers-reduced-motion: reduce) {
   .pop,
   .flip,
+  .swipe-card,
   .pill {
     animation: none;
     transition: none;
