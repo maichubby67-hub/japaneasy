@@ -9,10 +9,13 @@ import { Loading } from "@/components/lms/Loading";
 import { PartPicker } from "@/components/portal/PartPicker";
 import { LIVE, LMS } from "@/constants/labels.vi";
 import { ROUTES } from "@/constants/routes";
+import type { LiveMode } from "@/domain/live-class";
 import { dayOf } from "@/domain/calendar";
 import { JLPT_LEVELS } from "@/domain/workbook";
 import { createLiveSession, loadLiveSetup } from "@/lib/live-class";
 import { LiveStage } from "./LiveStage";
+
+const MODES: readonly LiveMode[] = ["self_paced", "guided"];
 
 /** Pick the class and the exercises; the class of today and its lesson are picked already. */
 export function LiveSetup() {
@@ -26,6 +29,7 @@ export function LiveSetup() {
   const [pickedClass, setPickedClass] = useState<string | null>(null);
   const [pickedLesson, setPickedLesson] = useState<number | null>(null);
   const [refs, setRefs] = useState<string[]>([]);
+  const [mode, setMode] = useState<LiveMode>("self_paced");
   const create = useMutation({
     mutationFn: (args: Parameters<typeof createLiveSession>) => createLiveSession(...args),
     onSuccess: (id) => router.replace(ROUTES.teacherLiveSession(id)),
@@ -128,18 +132,35 @@ export function LiveSetup() {
                 />
               ))}
             </div>
+            <div
+              role="group"
+              aria-label={LIVE.mode}
+              className="flex flex-wrap gap-3"
+            >
+              {MODES.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={m === mode}
+                  className="choice w-auto text-lg"
+                  onClick={() => setMode(m)}
+                >
+                  {LIVE.modes[m]}
+                </button>
+              ))}
+            </div>
             <div className="sticky bottom-0 flex flex-wrap items-center gap-3 bg-surface py-2">
               <button
                 type="button"
                 className="pill bg-primary px-8 text-xl"
                 disabled={questionCount === 0 || create.isPending}
-                onClick={() => create.mutate([cls.id, cls.today?.id ?? null, refs])}
+                onClick={() => create.mutate([cls.id, cls.today?.id ?? null, refs, mode])}
               >
                 <Play
                   aria-hidden
                   size={20}
                 />
-                {create.isPending ? LIVE.opening : LIVE.openRoom(questionCount)}
+                {create.isPending ? LIVE.opening : LIVE.openRoom[mode](questionCount)}
               </button>
               {create.isError && <span role="alert">{LIVE.actionFailed}</span>}
             </div>

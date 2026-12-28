@@ -26,6 +26,8 @@ export interface GroupViewProps {
   answers: Record<string, WorkbookAnswer>;
   /** After submitting: answers are locked and right/wrong is shown. */
   locked: boolean;
+  /** Live class: said instead of the score or the submit button. Answers can only be read. */
+  notice?: string;
   onAnswer: (itemId: string, answer: WorkbookAnswer) => void;
   onSubmit: () => void;
   /** Left out when the first submission is the one that counts. */
@@ -450,7 +452,7 @@ export function ExerciseContext({ group }: { group: WorkbookGroup }) {
 
 /** One exercise with its own submit: header, items, then submit or the result. */
 export function WorkbookGroupView(props: GroupViewProps) {
-  const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake, submitting = false, problem } = props;
+  const { group, numberOf, answers, locked, onAnswer, onSubmit, onRetake, submitting = false, problem, notice } = props;
   const isTable = group.items.every((i) => i.kind === "table");
   const answered = group.items.filter((item) => isItemAnswered(item, answers[item.id])).length;
   const total = group.items.length;
@@ -474,7 +476,10 @@ export function WorkbookGroupView(props: GroupViewProps) {
         <ExerciseContext group={group} />
       </header>
 
-      <div className="@container p-4 md:p-5">
+      <fieldset
+        disabled={notice !== undefined}
+        className="@container min-w-0 p-4 md:p-5"
+      >
         {isTable ? (
           <ConjugationTable {...props} />
         ) : (
@@ -493,10 +498,12 @@ export function WorkbookGroupView(props: GroupViewProps) {
             )}
           </div>
         )}
-      </div>
+      </fieldset>
 
       <footer className="flex flex-wrap items-center gap-3 border-t border-[color:var(--line)] px-4 py-3 md:px-5">
-        {locked ? (
+        {notice !== undefined ? (
+          <p className={`rounded-2xl px-4 py-2 font-bold ${locked ? "bg-stripe" : "bg-[color:var(--pick)]"}`}>{notice}</p>
+        ) : locked ? (
           <>
             <span className={`pill ${grade.score === grade.maxScore ? "bg-good" : "bg-surface"}`}>
               {grade.score === grade.maxScore ? (

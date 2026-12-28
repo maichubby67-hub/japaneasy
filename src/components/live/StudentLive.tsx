@@ -11,6 +11,7 @@ import { isItemAnswered, itemPoints, itemScore } from "@/domain/workbook";
 import { useStudentLive } from "@/lib/live-class";
 import { LiveQuestion } from "./LiveQuestion";
 import { LiveStage } from "./LiveStage";
+import { SelfPacedWork } from "./SelfPacedWork";
 
 function Message({ children }: { children: React.ReactNode }) {
   return (
@@ -23,13 +24,21 @@ function Message({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The student's screen of the live class. It only follows the teacher. */
+/** The student's screen of the live class: follows the teacher, or works alone in a self-paced class. */
 export function StudentLive() {
   const { state, submit } = useStudentLive();
   if (state.isPending) return <Loading />;
   const live = state.data;
   const room = live?.room;
   const question = room?.question;
+  if (room?.mode === "self_paced") {
+    return (
+      <SelfPacedWork
+        key={room.id}
+        room={room}
+      />
+    );
+  }
 
   const body = () => {
     if (!room || isEnded(room)) {

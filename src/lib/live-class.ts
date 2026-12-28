@@ -1,6 +1,6 @@
 "use client";
 
-import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   DB_PAGE_ROWS,
   LIVE_FALLBACK_POLL_MS,
@@ -19,17 +19,21 @@ import {
   mergeStudentState,
   mergeTeacherState,
   singleQuestionContent,
+  toExercises,
   toPublicContent,
+  toStudentExercises,
   withAnswer,
   withRoom,
   type LiveAnswerRequest,
   type LiveAnswerResponse,
   type LiveAnswerRow,
   type LiveContent,
+  type LiveMode,
   type LiveRoom,
   type LiveStep,
   type LiveStudentState,
   type LiveTeacherState,
+  type LiveWorkQuestion,
 } from "@/domain/live-class";
 import { groupResultId, mainClasses, WorkbookGroupSchema } from "@/domain/workbook";
 import { freezeExercises, groupBank, workbookIdsOf } from "@/lib/exercise-bank";
@@ -108,7 +112,7 @@ async function loadContents(refs: readonly string[]): Promise<LiveContent[]> {
   return [...exercises, ...singles.map((r) => singleQuestionContent(rowToQuestion(r), BANK.lesson(r.lesson)))];
 }
 
-export async function createLiveSession(classId: string, classSessionId: string | null, refs: string[]) {
+export async function createLiveSession(classId: string, classSessionId: string | null, refs: string[], mode: LiveMode) {
   const contents = await loadContents(refs);
   const { data } = await getSupabase()
     .rpc("live_create", {
@@ -119,6 +123,7 @@ export async function createLiveSession(classId: string, classSessionId: string 
         snapshot: c,
         publicSnapshot: toPublicContent(c),
       })) as unknown as Json,
+      p_mode: mode,
     })
     .throwOnError();
   return data;
@@ -160,11 +165,13 @@ async function loadLiveClass(sessionId: string) {
     .in("id", enrolled.map((e) => e.student_id))
     .order("full_name")
     .throwOnError();
+  const contents = questions.map((q) => ({ id: q.id, content: WorkbookGroupSchema.parse(q.snapshot) }));
   return {
     level: cls.level,
     planned: planned && { lesson: planned.lesson, sessionNo: planned.session_no },
     students: students.map((s) => ({ id: s.id, name: s.full_name })),
-    contents: new Map(questions.map((q) => [q.id, WorkbookGroupSchema.parse(q.snapshot)])),
+    contents: new Map(contents.map((c) => [c.id, c.content])),
+    exercises: toExercises(contents),
   };
 }
 
@@ -232,7 +239,20 @@ export function useTeacherLive(sessionId: string) {
       refresh();
     },
   });
-  return { state, control, isListening };
+
+  /** Self-paced class: shows the answers of these questions to every student. */
+  const reveal = useMutation({
+    mutationFn: async (questionIds: string[]) => {
+      const { data } = await getSupabase()
+        .rpc("live_reveal", { p_session: sessionId, p_questions: questionIds })
+        .throwOnError();
+      return data as unknown as LiveRoom;
+    },
+    retry: LIVE_SUBMIT_RETRIES,
+    // The room alone does not say which questions were revealed: read them before the button is free again.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+  });
+  return { state, control, reveal, isListening };
 }
 
 // Student -----------------------------------------------------------------
@@ -251,6 +271,12 @@ export const openLiveQuery = queryOptions({
   },
   refetchInterval: LIVE_LOOKUP_MS,
 });
+
+async function sendAnswer(request: LiveAnswerRequest) {
+  const result = await callFunction<LiveAnswerResponse>("live-answer", request);
+  if (!result.ok) throw new Error(result.reason);
+  return result.data;
+}
 
 const STUDENT_KEY = ["live", "student"];
 
@@ -285,11 +311,7 @@ export function useStudentLive() {
   });
 
   const submit = useMutation({
-    mutationFn: async (request: LiveAnswerRequest) => {
-      const result = await callFunction<LiveAnswerResponse>("live-answer", request);
-      if (!result.ok) throw new Error(result.reason);
-      return result.data;
-    },
+    mutationFn: sendAnswer,
     retry: LIVE_SUBMIT_RETRIES,
     onSuccess: ({ status }, { liveQuestionId, answer }) => {
       if (status === "recorded") {
@@ -302,4 +324,32 @@ export function useStudentLive() {
     },
   });
   return { state, submit };
+}
+
+/** The exercises of a self-paced class; read again whenever the room changes, as when answers are shown. */
+export function useStudentWork({ id, version }: LiveRoom) {
+  return useQuery({
+    queryKey: ["live", "work", id, version],
+    queryFn: async () => {
+      const { data } = await getSupabase().rpc("live_student_work", { p_session: id }).throwOnError();
+      return toStudentExercises(data as unknown as LiveWorkQuestion[]);
+    },
+    placeholderData: keepPreviousData,
+    staleTime: Infinity,
+  });
+}
+
+/** Submits one whole exercise of a self-paced class. */
+export function useSubmitExercise(sessionId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    // Every request keeps its id over the retries, so nothing is stored twice.
+    mutationFn: async (requests: LiveAnswerRequest[]) => {
+      const results = await Promise.all(requests.map(sendAnswer));
+      return results.every((r) => r.status !== "closed");
+    },
+    retry: LIVE_SUBMIT_RETRIES,
+    // Stays pending until the page shows the exercise as submitted.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["live", "work", sessionId] }),
+  });
 }

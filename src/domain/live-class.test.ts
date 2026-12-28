@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   choiceTally,
+  exerciseGrade,
   keyAnswer,
   mergeStudentState,
   mergeTeacherState,
   nextStep,
   singleQuestionContent,
+  toExercises,
   toPublicContent,
+  toStudentExercises,
   withAnswer,
   withRoom,
   type LiveAnswerRow,
@@ -26,6 +29,7 @@ const room = (version: number, id = "q1", state: LiveQuestionState = "open"): Li
   id: "s",
   version,
   status: "active",
+  mode: "guided",
   count: 3,
   question: { id, position: 1, state, content },
 });
@@ -128,5 +132,41 @@ describe("question content", () => {
     const [item] = content.items;
     expect(choiceTally(item, [answer("a"), answer("b"), answer("c", 0)])).toEqual([1, 2]);
     expect(itemScore(item, keyAnswer(item))).toBe(itemPoints(item));
+  });
+});
+
+describe("self-paced class", () => {
+  const work = ["q1", "q2", "q3"].map((id, i) => ({
+    id,
+    revealed: id !== "q3",
+    content: { ...content, id: i < 2 ? "g" : "h", items: [{ ...content.items[0], id: `bank-${id}` }] },
+    answer: id === "q1" ? 0 : null,
+  }));
+  const [first, second] = toExercises(work);
+
+  it("puts the questions of an exercise together under their live ids", () => {
+    expect(first.group.items.map((i) => i.id)).toEqual(["q1", "q2"]);
+    expect([first.firstNumber, second.firstNumber]).toEqual([1, 3]);
+  });
+  it("counts an exercise as submitted and revealed only as a whole", () => {
+    expect(toStudentExercises(work).map((e) => [e.submitted, e.revealed])).toEqual([
+      [null, true],
+      [null, false],
+    ]);
+    // The first choice has index 0, which is an answer too.
+    const all = work.map((q) => ({ ...q, answer: 0 }));
+    expect(toStudentExercises(all)[0].submitted).toEqual({ q1: 0, q2: 0 });
+  });
+  it("grades a student once the whole exercise has arrived", () => {
+    const rows = [answer("a"), answer("a", 0, "q2"), answer("b")];
+    expect(exerciseGrade(first, rows, "a")).toEqual({ score: 1, maxScore: 2 });
+    expect(exerciseGrade(first, rows, "b")).toBeNull();
+  });
+  it("keeps the answers to every question, each once", () => {
+    const own: LiveRoom = { ...room(1), mode: "self_paced", question: null };
+    const state = [answer("a"), answer("a", 0, "q2"), answer("a")].reduce(withAnswer, teacher({ room: own }));
+    expect(state.answers).toHaveLength(2);
+    expect(withRoom(state, { ...own, version: 2 }).answers).toHaveLength(2);
+    expect(mergeTeacherState(state, teacher({ room: own, answers: [answer("b")] })).answers).toHaveLength(3);
   });
 });

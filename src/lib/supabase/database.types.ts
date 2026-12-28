@@ -11,6 +11,7 @@ type QuestionSource = "seed" | "pdf" | "manual" | "workbook";
 type ClassSessionStatus = "planned" | "taught" | "cancelled";
 type LiveSessionStatus = "waiting" | "active" | "paused" | "completed" | "closed";
 type LiveQuestionState = "pending" | "open" | "closed" | "revealed";
+type LiveMode = "guided" | "self_paced";
 type MaterialKind = "slide" | "document" | "link";
 export type CoinReason = "submission" | "milestone";
 type Skill = "grammar" | "kanji" | "vocab" | "reading" | "listening";
@@ -427,6 +428,7 @@ export type Database = {
           teacher_id: string;
           code: string;
           status: LiveSessionStatus;
+          mode: LiveMode;
           current_question_id: string | null;
           version: number;
           created_at: string;
@@ -440,6 +442,7 @@ export type Database = {
           teacher_id: string;
           code: string;
           status?: LiveSessionStatus;
+          mode?: LiveMode;
           current_question_id?: string | null;
           version?: number;
           created_at?: string;
@@ -643,7 +646,9 @@ export type Database = {
         Args: { p_class: string; p_period: "week" | "month" };
         Returns: { student_id: string; full_name: string; avatar: string | null; streak_days: number; coins: number; rank: number }[];
       };
-      live_create: { Args: { p_class: string; p_class_session: string | null; p_questions: Json }; Returns: string };
+      live_create: { Args: { p_class: string; p_class_session: string | null; p_questions: Json; p_mode?: LiveMode }; Returns: string };
+      live_reveal: { Args: { p_session: string; p_questions: string[] }; Returns: Json };
+      live_student_work: { Args: { p_session: string }; Returns: Json };
       live_control: { Args: { p_session: string; p_action: string; p_question?: string }; Returns: Json };
       live_teacher_state: { Args: { p_session: string; p_present_within: string }; Returns: Json };
       live_student_state: { Args: { p_session?: string }; Returns: Json };
@@ -670,6 +675,7 @@ export type Database = {
       class_session_status: ClassSessionStatus;
       live_session_status: LiveSessionStatus;
       live_question_state: LiveQuestionState;
+      live_mode: LiveMode;
       material_kind: MaterialKind;
       coin_reason: CoinReason;
       import_status: "uploaded" | "extracting" | "draft" | "published" | "failed";

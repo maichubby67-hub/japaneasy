@@ -4,12 +4,20 @@ import { z } from "zod";
 import { LIVE_ANSWER_MAX_BOXES, LIVE_ANSWER_MAX_LENGTH } from "@/constants/app";
 import { toPublicItem } from "./homework-exercises";
 import type { Question } from "./types";
-import { blankKeyText, itemBlanks, type WorkbookGroup, type WorkbookItem } from "./workbook";
+import {
+  blankKeyText,
+  itemBlanks,
+  type WorkbookAnswer,
+  type WorkbookGroup,
+  type WorkbookItem,
+} from "./workbook";
 
 /** One question with what surrounds it in its exercise: a group that holds a single item. */
 export type LiveContent = WorkbookGroup;
 
 export type LiveStatus = "waiting" | "active" | "paused" | "completed" | "closed";
+/** guided: the teacher opens one question at a time. self_paced: all are open, each student goes on alone. */
+export type LiveMode = "guided" | "self_paced";
 export type LiveQuestionState = "pending" | "open" | "closed" | "revealed";
 
 /** The complete state every message carries. Answers are blank until the question is revealed. */
@@ -18,7 +26,9 @@ export interface LiveRoom {
   /** Grows with every change, so an older message is recognised and ignored. */
   version: number;
   status: LiveStatus;
+  mode: LiveMode;
   count: number;
+  /** Always null in a self-paced class. */
   question: { id: string; position: number; state: LiveQuestionState; content: LiveContent } | null;
 }
 
@@ -44,7 +54,7 @@ export interface LiveTeacherState {
   questions: { id: string; state: LiveQuestionState }[];
   /** Student ids heard from recently. */
   connected: string[];
-  /** Answers to the current question. */
+  /** Answers to the current question; to every question of a self-paced class. */
   answers: LiveAnswerRow[];
 }
 
@@ -106,10 +116,15 @@ export function mergeStudentState(
   return { room, mine };
 }
 
-function mergeAnswers(known: readonly LiveAnswerRow[], incoming: readonly LiveAnswerRow[], questionId?: string) {
-  const byStudent = new Map<string, LiveAnswerRow>();
-  for (const row of [...known, ...incoming]) if (row.liveQuestionId === questionId) byStudent.set(row.studentId, row);
-  return [...byStudent.values()];
+/** One row per student and question, of the questions this room is about. */
+function mergeAnswers(known: readonly LiveAnswerRow[], incoming: readonly LiveAnswerRow[], room: LiveRoom) {
+  const rows = new Map<string, LiveAnswerRow>();
+  for (const row of [...known, ...incoming]) {
+    if (room.mode === "self_paced" || row.liveQuestionId === room.question?.id) {
+      rows.set(`${row.liveQuestionId} ${row.studentId}`, row);
+    }
+  }
+  return [...rows.values()];
 }
 
 /** Answers are only ever added, so the ones of both sides count. */
@@ -120,7 +135,7 @@ export function mergeTeacherState(known: LiveTeacherState | undefined, incoming:
     room,
     questions: room === incoming.room ? incoming.questions : known.questions,
     connected: incoming.connected,
-    answers: mergeAnswers(known.answers, incoming.answers, room.question?.id),
+    answers: mergeAnswers(known.answers, incoming.answers, room),
   };
 }
 
@@ -131,12 +146,12 @@ export function withRoom(state: LiveTeacherState, incoming: LiveRoom): LiveTeach
     ...state,
     room,
     questions: state.questions.map((q) => (q.id === current?.id ? { ...q, state: current.state } : q)),
-    answers: mergeAnswers(state.answers, [], current?.id),
+    answers: mergeAnswers(state.answers, [], room),
   };
 }
 
 export function withAnswer(state: LiveTeacherState, answer: LiveAnswerRow): LiveTeacherState {
-  return { ...state, answers: mergeAnswers(state.answers, [answer], state.room.question?.id) };
+  return { ...state, answers: mergeAnswers(state.answers, [answer], state.room) };
 }
 
 export type LiveStep =
@@ -166,4 +181,63 @@ export function choiceTally(item: WorkbookItem, answers: readonly LiveAnswerRow[
 /** The answer that fills every box with its key, for showing the solution. */
 export function keyAnswer(item: WorkbookItem): LiveAnswerValue {
   return item.kind === "choice" ? item.correctIndex : itemBlanks(item).map(blankKeyText);
+}
+
+// Self-paced class --------------------------------------------------------
+
+/** One question as the server sends it to a student; the key is in `content` once revealed. */
+export interface LiveWorkQuestion {
+  id: string;
+  revealed: boolean;
+  content: LiveContent;
+  /** What this student submitted. */
+  answer: LiveAnswerValue | null;
+}
+
+/** The questions of one exercise put together again. Its items carry the live question ids. */
+export interface LiveExercise {
+  group: WorkbookGroup;
+  /** Number of its first question, counted over the whole class. */
+  firstNumber: number;
+}
+
+/** Questions of one exercise follow each other and share its id. */
+export function toExercises(questions: readonly { id: string; content: LiveContent }[]): LiveExercise[] {
+  const numbered = questions.map((q, i) => ({ ...q, number: i + 1 }));
+  return [...Map.groupBy(numbered, (q) => q.content.id).values()].map((own) => ({
+    group: { ...own[0].content, items: own.map((q) => ({ ...q.content.items[0], id: q.id })) },
+    firstNumber: own[0].number,
+  }));
+}
+
+export interface LiveStudentExercise {
+  group: WorkbookGroup;
+  firstNumber: number;
+  /** By live question id; null while the exercise is not submitted. */
+  submitted: Record<string, WorkbookAnswer> | null;
+  revealed: boolean;
+}
+
+export function toStudentExercises(work: readonly LiveWorkQuestion[]): LiveStudentExercise[] {
+  const byId = new Map(work.map((q) => [q.id, q]));
+  return toExercises(work).map(({ group, firstNumber }) => {
+    const own = group.items.flatMap((item) => byId.get(item.id) ?? []);
+    return {
+      group,
+      firstNumber,
+      submitted: own.every((q) => q.answer !== null) ? Object.fromEntries(own.map((q) => [q.id, q.answer])) : null,
+      revealed: own.every((q) => q.revealed),
+    };
+  });
+}
+
+/** Points of one student in one exercise; null until all of it has arrived. */
+export function exerciseGrade({ group }: LiveExercise, answers: readonly LiveAnswerRow[], studentId: string) {
+  const ids = new Set(group.items.map((item) => item.id));
+  const own = answers.filter((a) => a.studentId === studentId && ids.has(a.liveQuestionId));
+  if (own.length < ids.size) return null;
+  return {
+    score: own.reduce((sum, a) => sum + a.score, 0),
+    maxScore: own.reduce((sum, a) => sum + a.maxScore, 0),
+  };
 }
