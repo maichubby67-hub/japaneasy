@@ -1,9 +1,9 @@
 import { PORTAL, SCHEDULE } from "@/constants/labels.vi";
-import { lessonSummary } from "@/data/course-plan";
 import { dayOf, deadlineTone, type DeadlineTone } from "@/domain/calendar";
 import type { IsoDate } from "@/domain/types";
 import type { CalendarReview } from "@/lib/course-schedule";
 import type { CalendarHomework, CalendarSession, CalendarWeek } from "@/lib/teacher-calendar";
+import { LessonPoints } from "./LessonPoints";
 
 /** What is open in the panel below the calendar. */
 export type Selection =
@@ -94,7 +94,7 @@ export function EventCard({
 export function SessionTopic({ lesson, sessionNo, content }: { lesson: number; sessionNo: number; content: string }) {
   return (
     <>
-      <span className="block break-words">{lessonSummary(lesson)}</span>
+      <LessonPoints lesson={lesson} />
       <span className="block text-xs text-muted">{PORTAL.sessionTopic(sessionNo, content)}</span>
     </>
   );

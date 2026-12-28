@@ -1,19 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { N4_LAST_LESSON, N5_FIRST_LESSON } from "@/constants/app";
-import { lessonSummary } from "./course-plan";
+import { parseFurigana, plainText } from "@/domain/furigana";
+import { lessonPoints } from "./course-plan";
 
-/** Longer than this fills more than three lines of a calendar column. */
-const LONGEST_SUMMARY = 60;
+/** Longer points break over too many lines of a calendar column. */
+const LONGEST_POINT = 12;
+const HAS_KANJI = /\p{Script=Han}/u;
+const LESSONS = Array.from({ length: N4_LAST_LESSON - N5_FIRST_LESSON + 1 }, (_, i) => N5_FIRST_LESSON + i);
 
-describe("lessonSummary", () => {
-  it("has a short summary for every lesson of N5 and N4", () => {
-    for (let lesson = N5_FIRST_LESSON; lesson <= N4_LAST_LESSON; lesson++) {
-      const summary = lessonSummary(lesson);
-      expect(summary, `lesson ${lesson}`).toBeTruthy();
-      expect(summary!.length, `lesson ${lesson}`).toBeLessThanOrEqual(LONGEST_SUMMARY);
+describe("lessonPoints", () => {
+  it.each(LESSONS)("lesson %i has short points in Japanese with a reading on every kanji", (lesson) => {
+    const points = lessonPoints(lesson);
+    expect(points.length).toBeGreaterThan(0);
+    for (const point of points) {
+      expect(plainText(point).length, point).toBeLessThanOrEqual(LONGEST_POINT);
+      expect(plainText(point), point).not.toMatch(/\p{Script=Latin}/u);
+      expect(parseFurigana(point).filter((s) => !s.reading && HAS_KANJI.test(s.text)), point).toEqual([]);
     }
   });
   it("has none outside the course", () => {
-    expect(lessonSummary(N4_LAST_LESSON + 1)).toBeNull();
+    expect(lessonPoints(N4_LAST_LESSON + 1)).toEqual([]);
   });
 });
