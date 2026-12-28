@@ -13,6 +13,7 @@ import {
 } from "@/constants/friends";
 import { withBasePath } from "@/lib/base-path";
 import { navState, type NavLink } from "@/lib/nav";
+import { useShowsFriends } from "@/lib/palette-store";
 
 /** One cut-out, decoration only; the class sets its size and motion. */
 export function FriendImage({ name, className }: { name: FriendName; className?: string }) {
@@ -33,9 +34,13 @@ export function FriendImage({ name, className }: { name: FriendName; className?:
  * Decoration of the signed-in pages: a strip where the background shows, with
  * the section's Sylvanian friends standing on the edge of the card below it
  * ("top") or on the grass ("bottom"). Never overlaps content or takes clicks.
+ * Only in the palette of their house.
  */
 export function Friends({ edge, links }: { edge: keyof FriendScene; links: readonly NavLink[] }) {
   const { active } = navState(links, usePathname());
+  const showsFriends = useShowsFriends();
+  if (!showsFriends) return null;
+
   const scene = (active && FRIEND_SCENES[active.href]) ?? DEFAULT_FRIEND_SCENE;
   return (
     <div

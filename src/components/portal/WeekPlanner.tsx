@@ -1,5 +1,8 @@
+"use client";
+
 import { FriendImage } from "@/components/lms/Friends";
 import type { IsoDate } from "@/domain/types";
+import { useShowsFriends } from "@/lib/palette-store";
 import { MonthCalendar } from "./MonthCalendar";
 import { WeekHeading } from "./WeekHeading";
 
@@ -20,13 +23,16 @@ interface Props {
 
 /** The weekly calendar sheet, the same for the teacher and the students. */
 export function WeekPlanner({ days, today, onShowWeekOf, actions, aside, footer, children }: Props) {
+  const showsFriends = useShowsFriends();
   return (
     <section className="planner space-y-4 p-4 md:p-6">
-      <FriendImage
-        name="bunny-babies"
-        className="friend-sway absolute -left-2 -top-1 w-20 md:-left-4 md:-top-3 md:w-28"
-      />
-      <div className="flex flex-wrap items-center gap-3 pl-16 md:pl-20">
+      {showsFriends && (
+        <FriendImage
+          name="bunny-babies"
+          className="friend-sway absolute -left-2 -top-1 w-20 md:-left-4 md:-top-3 md:w-28"
+        />
+      )}
+      <div className={`flex flex-wrap items-center gap-3 ${showsFriends ? "pl-16 md:pl-20" : ""}`}>
         <WeekHeading
           days={days}
           today={today}

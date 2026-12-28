@@ -149,6 +149,8 @@ export const PALETTES = ["cottage", "sakura", "blossom", "gingham", "vine", "mea
 export type Palette = (typeof PALETTES)[number];
 /** Plain black and white until someone picks a palette (owner decision, 2026-12-28). */
 export const DEFAULT_PALETTE: Palette = "mono";
+/** Their house: the only palette where the Sylvanian friends move about the pages (owner decision, 2026-12-28). */
+export const FRIENDS_PALETTE: Palette = "cottage";
 export const EXAM_THEME_PREFIX = "hoa-";
 
 // Google Calendar (read by the `calendar-sync` Edge Function)
