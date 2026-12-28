@@ -5,13 +5,13 @@ import { useState } from "react";
 import { inputClass } from "@/components/lms/fields";
 import { Loading } from "@/components/lms/Loading";
 import { LMS, PORTAL, SCHEDULE } from "@/constants/labels.vi";
-import { lessonSummary } from "@/data/course-plan";
 import { dayMonth, weekOf } from "@/domain/calendar";
 import type { ClassLevel } from "@/domain/calendar-sync";
 import { courseSteps, nextStepIndex, planSchedule, stepKey, type CourseStep } from "@/domain/course-schedule";
 import type { IsoDate } from "@/domain/types";
 import { loadStoredCourse, saveCourseSchedule, type StoredCourse } from "@/lib/course-schedule";
 import type { CalendarClass } from "@/lib/teacher-calendar";
+import { LessonPoints } from "./LessonPoints";
 
 interface Props {
   classes: CalendarClass[];
@@ -182,8 +182,8 @@ function Planner({
                 </span>
                 <span>
                   <strong>{stepTitle(step)}</strong>
-                  {step.kind === "session" && ` · ${lessonSummary(step.lesson)}`}
                   {change === "move" && <span className="text-muted">{` (${SCHEDULE.moves})`}</span>}
+                  {step.kind === "session" && <LessonPoints lesson={step.lesson} />}
                 </span>
               </li>
             ))}

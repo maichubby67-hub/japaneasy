@@ -164,28 +164,30 @@ export default function TeacherHomePage() {
               />
               {LIVE.start}
             </Link>
-            <button
-              type="button"
-              className="pill bg-surface text-sm"
-              onClick={() => setPanel({ kind: "form", sessionId: null, day: days.includes(today) ? today : days[0] })}
-            >
-              <Plus
-                aria-hidden
-                size={16}
-              />
-              {PORTAL.addSession}
-            </button>
-            <button
-              type="button"
-              className="pill bg-surface text-sm"
-              onClick={() => setPanel({ kind: "schedule" })}
-            >
-              <CalendarRange
-                aria-hidden
-                size={16}
-              />
-              {SCHEDULE.open}
-            </button>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className="pill bg-surface text-sm"
+                onClick={() => setPanel({ kind: "form", sessionId: null, day: days.includes(today) ? today : days[0] })}
+              >
+                <Plus
+                  aria-hidden
+                  size={16}
+                />
+                {PORTAL.addSession}
+              </button>
+              <button
+                type="button"
+                className="pill bg-surface text-sm"
+                onClick={() => setPanel({ kind: "schedule" })}
+              >
+                <CalendarRange
+                  aria-hidden
+                  size={16}
+                />
+                {SCHEDULE.open}
+              </button>
+            </div>
           </>
         }
         aside={
